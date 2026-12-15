@@ -1,0 +1,19 @@
+{
+  "git": "77ecba34ec6ae386b456563d171c89e82a6be69e",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "driver": "4.5.0 NVIDIA 621.01",
+  "seed": 43,
+  "bytes": {
+    "bc128": 1771056,
+    "adaptive": 1802544,
+    "bc256": 7079472,
+    "qat4": 1813680,
+    "bcf": 1786896,
+    "auto": 1802520,
+    "hybrid": 1803344
+  },
+  "time_seed": 2026,
+  "warmup": 1.5,
+  "repeats": 4,
+  "rounds": 60
+}

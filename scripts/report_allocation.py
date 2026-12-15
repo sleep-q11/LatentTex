@@ -11,7 +11,6 @@ from viewer.allocate import OUT, PANELS, ROOT, LIGHTS, PREVIEW, VIEWS, read
 from viewer.profile import csv_out, digest
 
 BC = ('bc128','adaptive','matched','bc256')
-METHODS = (*BC,'qat4','bcf','auto')
 
 
 def summary(rows):
@@ -43,6 +42,8 @@ def aggregate(out):
             def only(rows):
                 return [r for r in rows if r['material']==name]
             path = out/name/'search.csv'
+            if not path.exists():
+                path = out/'search'/name/'search.csv'
             if digest(path)!=manifest['searches'][name]:
                 raise ValueError('Search file changed')
             search = [dict(r,bytes=int(r['bytes']),mse=float(r['mse'])) for r in read(path)]

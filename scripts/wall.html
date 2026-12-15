@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentTex · 36 套材质对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 3%;max-width:1520px;background:#10161c;color:#e9f0f5;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,.line,.pair,.metrics{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #32404b;padding-bottom:14px;margin-bottom:18px}
+b,.mint{color:#73e1c1}h1,h2,p{margin:0}h1{font-size:23px}h2{font-size:18px}small,p{color:#a5b6c5;font-size:13px}
+main{display:grid;grid-template-columns: minmax(340px, .92fr) minmax(448px,1.08fr);gap:26px}
+section{min-width:0}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0}
+button,select{background:#1e2a34;color:inherit;border:1px solid #394955;font:inherit;padding:6px 10px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:#73e1c1}button.cell{position:relative;aspect-ratio:1;padding:0;border:0;background-size:600% 600%;border-radius:4px}
+.cell canvas{position:absolute;inset:0;z-index:0}.cell span{position:absolute;bottom:3px;right:3px;background:#10161cdb;color:#9cebd3;padding:1px 5px;font-size:12px;border-radius:4px}
+.cell[aria-pressed=true]{outline:2px solid #74ebca;outline-offset:0}.cell span.neg{color:#ffc192}
+.pair>*{width:calc(50% - 6px)}.pair select{width:100%;margin:12px 0 7px}canvas{display:block;width:100%;border-radius:5px}
+.score{padding:6px 0 2px}.metrics{margin-top:16px}.metrics div{flex:1;background:#1b2630;padding:12px;border-radius:8px}
+strong{font-size:22px;display:block}.line{flex-wrap:wrap}input{accent-color:#74ebca;width:130px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:5px 3px;border-bottom:1px solid #293742}
+th{font-weight:400;color:#a5b6c5}th:first-child,td:first-child{text-align:left}tr.active td{color:#73e1c1}
+.details{margin:10px 0 4px;padding:10px 0;border-top:1px solid #344553}footer{border-top:1px solid #344553;padding:14px 0;margin-top:18px}
+@media(max-width:875px){main{display:flex;flex-direction:column}header{align-items:start;flex-direction:column}.grid{max-width:550px;margin:12px auto}.metrics{flex-wrap:wrap}strong{font-size:17px}table{font-size:12px}body{padding:14px}select{max-width:100%}}
+</style>
+<header><h1><b>LatentTex</b>　36 套材质对照</h1><small>2H　/　256² · LOD 0　/　RTX 4060 Laptop</small></header>
+<main><section><div class="line"><h2>哪些材质值得用神经解码？</h2><select id="wall" aria-label="材质墙显示方案"></select></div>
+<div class="grid" id="grid"></div>
+<p>点击材质查看右侧细节。角标为全神经 Auto 相对优化 BC 的平面 PSNR 差值（dB）。<b>绿色</b>表示神经方案领先，<span style="color:#ffc192">橙色</span>表示优化 BC 领先。</p>
+<div class="metrics"><div><small>Auto 平面领先</small><strong id="wins"></strong></div><div><small>混合采用神经</small><strong id="count"></strong></div><div><small>混合 1080p</small><strong id="speed"></strong></div></div>
+</section><section>
+<div class="line"><h2 id="asset"></h2><label>同步放大 <input type="range" min="1" max="4" step=".1" value="1" id="zoom"></label></div>
+<div class="pair"><div><select id="left" aria-label="左侧方案"></select><canvas width="512" height="512"></canvas><div class="score"></div></div>
+<div><select id="right" aria-label="右侧方案"></select><canvas width="512" height="512"></canvas><div class="score"></div></div></div>
+<p id="route"></p>
+<p>移动指针同步查看细节。图片取自种子 43、光向 0.45 的 GPU 输出。分数为保留视图均值。</p>
+<div class="line details"><h2>全部材质的平均画质与绘制成本</h2><select id="size" aria-label="渲染分辨率"><option>720</option><option selected>1080</option><option>1440</option></select></div>
+<table><thead><tr><th>方案</th><th>平面 dB</th><th>球面 dB</th><th>GPU ms</th><th>显存 MiB</th></tr></thead><tbody id="stats"></tbody></table>
+</section></main>
+<footer><p>质量统计使用三个平面光向和四组球面条件，神经方案平均种子 43、44。优化 BC 为颜色、法线、ARM 分别选分辨率。Auto 在两种神经表示中择优。混合策略仅在预览中 Auto 领先超过 1 dB 时启用神经解码。</p>
+<p>GPU 时间为 36 格满屏绘制的中位数。显存为 DXGI 进程本地用量从 1 组增到 33 组的平均每组增量，含分配开销。原分辨率 BC 占约四倍文件预算。该样本已用于探索，未开展盲测。</p></footer>
+<script>
+const panel=/*PANEL*/, methods=/*METHODS*/;
+const labels={adaptive:'优化 BC',auto:'全神经 Auto',hybrid:'混合',bc128:'统一 BC 128',bc256:'原分辨率 BC 256',qat4:'神经 QAT4',bcf:'神经 BC1 特征',ref:'原始参考'};
+const el=id=>document.getElementById(id), images={}, canvases=[...document.querySelectorAll('canvas')];
+const delta=r=>r.auto-r.adaptive;
+let index=panel.findIndex(r=>r.route!=='adaptive'),cx=.5,cy=.5;
+function paint(){
+ const zoom=+el('zoom').value, w=256/zoom;
+ canvases.forEach((canvas,j)=>{
+  const source=images[el(j?'right':'left').value];if(!source?.naturalWidth)return;
+  const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=zoom<2;
+  ctx.drawImage(source,256*(index%6)+cx*(256-w),256*Math.floor(index/6)+cy*(256-w),w,w,0,0,512,512)
+ })
+}
+function refresh(){
+ const r=panel[index];
+ el('asset').textContent=r.material.replaceAll('_',' ');
+ el('route').textContent='颜色 / 法线 / ARM 边长　'+r.sizes.split('x').join(' / ')+' px　·　混合选用 '+labels[r.route];
+ document.querySelectorAll('.cell').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ document.querySelectorAll('.score').forEach((s,j)=>{
+  const k=el(j?'right':'left').value;
+  s.textContent=k==='ref'?'未压缩参考':(+r[k]).toFixed(2)+' dB　·　'+Number(r[k+'_bytes']).toLocaleString()+' B'
+ });
+ paint()
+}
+function wall(){
+ const k=el('wall').value;
+ if(!images[k]?.naturalWidth)return;
+ document.querySelectorAll('.cell canvas').forEach((c,i)=>c.getContext('2d').drawImage(images[k],i%6*256,Math.floor(i/6)*256,256,256,0,0,160,160))
+}
+function stats(){
+ el('stats').replaceChildren();
+ for(const [k,v] of Object.entries(methods)){
+  if(k==='ref')continue;
+  const tr=document.createElement('tr');if(k==='hybrid')tr.className='active';
+  for(const val of [labels[k],v.psnr.toFixed(2),v.sphere.toFixed(2),v.ms[el('size').value].toFixed(3),v.mib.toFixed(2)])tr.insertCell().textContent=val;
+  el('stats').append(tr)
+ }
+}
+for(const [k,m] of Object.entries(methods)){
+ for(const id of ['wall','left','right'])el(id).add(new Option(labels[k],k));
+ images[k]=new Image();images[k].onload=()=>{paint();if(k===el('wall').value)wall()};images[k].src=m.image
+}
+for(const [i,r] of panel.entries()){
+ const b=document.createElement('button');b.className='cell';b.title=r.material;b.setAttribute('aria-label',r.material);
+ const c=document.createElement('canvas');c.width=c.height=160;b.append(c);
+ const d=delta(r),s=document.createElement('span');s.className=d<0?'neg':'';s.textContent=(d>0?'+':'')+d.toFixed(2);b.append(s);
+ b.onclick=()=>{index=i;refresh()};el('grid').append(b)
+}
+for(const c of canvases)c.onpointermove=e=>{const rect=c.getBoundingClientRect();cx=(e.clientX-rect.left)/rect.width;cy=(e.clientY-rect.top)/rect.height;paint()};
+el('wins').textContent=panel.filter(r=>delta(r)>0).length+' / 36';
+el('count').textContent=panel.filter(r=>r.route!=='adaptive').length+' / 36';
+el('speed').textContent=methods.hybrid.ms['1080'].toFixed(3)+' ms';
+el('wall').value='hybrid';el('right').value='auto';el('wall').onchange=wall;
+el('left').onchange=el('right').onchange=refresh;el('zoom').oninput=paint;el('size').onchange=stats;
+wall();refresh();stats()
+</script></html>
