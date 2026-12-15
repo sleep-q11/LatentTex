@@ -9,6 +9,12 @@ dependencies = [
     "numpy==2.4.6",
     "pillow==13.0.0",
     "pyyaml==6.0.3",
+    "moderngl==5.13.0",
+    "glfw==2.11.1",
+    "imgui-bundle==1.93.101",
+    "pyopengl==4.0.0",
+    "ispc-texcomp==1.0.1",
+    "texture2ddecoder==1.0.6",
 ]
 
 [tool.uv]

@@ -1,0 +1,132 @@
+"""The same fragment program drives interactive viewing and numerical checks."""
+from pathlib import Path
+
+import moderngl as gl
+import numpy as np
+from OpenGL import GL
+from PIL import Image
+
+from src.material import restore, load_maps
+from src.packed import HEADER
+from src.bcn import MAPS
+
+ROOT = Path(__file__).resolve().parents[1]
+RUN = ROOT/'outputs/runs/qat_v2'
+HD = ROOT/'outputs/runs/qat_1k'
+VERTEX = """#version 330
+out vec2 screen;
+void main() {
+    screen=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+    gl_Position=vec4(screen*2.-1.,0,1);
+}"""
+
+
+def pack(folder):
+    model, size = restore(folder, 'cpu')
+    if model.mode != 'joint':
+        raise ValueError('Expected joint 6-18-9')
+    layers, lows, steps = [], [], []
+    for i in range(6):
+        raw = (folder/f'grid{i}.ltx').read_bytes()
+        _, bits, _, h, w, low, step = HEADER.unpack_from(raw)
+        if bits not in (4, 8) or (i and bits != depth):
+            raise ValueError('Expected uniform 4 or 8 bit codes')
+        depth = bits
+        codes = np.frombuffer(raw, np.uint8, offset=HEADER.size)
+        if bits == 4:
+            codes = np.stack((codes >> 4, codes & 15), -1).flatten()[:h*w]
+        layers.append(codes.reshape(h, w))
+        lows.append(low)
+        steps.append(step)
+    array = np.stack(layers)
+    if depth == 4:
+        array = array[::2] | (array[1::2] << 4)
+    weights = np.concatenate([p.detach().numpy().ravel() for p in model.heads.parameters()])
+    return size, depth, array, weights, lows, steps
+
+
+class Renderer:
+    def __init__(self, ctx):
+        self.ctx = ctx
+        self.program = ctx.program(vertex_shader=VERTEX,
+            fragment_shader=Path(__file__).with_name('material.frag').read_text())
+        self.vao = ctx.vertex_array(self.program, [])
+        self.textures = []
+        self.blocks = []
+        for i, key in enumerate(('codes', 'baseMap', 'normalMap', 'armMap',
+                                 'bcColor', 'bcXY', 'bcArm')):
+            self.program[key] = i
+
+    def load_bc(self, folder, width):
+        if not self.blocks:
+            self.blocks = list(GL.glGenTextures(3))
+        target = GL.GL_TEXTURE_2D
+        self.bc_bytes = 0
+        for i, (idx, name) in enumerate(zip(self.blocks, MAPS)):
+            data = (folder/name).read_bytes()
+            if len(data) != width**2:
+                raise ValueError('Invalid BCn size')
+            GL.glActiveTexture(GL.GL_TEXTURE0 + 4 + i)
+            GL.glBindTexture(target, idx)
+            GL.glTexParameteri(target, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
+            fmt = 0x8DBD if i == 1 else 0x8E8C  # RGTC2 (BC5), BPTC UNORM (BC7)
+            GL.glCompressedTexImage2D(target, 0, fmt, width, width, 0, data)
+            self.bc_bytes += int(GL.glGetTexLevelParameteriv(target, 0, GL.GL_TEXTURE_COMPRESSED_IMAGE_SIZE))
+        GL.glActiveTexture(GL.GL_TEXTURE0)
+
+    def load(self, folder, reference=None):
+        size, depth, data, weights, lows, steps = pack(folder)
+        for tex in self.textures:
+            tex.release()
+        p = self.program
+        p['bits'] = depth
+        p['w'].write(weights.tobytes())
+        p['low'].value = lows
+        p['stepSize'].value = steps
+        layers, h, w = data.shape
+        codes = self.ctx.texture((w, h*layers), 1, data.tobytes(), dtype='u1')
+        codes.filter = (gl.NEAREST, gl.NEAREST)
+        self.textures = [codes]
+        self.bytes = data.nbytes + weights.nbytes + 12*4
+        if reference is not None:
+            tex = load_maps(ROOT/'data/processed/pbr'/reference, size)
+            for part in tex[0].permute(1, 2, 0).split(3, -1):
+                self.textures.append(self.ctx.texture((size, size), 3,
+                                     part.numpy().tobytes(), dtype='f4'))
+        self.bind()
+
+    def bind(self):
+        for i, texture in enumerate(self.textures):
+            texture.use(i)
+        for i, idx in enumerate(self.blocks):
+            GL.glActiveTexture(GL.GL_TEXTURE0+4+i)
+            GL.glBindTexture(GL.GL_TEXTURE_2D,idx)
+        if self.blocks:
+            GL.glActiveTexture(GL.GL_TEXTURE0)
+
+    def draw(self, size, model=1, view=2, channel=0, zoom=.82, pan=(0.,0.),
+             split=.5, light=-.7, exposure=.4, probe=0, offset=(0.,0.), bc=False):
+        if bc and not self.blocks:
+            raise ValueError('Missing hardware BCn textures')
+        self.bind()
+        for k, v in dict(size=size, model=model, viewMode=view, channel=channel,
+                         zoom=zoom, pan=pan, split=split, lightAngle=light,
+                         exposure=exposure, probe=probe, offset=offset, useBC=bc).items():
+            self.program[k] = v
+        self.vao.render(vertices=3)
+
+    def image(self, size, **kwargs):
+        fb = self.ctx.simple_framebuffer(size, components=4)
+        fb.use()
+        self.draw(size, **kwargs)
+        img = Image.frombytes('RGB', size, fb.read()).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        fb.release()
+        return img
+
+    def release(self):
+        if self.blocks:
+            GL.glDeleteTextures(self.blocks)
+        for tex in self.textures:
+            tex.release()
+        self.vao.release()
+        self.program.release()

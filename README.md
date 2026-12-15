@@ -1,8 +1,16 @@
 # LatentTex
 
-Latent Texture Representation & Compression · 第一阶段 RGB 卷积自编码器
+Latent Texture Representation & Compression
 
-把 256×256 图片编码到空间特征网格，量化并写盘，再用独立 Decoder 重建。从 [第一阶段实测记录](PHASE1.md) 查看质量、实际文件大小和限制。项目只包含 RGB 实验。
+**实时演示**　双击 [LatentTex.cmd](LatentTex.cmd) 或在根目录运行 `.\.venv\Scripts\python.exe -m viewer`。本机已有 1K 材质包。查看 [Viewer 使用说明与 4 位量化训练报告](VIEWER.md)，包含对照结果、操作方法与复跑步骤。
+
+[2C · 通道分配与贴图错位实验](PBR_2C.md) 对比了两种独立法线预算与联合解码，包含两组空间偏移和 3、6、12 通道的率失真结果。
+
+第二阶段已开始研究按 UV 解码的神经材质。查看 [第二阶段计划与复现步骤](PHASE2.md) 和 [首轮等预算实验](PBR_STUDY.md)。下文保留第一阶段的 RGB 卷积自编码器说明。
+
+新增 [真实照片与纹理实验](RGB_STUDY.md)，比较 5 种潜在通道数、4 种真实位打包精度和旧版 NPZ。已生成结果的本机可直接查看 [交互报告](outputs/runs/rgb_sweep/report.html)。
+
+第一阶段把 256×256 图片编码到空间特征网格，量化并写盘，再用独立 Decoder 重建。从 [第一阶段实测记录](PHASE1.md) 查看质量、实际文件大小和限制。
 
 ## 本机环境
 

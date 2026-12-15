@@ -18,12 +18,13 @@ def main():
     parser.add_argument("--input", default="data/samples/demo.png")
     parser.add_argument("--output", default="outputs/runs/fp32-single/demo.npz")
     parser.add_argument("--device", default="auto")
+    parser.add_argument("--bits", type=int, choices=(2, 4, 6, 8), help="Packed .ltx only")
     args = parser.parse_args()
     model, size = load_model(ROOT / args.checkpoint, select_device(args.device))
     path = ROOT / args.output
-    if path.suffix.lower() != ".npz":
-        parser.error("--output must end in .npz")
-    z, ms = encode(model, load_image_tensor(ROOT / args.input, size), path)
+    if path.suffix.lower() not in (".npz", ".ltx"):
+        parser.error("--output must end in .npz or .ltx")
+    z, ms = encode(model, load_image_tensor(ROOT / args.input, size), path, args.bits)
     print(path, tuple(z.shape), path.stat().st_size, "bytes", round(ms, 3), "ms")
 
 

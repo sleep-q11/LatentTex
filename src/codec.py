@@ -1,10 +1,12 @@
 """The payload is one NPZ. Decoding requires only that file and decoder weights."""
 
 from time import perf_counter
+from pathlib import Path
 
 import torch
 
 from models import Autoencoder, Decoder
+from src.packed import load_packed, save_packed
 from src.utils import (dequantize_latent, load_quantized_latent, quantize_latent,
                        save_quantized_latent)
 
@@ -28,14 +30,19 @@ def synchronize(device):
 
 
 @torch.inference_mode()
-def encode(model, image, path):
-    """Preprocessed image on CPU -> file. Time includes device copies and NPZ I/O."""
+def encode(model, image, path, bits=None):
+    """Preprocessed image on CPU -> file, including device copies and I/O."""
     device = next(model.parameters()).device
     synchronize(device)
     start = perf_counter()
     z = model.encode(image.unsqueeze(0).to(device))
-    q, scale = quantize_latent(z)
-    save_quantized_latent(path, q, scale)
+    if Path(path).suffix.lower() == ".ltx":
+        save_packed(path, z, 8 if bits is None else bits)
+    else:
+        if bits is not None:
+            raise ValueError("Use .ltx for configurable bit depth")
+        q, scale = quantize_latent(z)
+        save_quantized_latent(path, q, scale)
     synchronize(device)
     return z, (perf_counter() - start) * 1000
 
@@ -46,9 +53,14 @@ def decode(decoder, size, path):
     device = next(decoder.parameters()).device
     synchronize(device)
     start = perf_counter()
-    q, scale = load_quantized_latent(path)
-    if tuple(q.shape) != (1, decoder.latent_channels, size // 16, size // 16):
-        raise ValueError("Latent dimensions do not match decoder")
-    image = decoder(dequantize_latent(q, scale, device))[0].cpu()
+    expected = (1, decoder.latent_channels, size // 16, size // 16)
+    if Path(path).suffix.lower() == ".ltx":
+        z = load_packed(path, expected).to(device)
+    else:
+        q, scale = load_quantized_latent(path)
+        if tuple(q.shape) != expected:
+            raise ValueError("Latent dimensions do not match decoder")
+        z = dequantize_latent(q, scale, device)
+    image = decoder(z)[0].cpu()
     synchronize(device)
     return image, (perf_counter() - start) * 1000

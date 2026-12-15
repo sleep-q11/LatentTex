@@ -1,0 +1,127 @@
+#version 330
+in vec2 screen;
+out vec4 result;
+uniform usampler2D codes;
+uniform sampler2D baseMap, normalMap, armMap;
+uniform sampler2D bcColor, bcXY, bcArm;
+uniform bool useBC;
+uniform int bits, model, channel, viewMode, probe;
+uniform float w[297], low[6], stepSize[6];
+uniform vec2 size, pan, offset;
+uniform float zoom, split, lightAngle, exposure;
+const float pi=3.14159265;
+struct Surface { vec3 base; vec3 n; vec3 arm; };
+
+vec3 safeNormal(vec3 v) {
+    return dot(v,v)>1e-14 ? normalize(v) : vec3(0,0,1);
+}
+vec3 sigmoid(vec3 x) { return 1.0/(1.0+exp(-x)); }
+
+// Each byte holds two features at the same texel. Interpolate AFTER unpacking.
+uint fetch(ivec2 p,int layer,int side) {
+    ivec2 q=(p+side)%side;
+    return texelFetch(codes, q+ivec2(0,layer*side), 0).r;
+}
+float bilinear(uvec4 a,vec2 t) {
+    vec4 v=vec4(a);
+    return mix(mix(v.x,v.y,t.x),mix(v.z,v.w,t.x),t.y);
+}
+Surface neural(vec2 uv) {
+    int side=textureSize(codes,0).x;
+    vec2 p=fract(uv)*float(side)-0.5;
+    ivec2 q=ivec2(floor(p));
+    vec2 t=fract(p);
+    float z[6];
+    for(int i=0;i<(bits==4 ? 3:6);++i) {
+        uvec4 b=uvec4(fetch(q,i,side),fetch(q+ivec2(1,0),i,side),
+                       fetch(q+ivec2(0,1),i,side),fetch(q+ivec2(1),i,side));
+        if(bits==4) {
+            z[2*i]=bilinear(b & 15u,t);
+            z[2*i+1]=bilinear(b >> 4u,t);
+        } else z[i]=bilinear(b,t);
+    }
+    for(int i=0;i<6;++i) z[i]=low[i]+stepSize[i]*z[i];
+    float h[18], y[9];
+    for(int i=0;i<18;++i){
+        float s=w[108+i];
+        for(int j=0;j<6;++j) s+=w[6*i+j]*z[j];
+        h[i]=max(s,0.);
+    }
+    for(int i=0;i<9;++i){
+        float s=w[288+i];
+        for(int j=0;j<18;++j) s+=w[126+18*i+j]*h[j];
+        y[i]=s;
+    }
+    return Surface(sigmoid(vec3(y[0],y[1],y[2])),
+                   safeNormal(vec3(y[3],y[4],y[5]+1.)),
+                   sigmoid(vec3(y[6],y[7],y[8])));
+}
+Surface original(vec2 uv) {
+    return Surface(texture(baseMap,uv).rgb,safeNormal(texture(normalMap,uv).rgb),
+                   texture(armMap,uv).rgb);
+}
+Surface candidate(vec2 uv) {
+    if(!useBC) return neural(uv);
+    vec2 xy=2.*texture(bcXY,uv).rg-1.;
+    float z=sqrt(max(0.,1.-dot(xy,xy)));
+    return Surface(texture(bcColor,uv).rgb,safeNormal(vec3(xy,z)),texture(bcArm,uv).rgb);
+}
+
+// Direct GGX lighting, Lambert diffuse and an approximate studio fill.
+vec3 shade(Surface m, mat3 frame) {
+    if(channel==1) return m.base;
+    if(channel==2) return m.n*.5+.5;
+    if(channel==3) return m.arm;
+    if(channel>3) return vec3(m.arm[channel-4]);
+    vec3 N=frame*m.n, V=vec3(0,0,1);
+    vec3 L=normalize(vec3(sin(lightAngle),.62,cos(lightAngle)));
+    vec3 H=normalize(V+L);
+    float nl=max(dot(N,L),0.), nv=max(dot(N,V),.001), nh=max(dot(N,H),0.);
+    float a=pow(max(m.arm.g,.09),2.), a2=a*a;
+    float d=nh*nh*(a2-1.)+1.;
+    float D=a2/(pi*d*d);
+    float vis=.5/max(.0001,nl*sqrt(nv*nv*(1.-a2)+a2)+nv*sqrt(nl*nl*(1.-a2)+a2));
+    vec3 c=mix(pow((m.base+.055)/1.055,vec3(2.4)),m.base/12.92,lessThan(m.base,vec3(.04045)));
+    vec3 f0=mix(vec3(.04),c,m.arm.b);
+    vec3 F=f0+(1.-f0)*pow(max(1.-dot(V,H),0.),5.);
+    vec3 rgb=((1.-F)*c*(1.-m.arm.b)/pi+F*D*vis)*nl*4.4;
+    rgb+=m.arm.r*(.22+.16*N.y)*c + vec3(.14,.18,.23)*pow(1.-nv,3.);
+    rgb*=exp2(exposure);
+    return pow(max(rgb/(1.+rgb),vec3(0)),vec3(1./2.2));
+}
+
+void main(){
+    vec2 uv=screen+offset;
+    if(probe>0) {
+        Surface s=neural(uv);
+        result=vec4(probe==1?s.base:(probe==2?s.n:s.arm),1);
+        return;
+    }
+    vec2 p=(screen-.5)*2.*vec2(size.x/size.y,1.)/zoom;
+    mat3 frame=mat3(1.);
+    if(model==1) {
+        float r=length(p);
+        if(r>1.){
+            float shadow=exp(-5.*p.x*p.x-100.*pow(abs(p.y+1.02),2.));
+            result=vec4(vec3(.085,.105,.135)+.085*exp(-r*r*.6)-.055*shadow,1);
+            return;
+        }
+        vec3 n=vec3(p,sqrt(max(1.-r*r,0.)));
+        float a=pan.y*pi;
+        vec3 axis=vec3(0,cos(a),sin(a));
+        vec3 t=normalize(cross(axis,n)+vec3(1e-7,0,0));
+        frame=mat3(t,cross(n,t),n);
+        uv=vec2(atan(n.x,dot(n,vec3(0,-sin(a),cos(a)))),
+                -asin(clamp(dot(n,axis),-1.,1.)))/pi+.5+vec2(pan.x,0);
+    } else uv=vec2(p.x,-p.y)*.5+.5+pan;
+    if(viewMode==3){
+        vec3 e=abs(shade(original(uv),frame)-shade(candidate(uv),frame));
+        float d=clamp(10.*max(e.x,max(e.y,e.z)),0.,1.);
+        result=vec4(smoothstep(.12,.7,d),d*d,.14+.45*sin(pi*d),1.);
+    } else {
+        bool ref=viewMode==0 || (viewMode==2 && screen.x<split);
+        if(ref) result=vec4(shade(original(uv),frame),1.);
+        else result=vec4(shade(candidate(uv),frame),1.);
+        if(viewMode==2 && abs(screen.x-split)*size.x<1.) result=vec4(.33,.97,.78,1.);
+    }
+}

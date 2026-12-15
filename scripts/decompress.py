@@ -1,4 +1,4 @@
-"""Restore one image from only decoder weights and an NPZ file."""
+"""Restore one image from decoder weights and a .npz or .ltx payload."""
 
 import argparse
 import sys

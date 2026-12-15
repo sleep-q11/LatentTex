@@ -45,8 +45,14 @@ def train(cfg, run):
     if cfg["data_dir"] == "data/samples":
         ensure_demo_image(ROOT / "data/samples/demo.png")
     data = ImageFolderDataset(ROOT / cfg["data_dir"], size)
-    loader = DataLoader(data, batch_size=cfg["batch_size"], shuffle=True,
-                        num_workers=cfg["num_workers"])
+    samples = data
+    generator = None
+    if cfg.get("cache_samples"):
+        # Small sweeps share the same batch order even when model widths differ.
+        samples = torch.stack(list(data))
+        generator = torch.Generator().manual_seed(cfg["seed"])
+    loader = DataLoader(samples, batch_size=cfg["batch_size"], shuffle=True,
+                        generator=generator, num_workers=cfg["num_workers"])
     run.mkdir(parents=True, exist_ok=False)
     model = Autoencoder(cfg["latent_channels"]).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["learning_rate"])

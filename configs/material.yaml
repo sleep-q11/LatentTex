@@ -1,0 +1,10 @@
+materials: [red_brick, wood_planks, rusty_metal_03, rusty_metal_04]
+modes: [joint, independent]
+seeds: [42, 43, 44]
+size: 256
+grid: 128
+steps: 1000
+samples: 4096
+bits: [4, 8]
+device: auto
+run_dir: outputs/runs/pbr_grid_v1

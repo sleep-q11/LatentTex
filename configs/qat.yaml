@@ -1,0 +1,12 @@
+materials: [red_brick, wood_planks, rusty_metal_03, rusty_metal_04]
+seeds: [42, 43, 44]
+size: 256
+grid: 128
+steps: 1000
+warmup: 700
+samples: 4096
+grid_lr: 0.04
+head_lr: 0.01
+final_lr_factor: 0.05
+device: cuda
+run_dir: outputs/runs/qat_v2

@@ -1,0 +1,15 @@
+materials: [red_brick, wood_planks, rusty_metal_03, rusty_metal_04]
+# Shifts in grid texels (dy, dx), fixed across seeds.
+shifts:
+  aligned: [0, 0]
+  normal: [37, 53]
+  arm: [47, 29]
+modes: [joint, independent, normal2, joint3, joint12]
+seeds: [42, 43, 44]
+size: 256
+grid: 128
+steps: 1000
+samples: 4096
+bits: [2, 4, 6, 8]
+device: auto
+run_dir: outputs/runs/pbr_2c
