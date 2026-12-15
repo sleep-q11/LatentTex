@@ -198,13 +198,14 @@ class Renderer:
             GL.glActiveTexture(GL.GL_TEXTURE0)
 
     def draw(self, size, model=1, view=2, channel=0, zoom=.82, pan=(0.,0.),
-             split=.5, light=-.7, exposure=.4, probe=0, offset=(0.,0.), bc=False):
+             split=.5, light=-.7, exposure=.4, probe=0, offset=(0.,0.), bc=False,
+             lighting=(1.,1.,0.)):
         if bc and not self.blocks:
             raise ValueError('Missing hardware BCn textures')
         self.bind()
         for k, v in dict(size=size, model=model, viewMode=view, channel=channel,
                          zoom=zoom, pan=pan, split=split, lightAngle=light,
-                         exposure=exposure, probe=probe, offset=offset, useBC=bc).items():
+                           exposure=exposure, probe=probe, offset=offset, useBC=bc, lighting=lighting).items():
             self.program[k] = v
         self.vao.render(vertices=3)
 

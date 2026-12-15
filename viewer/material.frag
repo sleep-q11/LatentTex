@@ -43,6 +43,7 @@ uniform vec3 bias[3];
 #endif
 uniform vec2 size, pan, offset;
 uniform float zoom, split, lightAngle, exposure;
+uniform vec3 lighting;
 #endif
 const float pi=3.14159265;
 struct Surface { vec3 base; vec3 n; vec3 arm; };
@@ -172,7 +173,12 @@ vec3 shade(Surface m, mat3 frame) {
     vec3 f0=mix(vec3(.04),c,m.arm.b);
     vec3 F=f0+(1.-f0)*pow(max(1.-dot(V,H),0.),5.);
     vec3 rgb=((1.-F)*c*(1.-m.arm.b)/pi+F*D*vis)*nl*4.4;
-    rgb+=m.arm.r*(.22+.16*N.y)*c + vec3(.14,.18,.23)*pow(1.-nv,3.);
+    vec3 fill=m.arm.r*(.22+.16*N.y)*c + vec3(.14,.18,.23)*pow(1.-nv,3.);
+#ifdef MULTI
+    rgb+=fill;
+#else
+    rgb=rgb*lighting.x+fill*lighting.y;
+#endif
     rgb*=exp2(exposure);
     return pow(max(rgb/(1.+rgb),vec3(0)),vec3(1./2.2));
 }
@@ -183,7 +189,7 @@ void main(){
 #else
     vec2 uv=screen+offset;
     if(probe>0) {
-        Surface s=neural(uv);
+        Surface s=candidate(uv);
         result=vec4(probe==1?s.base:(probe==2?s.n:s.arm),1);
         return;
     }
@@ -203,7 +209,21 @@ void main(){
         frame=mat3(t,cross(n,t),n);
         uv=vec2(atan(n.x,dot(n,vec3(0,-sin(a),cos(a)))),
                 -asin(clamp(dot(n,axis),-1.,1.)))/pi+.5+vec2(pan.x,0);
-    } else uv=vec2(p.x,-p.y)*.5+.5+pan;
+    } else {
+        if(model==2) {
+            float c=cos(lighting.z), s=sin(lighting.z);
+            frame=mat3(vec3(c,0,-s),vec3(0,1,0),vec3(s,0,c));
+            p.x/=c;
+        }
+        uv=vec2(p.x,-p.y)*.5+.5+pan;
+        if(model==3) {
+            // Orthographic height field z=0.12 sin(2pi x) cos(2pi y).
+            vec2 a=2.*pi*p;
+            float dx=.24*pi*cos(a.x)*cos(a.y), dy=-.24*pi*sin(a.x)*sin(a.y);
+            vec3 n=normalize(vec3(-dx,-dy,1)), t=normalize(vec3(1,0,dx));
+            frame=mat3(t,cross(n,t),n);
+        }
+    }
     if(viewMode==3){
         vec3 e=abs(shade(original(uv),frame)-shade(candidate(uv),frame));
         float d=clamp(10.*max(e.x,max(e.y,e.z)),0.,1.);

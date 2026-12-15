@@ -37,12 +37,12 @@ def check_blocks(r, folder, width):
     return error
 
 
-def attributes(r, size):
+def attributes(r, size, bc=False):
     fb = r.ctx.simple_framebuffer((size,size),components=4,dtype='f4')
     fb.use()
     x = []
     for i in [1,2,3]:
-        r.draw((size,size),probe=i)
+        r.draw((size,size),probe=i,bc=bc)
         x.append(np.frombuffer(fb.read(components=3,dtype='f4'),np.float32).reshape(-1,3))
     fb.release()
     result = torch.from_numpy(np.concatenate(x,1))
