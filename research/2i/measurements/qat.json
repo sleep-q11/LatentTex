@@ -1,0 +1,59 @@
+{
+  "config": {
+    "materials": [
+      "blue_metal_plate",
+      "green_metal_rust",
+      "metal_plate_02",
+      "dark_wood",
+      "oak_wood_planks",
+      "rosewood_veneer_02",
+      "brick_wall_005",
+      "dark_brick_wall",
+      "smooth_concrete_floor",
+      "concrete_wall_003",
+      "sandy_gravel",
+      "fabric_leather_01"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "size": 256,
+    "grid": 128,
+    "steps": 1000,
+    "warmup": 700,
+    "samples": 4096,
+    "grid_lr": 0.04,
+    "head_lr": 0.01,
+    "final_lr_factor": 0.05,
+    "device": "cuda",
+    "run_dir": "outputs\\runs\\views12\\qat"
+  },
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "git": "a704e1db1721fcae7daf3408f84d99c54886ab77",
+  "sources": {
+    "models/material.py": "e1a4fb3fe1db683355aedb2e6f8fc0212414e18631bea2e307ef6de4f9c760c4",
+    "scripts/fit_qat.py": "f80f18896db88a2c5a677d1a3f7f3f84a0cd308038467fcbbdd3f7e39faf482d",
+    "scripts/ablate_material.py": "dd446734bc4594a243b582d7a390c6372ebfcb704b766f070141b80182fe971a",
+    "src/material.py": "d39775fa6c9fc324550c322154a61613bcfc55ce05559d952ccf7414163a5013",
+    "src/packed.py": "b2b4d9138432a8ce187f315600bc3eabf8942a99559cf6c60a766d03298e9399",
+    "src/utils.py": "a541d8ba90b3a51e576e43f88559b1bf4cd80abdc83cd0e1674c87d8f00ecf1e"
+  },
+  "inputs": {
+    "blue_metal_plate": "14452597395006dff5e6330b5ba052c4975faaf9d663dd2ee7462088e6523150",
+    "green_metal_rust": "c654fecd43c86424e9b13c91ed8bde315bc714b396d0264eb3138e5a1a9a052f",
+    "metal_plate_02": "d5217a19b85061529a3a4cda8d48ef1f2dac14d50c55014121ffddbe1725cab1",
+    "dark_wood": "ec7a3109181c48899280fb0a1a0ff8bab1ed6a52e08ffd5cf9823a247cdbceec",
+    "oak_wood_planks": "f76deb885855dac6ec7fffd97d57bf055a34ae2b934b691dabfbbfc951cd82e2",
+    "rosewood_veneer_02": "6b587560994a156045f6aa8e7fff9de23b635c691b64e642e53197689cc36bbc",
+    "brick_wall_005": "7ad7c317ab83bd1d2b8673131ed15618d0ff9bc755c1ae26c8017e50962be9c1",
+    "dark_brick_wall": "4d50d8b831a8a4edf23f9c5b8df37287f76189f2618474098c9f07d7c7ccfe98",
+    "smooth_concrete_floor": "5ee0c6c0bfb2c822077f6ea9ac5fafa76dec0f9a929dc35c9b12ef8775efda03",
+    "concrete_wall_003": "e9fd81bbc188037fb0ab54eef76b88119b3ca5eacab51dc2ef86c90ad99d2d46",
+    "sandy_gravel": "a287fad4be950811e0a6d45d55121914a42d116082fa9b46251e2d478e1aa879",
+    "fabric_leather_01": "a0018dd3d316b5ef627b507a4f7deb83d3ab77ff19155caec7b7894eb4a3b24c"
+  }
+}

@@ -1,0 +1,13 @@
+material,attribute,view1,cost1,view2,view4,view8,cost8,solo0,solo1,solo2,solo3,solo4,solo5,solo6,solo7
+blue_metal_plate,qat4,adaptive,adaptive,qat4,qat4,qat4,adaptive,adaptive,qat4,qat4,adaptive,adaptive,qat4,qat4,adaptive
+green_metal_rust,qat4,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive
+metal_plate_02,bcf,bcf,adaptive,bcf,bcf,bcf,bcf,bcf,bcf,qat4,bcf,bcf,bcf,bcf,bcf
+dark_wood,bcf,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive
+oak_wood_planks,bcf,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive
+rosewood_veneer_02,qat4,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,qat4,adaptive,adaptive,adaptive,adaptive,adaptive
+brick_wall_005,bcf,adaptive,adaptive,qat4,qat4,qat4,adaptive,adaptive,qat4,bcf,qat4,adaptive,qat4,adaptive,qat4
+dark_brick_wall,bcf,adaptive,adaptive,qat4,bcf,qat4,adaptive,adaptive,bcf,bcf,bcf,adaptive,qat4,bcf,qat4
+smooth_concrete_floor,qat4,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive
+concrete_wall_003,bcf,adaptive,adaptive,adaptive,bcf,adaptive,adaptive,adaptive,bcf,bcf,adaptive,adaptive,bcf,bcf,adaptive
+sandy_gravel,bcf,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive,adaptive
+fabric_leather_01,bcf,adaptive,adaptive,adaptive,qat4,qat4,adaptive,adaptive,qat4,qat4,qat4,adaptive,adaptive,qat4,adaptive
