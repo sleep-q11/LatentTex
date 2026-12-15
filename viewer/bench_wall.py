@@ -64,7 +64,7 @@ def measure(ctx, scenes, size):
     while len(rows)<60:
         warm = perf_counter()-start<1.5
         queries = {}
-        for k in rng.permutation(METHODS):
+        for k in rng.permutation(list(scenes)):
             scenes[k].draw()
             q = ctx.query(time=True)
             with q:
@@ -76,17 +76,18 @@ def measure(ctx, scenes, size):
             if min(times.values())<=0 or max(times.values())>=1000:
                 raise RuntimeError('Invalid GPU timing')
             rows.append(dict(width=size[0],height=size[1],trial=len(rows),
-                             order=' '.join(queries),**{k:times[k] for k in METHODS}))
+                             order=' '.join(queries),**{k:times[k] for k in scenes}))
     fb.release()
     if ctx.error!='GL_NO_ERROR':
         raise RuntimeError(size)
     return rows
 
 
-def memory(out,method):
+def memory(out,method,groups=None):
     ctx = gl.create_standalone_context(require=450)
     meter = Memory(ctx.info['GL_RENDERER'])
-    groups = prepare(out,method)
+    if groups is None:
+        groups = prepare(out,method)
     fb = ctx.simple_framebuffer((768,768))
     fb.use()
     walls,rows = [],[]

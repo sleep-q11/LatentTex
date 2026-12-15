@@ -55,8 +55,12 @@ def paths(out, method):
 
 
 def prepare(out, method):
+    return prepare_packages(paths(out,method))
+
+
+def prepare_packages(items):
     groups = {}
-    for index,family,path in paths(out,method):
+    for index,family,path in items:
         if family=='qat4':
             size,bits,codes,w,lows,steps = pack(path)
             if (size,bits,codes.shape)!=(256,4,(3,128,128)):
