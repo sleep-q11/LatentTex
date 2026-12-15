@@ -140,10 +140,10 @@ def bench(out, dest):
     ctx.release()
 
 
-def collect(out,dest):
+def collect(out,dest,methods):
     rows = []
     for trial in range(2):
-        for k in METHODS[::1 if not trial else -1]:
+        for k in methods[::1 if not trial else -1]:
             result = subprocess.check_output([sys.executable,'-m','viewer.bench_wall','--source',str(out),
                                              '--memory',k],cwd=ROOT,text=True)
             data = json.loads(result)
@@ -158,12 +158,13 @@ if __name__=='__main__':
     p.add_argument('--out',type=Path)
     p.add_argument('--memory',choices=METHODS)
     p.add_argument('--collect',action='store_true')
+    p.add_argument('--methods',nargs='+',choices=METHODS,default=METHODS)
     args = p.parse_args()
     torch.set_num_threads(2)
     dest = args.out or args.source/'wall'
     if args.memory:
         memory(args.source,args.memory)
     elif args.collect:
-        collect(args.source,dest)
+        collect(args.source,dest,args.methods)
     else:
         bench(args.source,dest)

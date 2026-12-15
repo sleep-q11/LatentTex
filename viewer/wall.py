@@ -1,5 +1,6 @@
 """36 materials, one indirect draw list per shader family, no reference textures."""
 import ctypes as ct
+import csv
 from math import isqrt
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from src.bcn import MAPS
 from viewer.allocate import assets, package
 from viewer.render import pack, fuse, vector_weights
 
-METHODS = ('bc128','adaptive','bc256','qat4','bcf','auto')
+METHODS = ('bc128','adaptive','bc256','qat4','bcf','auto','hybrid')
 VERTEX = """#version 450
 #extension GL_ARB_shader_draw_parameters : require
 flat out int asset;
@@ -39,8 +40,15 @@ def extension(name, result, arg):
 def paths(out, method):
     if method not in METHODS:
         raise ValueError(method)
+    if method=='hybrid':
+        with (out/'hybrid.csv').open() as f:
+            selected = {r['material']:r['selected'] for r in csv.DictReader(f)}
     for index,(_,root,n,choice) in enumerate(assets()):
         mode = choice if method=='auto' else method
+        if method=='hybrid':
+            mode = selected[n]
+            if mode not in ('adaptive',choice):
+                raise ValueError(n)
         part = out/n/mode if mode=='adaptive' else package(root,n,mode)
         family = mode if mode in ('qat4','bcf') else 'bc'
         yield index, family, part
