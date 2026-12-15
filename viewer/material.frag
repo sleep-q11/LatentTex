@@ -1,6 +1,29 @@
 #version 330
 in vec2 screen;
 out vec4 result;
+#ifdef MULTI
+flat in int asset;
+#ifdef VECTOR
+struct Head { vec4 a[64]; vec2 b[16]; vec3 c[3]; };
+layout(std430,binding=1) readonly buffer Weights { Head heads[]; };
+#define wide heads[asset].a
+#define tail heads[asset].b
+#define bias heads[asset].c
+#endif
+layout(std430,binding=0) readonly buffer Images { uvec2 handles[]; };
+#ifdef BCF
+#define features0 sampler2D(handles[2*asset])
+#define features1 sampler2D(handles[2*asset+1])
+#elif defined(GATHER)
+#define codes usampler2DArray(handles[asset])
+#else
+#define bcColor sampler2D(handles[3*asset])
+#define bcXY sampler2D(handles[3*asset+1])
+#define bcArm sampler2D(handles[3*asset+2])
+#endif
+uniform int channel;
+uniform float lightAngle, exposure;
+#else
 #ifdef BCF
 uniform sampler2D features0, features1;
 #elif defined(GATHER)
@@ -20,12 +43,14 @@ uniform vec3 bias[3];
 #endif
 uniform vec2 size, pan, offset;
 uniform float zoom, split, lightAngle, exposure;
+#endif
 const float pi=3.14159265;
 struct Surface { vec3 base; vec3 n; vec3 arm; };
 
 vec3 safeNormal(vec3 v) {
     return dot(v,v)>1e-14 ? normalize(v) : vec3(0,0,1);
 }
+#ifndef TRADITIONAL
 vec3 sigmoid(vec3 x) { return 1.0/(1.0+exp(-x)); }
 
 // Each byte holds two features at the same texel. Interpolate AFTER unpacking.
@@ -109,15 +134,24 @@ Surface neural(vec2 uv) {
                    safeNormal(vec3(y[3],y[4],y[5]+1.)),
                    sigmoid(vec3(y[6],y[7],y[8])));
 }
+#endif
+#ifndef MULTI
 Surface original(vec2 uv) {
     return Surface(texture(baseMap,uv).rgb,safeNormal(texture(normalMap,uv).rgb),
                    texture(armMap,uv).rgb);
 }
+#endif
 Surface candidate(vec2 uv) {
+#if defined(MULTI) && !defined(TRADITIONAL)
+    return neural(uv);
+#else
+#ifndef MULTI
     if(!useBC) return neural(uv);
+#endif
     vec2 xy=2.*texture(bcXY,uv).rg-1.;
     float z=sqrt(max(0.,1.-dot(xy,xy)));
     return Surface(texture(bcColor,uv).rgb,safeNormal(vec3(xy,z)),texture(bcArm,uv).rgb);
+#endif
 }
 
 // Direct GGX lighting, Lambert diffuse and an approximate studio fill.
@@ -144,6 +178,9 @@ vec3 shade(Surface m, mat3 frame) {
 }
 
 void main(){
+#ifdef MULTI
+    result=vec4(shade(candidate(vec2(screen.x,1.-screen.y)),mat3(1.)),1.);
+#else
     vec2 uv=screen+offset;
     if(probe>0) {
         Surface s=neural(uv);
@@ -177,4 +214,5 @@ void main(){
         else result=vec4(shade(candidate(uv),frame),1.);
         if(viewMode==2 && abs(screen.x-split)*size.x<1.) result=vec4(.33,.97,.78,1.);
     }
+#endif
 }
