@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from scripts.cohort_data import audit, names
+from scripts.cohort_data import PIN, audit, names
 from scripts.fit_cohort import DEFAULT
 from src.material import load_maps, metrics
 from src.utils import write_json
@@ -26,15 +26,15 @@ def plane(scene, light, view=1, bc=False):
                       dtype=np.float32)/255
 
 
-def evaluate(root, out):
-    audit()
+def evaluate(root, out, partitions=None, pin=PIN):
+    audit(partitions, pin)
     torch.set_num_threads(2)
     qat = root/'qat'
     bcf = root/'bcf'
     manifests = [json.loads((p/'manifest.json').read_text()) for p in (qat,bcf)]
     for m,grid in zip(manifests,(128,220)):
         cfg = m['config']
-        if (cfg['materials']!=names() or cfg['size']!=256 or cfg['grid']!=grid
+        if (cfg['materials']!=names(partitions) or cfg['size']!=256 or cfg['grid']!=grid
                 or cfg['seeds']!=[42,43,44]):
             raise ValueError('Unexpected cohort configuration')
     out.mkdir(parents=True,exist_ok=False)
@@ -42,7 +42,7 @@ def evaluate(root, out):
     scalar = Renderer(ctx,'fast')
     feature = Renderer(ctx,'bcf')
     rows, renders, inputs = [], [], {}
-    for name in names():
+    for name in names(partitions):
         preview = out/'previews'/name
         preview.mkdir(parents=True)
         tex = load_maps(ROOT/'data/processed/pbr'/name,256)

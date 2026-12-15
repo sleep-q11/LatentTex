@@ -23,8 +23,8 @@ def groups():
     return {'pilot':cfg['pilot'],**cfg['groups']}
 
 
-def names():
-    items = sum(groups().values(),[])
+def names(partitions=None):
+    items = sum((groups() if partitions is None else partitions).values(),[])
     if len(set(items)) != len(items) or not all(n.replace('_','').isalnum() for n in items):
         raise ValueError('Duplicate or invalid material')
     return items
@@ -45,9 +45,9 @@ def files(name):
     return {key:meta[key]['1k']['jpg'] for key in KEYS}
 
 
-def download():
+def download(partitions=None, limit_mib=40):
     pending = []
-    for n in names():
+    for n in names(partitions):
         for k in KEYS:
             path = DATA/n/(k+'.jpg')
             if not path.exists():
@@ -66,7 +66,7 @@ def download():
         total = sum(m['size'] for _,_,m,c in jobs if not c)
         print('Missing',len(jobs),'download bytes',total,flush=True)
         # A fresh checkout also needs the four pilot sets.
-        if total>40*1024**2:
+        if total>limit_mib*1024**2:
             raise ValueError('Download limit exceeded')
         def fetch(job):
             n,k,m,cache = job
@@ -84,10 +84,10 @@ def download():
         list(pool.map(fetch,jobs))
 
 
-def audit():
+def audit(partitions=None, pin=PIN):
     out = {}
     seen = set()
-    for n in names():
+    for n in names(partitions):
         record = {'origin':'https://polyhaven.com/a/'+n}
         for k in KEYS:
             path = DATA/n/(k+'.jpg')
@@ -101,7 +101,7 @@ def audit():
                 seen.add(pixels)
             record[k] = dict(bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
         out[n] = record
-    if PIN.exists() and json.loads(PIN.read_text())!=out:
+    if pin.exists() and json.loads(pin.read_text())!=out:
         raise ValueError('Asset hashes changed')
     return out
 

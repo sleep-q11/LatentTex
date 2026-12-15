@@ -1,0 +1,6 @@
+brick: [broken_brick_wall, brown_brick_02]
+metal: [corrugated_iron, metal_plate, rusty_metal_sheet]
+wood: [fine_grained_wood, wood_plank_wall]
+mineral: [cracked_concrete, concrete_floor_02]
+ground: [gravel, forest_ground_04]
+soft: [fabric_leather_02]

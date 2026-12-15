@@ -16,7 +16,7 @@ from viewer.render import Renderer
 VIEWS = ((-.90,.125,.125),(-.15,.375,-.125),(.65,.625,.25),(1.35,.875,-.25))
 
 
-def check(root):
+def check(root, partitions=None):
     torch.set_num_threads(2)
     folder = root/'results'
     with (folder/'diagnostics.csv').open() as f:
@@ -27,7 +27,7 @@ def check(root):
     axis = ((np.arange(512)+.5)/512-.5)*2/.90
     mask = axis[:,None]**2+axis[None,:]**2<1
     rows = []
-    for n in names():
+    for n in names(partitions):
         for seed in (43,44):
             qat.load(root/'qat'/str(seed)/n/'qat4',n)
             bcf.load_bcf(root/'bcf'/str(seed)/n,256)
@@ -50,7 +50,7 @@ def check(root):
     bcf.release()
     ctx.release()
     csv_out(folder/'sphere.csv',rows)
-    new = [n for n in names() if n not in groups()['pilot']]
+    new = [n for n in names(partitions) if n not in groups()['pilot']]
     m = {k:np.array([mean(r[k] for r in rows if r['material']==n) for n in new])
          for k in ('qat4','bcf','auto')}
     best = np.maximum(m['qat4'],m['bcf'])
