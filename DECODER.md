@@ -52,4 +52,43 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m viewer --smoke --neural-only
 ~~~
 
-本机记录包括 [A 标量消融](outputs/runs/decoder_a/raw.csv)、[B 首测](outputs/runs/decoder_b/raw.csv)、[C 复测](outputs/runs/decoder_c/raw.csv)、[C 配置及哈希](outputs/runs/decoder_c/config.json) 和 [16 组九通道校验](outputs/runs/decoder_quality/quality.csv)。清单中的 Git 值为测量前基线，源码哈希标识未提交的实现。
+本机保留 [A 标量消融](outputs/runs/decoder_a/raw.csv)。仓库收录 [B 首测](research/2e/decoder_b/raw.csv)、[C 复测](research/2e/decoder_c/raw.csv)、[C 配置及哈希](research/2e/decoder_c/config.json) 和 [16 组九通道校验](research/2e/decoder_quality/quality.csv)。清单中的 Git 值为测量前基线，源码哈希标识当次实现，随后提交为 534c5fb。
+
+## 2E-2 · 两张 BC1 特征纹理的探索实验
+
+双击 [LatentTex-BC1.cmd](LatentTex-BC1.cmd) 进入 256² 材质对照，选择 Rusty Metal 03 和 Red Brick 观察相反结果。默认窗口仍优先显示 1K 的标量特征。所有质量数据都取自磁盘重读后的真实 GPU 输出。
+
+**实现边界**　从论文第 3 节移植端点和插值系数的量化感知训练，沿用本项目的 6→18→9 网络、五项损失与单级纹理。与论文的四纹理、多分辨率、多级过滤及 8×4 调度有区别。两次 textureLod 调用直接返回解压并双线性过滤后的特征。未使用协作向量。没有为提高结果调参或挑选种子。
+
+每张 BC1 为 220×220，55² 块，每块两个 RGB565 端点和 16 个二位选择器。[BC1 格式规则](https://learn.microsoft.com/en-us/windows/win32/direct3d9/opaque-and-1-bit-alpha-textures)要求四颜色模式的首端点较大。序列化时交换端点并反转等级，等值端点强制使用索引 0。PyTorch 用 sigmoid 和直通梯度学习参数，模拟理想插值。硬件舍入并未完全模拟。24 张实测特征对 texture2ddecoder 独立解码的最大差为 1/255。
+
+**控制条件**　重用 2D 四套贴图及 QAT4 包。匹配 42/43/44 种子、初始 MLP、4096 个连续 UV/步、1000 步、Adam 学习率和退火。BC1 从第一步量化，标量最后 300 步量化，网格尺寸和参数数量也不同，因此只能比较完整方案。12 次拟合分三批耗时 13.73 秒，PyTorch 峰值分配 54.86 MiB。GPU 计时沿用 2E-1 的协议，仅红砖种子 42，满屏平面。画质按四套材质、四方向、512² 同曝光画面取 PSNR 均值。
+
+| 256² 目标 | 文件 B | GPU 有效 B | 渲染 dB | 720p ms | 1080p ms | 1440p ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 传统 BC 128 | 49,152 | 49,152 | 35.54 | 0.039 | 0.088 | 0.158 |
+| 向量化 QAT4 | 50,463 | 50,340 | 37.84 | 0.103 | 0.250 | 0.438 |
+| 两张 BC1 特征 | 49,588 | 49,588 | 37.68 | 0.086 | 0.213 | 0.368 |
+
+BC1 包按两张裸块文件加 1188 B 解码器计费，QAT4 含文件头，传统 BC 无容器头。未计入实验清单和驱动分配。此次 1080p 绘制中位时间比 QAT4 少 14.8%，P95 为 0.252 与 0.255 ms，尾部差别很小。两个方案都慢于传统 BC。
+
+| 材质 | QAT4 dB | BC1 特征 dB | 差值 dB |
+|---|---:|---:|---:|
+| 红砖 | 36.57 | 34.41 | −2.17 |
+| 木板 | 39.41 | 39.07 | −0.33 |
+| 锈金属 03 | 39.67 | 40.97 | +1.29 |
+| 锈金属 04 | 35.72 | 36.27 | +0.55 |
+
+BC1 的颜色 PSNR 从 33.10 提升至 33.25 dB，平均法线误差从 1.838° 变为 1.840°，渲染反而低 0.16 dB。红砖还落后于传统 BC 的 35.07 dB。现有证据支持继续按材质对比，尚不足以替换默认模型。后续优先核对砖缝的通道误差与块边界关系，再考察多分辨率布局。
+
+[训练清单](research/2e/bcf_results/fit.json) · [逐材质评分](research/2e/bcf_results/attributes.csv) · [光照结果](research/2e/bcf_results/lights.csv) · [交错计时](research/2e/bcf_results/raw.csv) · [源码与模型哈希](research/2e/bcf_results/run.json) · [本机裁切图](outputs/runs/bcf_results/crops.png)
+
+复跑需要已经按 [2D 步骤](VIEWER.md) 生成 qat_v2 包、BC 对照和四套原图。下例用于首次生成。已有数据时复制配置并更换 run_dir，给研究脚本传入对应的 --root 和全新的 --out，给窗口传入 --bcf-root 和 --bcf-scores。需要支持 S3TC 的 OpenGL 设备。单元测试核对位序、交换、等值端点、梯度与独立解码。
+
+~~~powershell
+& $py -m scripts.fit_bcf --config configs/bcf.yaml
+& $py -m viewer.study_bcf --out outputs/runs/bcf_results
+& $py -m viewer --bcf
+& $py -m viewer --bcf --neural-only --smoke
+& $py -m unittest discover -s tests -v
+~~~

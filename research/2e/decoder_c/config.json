@@ -1,0 +1,33 @@
+{
+  "git": "eeeeb8c7c2641da1204f42994c2e3eb8c5372a8c",
+  "hashes": {
+    "viewer/render.py": "0242edb9413613b6eb802cd703b3bd9d8bce8840bf36d5873a6d5ee46f0b0773",
+    "viewer/material.frag": "3a9f8a96408714a853b6fdfb8b66606679d2276fba666f3efebccff45fc33859",
+    "viewer/profile.py": "2651670835d052fc418954094b5e4c32bcebac38c5b8012f5df6770362431bf8",
+    "outputs/runs/qat_1k/42/red_brick/qat4/decoder.bin": "948d2cb9e13e7e6565de40231383ad694d8742efa9676c78219ed2452eff950e",
+    "outputs/runs/qat_1k/42/red_brick/qat4/grid0.ltx": "fe1ecaa42e2a42278b65a637bdb92d17eba9d02442a93303d4194f34b20561f0",
+    "outputs/runs/qat_1k/42/red_brick/qat4/grid1.ltx": "c3175db45e3498efd50fbafc2f8cca1a30b0f15246ea8ba2c36005a53a5cc82c",
+    "outputs/runs/qat_1k/42/red_brick/qat4/grid2.ltx": "e37e0fb8891412d17e1eab91f6de6a9ce2b93bd09638072edff4b28742822755",
+    "outputs/runs/qat_1k/42/red_brick/qat4/grid3.ltx": "4f06057434e01b3024ccfbad1b4ccd3df755fbb292fda477aac4864358beced8",
+    "outputs/runs/qat_1k/42/red_brick/qat4/grid4.ltx": "2d384f19e65085307dfc08b8c1b4c113c46d436472a2e595a60ae8ca527cbf2c",
+    "outputs/runs/qat_1k/42/red_brick/qat4/grid5.ltx": "8189283e0ea747e91852848043734884f078d17ac9885e5b3a1293cfefecfade",
+    "outputs/runs/qat_1k/bc/red_brick/512/arm.bc7": "a40054779fd81077a31f38eab62860b10827025944ada7b9d1937bfcef90cba8",
+    "outputs/runs/qat_1k/bc/red_brick/512/color.bc7": "a389a65364cccef39c3060fce34299885fef27d7d460139ef331f038ae38a91e",
+    "outputs/runs/qat_1k/bc/red_brick/512/xy.bc5": "5346e590218e89549bd327213fa5eac667c7463373746a4931591a845c23af46"
+  },
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "version": "3.3.0 NVIDIA 621.01",
+  "seed": 42,
+  "query_draws": 4,
+  "warm_seconds": 1.5,
+  "rounds": 60,
+  "payload": {
+    "bc512": 786432,
+    "original": 787668,
+    "fixed": 787668,
+    "fused": 787620,
+    "gather": 787620,
+    "vector": 787620,
+    "fast": 787620
+  }
+}

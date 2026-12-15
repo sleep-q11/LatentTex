@@ -1,7 +1,9 @@
 #version 330
 in vec2 screen;
 out vec4 result;
-#ifdef GATHER
+#ifdef BCF
+uniform sampler2D features0, features1;
+#elif defined(GATHER)
 uniform usampler2DArray codes;
 #else
 uniform usampler2D codes;
@@ -27,7 +29,7 @@ vec3 safeNormal(vec3 v) {
 vec3 sigmoid(vec3 x) { return 1.0/(1.0+exp(-x)); }
 
 // Each byte holds two features at the same texel. Interpolate AFTER unpacking.
-#ifndef GATHER
+#if !defined(GATHER) && !defined(BCF)
 uint fetch(ivec2 p,int layer,int side) {
     ivec2 q=(p+side)%side;
     return texelFetch(codes, q+ivec2(0,layer*side), 0).r;
@@ -38,6 +40,11 @@ float bilinear(uvec4 a,vec2 t) {
     return mix(mix(v.x,v.y,t.x),mix(v.z,v.w,t.x),t.y);
 }
 Surface neural(vec2 uv) {
+#ifdef BCF
+    vec3 a=textureLod(features0,uv,0.).rgb;
+    vec3 b=textureLod(features1,uv,0.).rgb;
+    float z[6]=float[6](a.x,a.y,a.z,b.x,b.y,b.z);
+#else
     int side=textureSize(codes,0).x;
     vec2 p=fract(uv)*float(side)-0.5;
     ivec2 q=ivec2(floor(p));
@@ -67,6 +74,7 @@ Surface neural(vec2 uv) {
 #endif
 #ifndef FUSED
     for(int i=0;i<6;++i) z[i]=low[i]+stepSize[i]*z[i];
+#endif
 #endif
     float y[9];
 #ifdef VECTOR

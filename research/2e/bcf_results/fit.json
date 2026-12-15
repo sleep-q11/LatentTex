@@ -1,0 +1,43 @@
+{
+  "config": {
+    "materials": [
+      "red_brick",
+      "wood_planks",
+      "rusty_metal_03",
+      "rusty_metal_04"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "size": 256,
+    "grid": 220,
+    "steps": 1000,
+    "samples": 4096,
+    "grid_lr": 0.04,
+    "head_lr": 0.01,
+    "warmup": 700,
+    "final_lr_factor": 0.05,
+    "device": "cuda",
+    "run_dir": "outputs/runs/bcf_220"
+  },
+  "inputs": {
+    "red_brick": "db2513cbd9f956ed6c09ae144f93efd292cb038204e0ed0266c2e21eb33074c9",
+    "wood_planks": "07d1a3c8f4b62e87555cb289158f81806c575cce540aa9d80570e99a3a89f2f4",
+    "rusty_metal_03": "79ae9e3610b140e9326278012d2d2e7c21ea24a940c1ef476dfd44954c489263",
+    "rusty_metal_04": "b74c4a86d31b4f86ebd4dd084974c5be0ae8bb0b3c394ffa64a27e527866435e"
+  },
+  "torch": "2.11.0+cu128",
+  "git": "534c5fbe3cc409f618312a1da98685b1bcac5348",
+  "hashes": {
+    "src/bcf.py": "4dfbc75e8bd46a7afdc47066c5aa4da5b9072fcc524d720a340798518eea02c1",
+    "scripts/fit_bcf.py": "c3fdeca391e59777995cb3f57f21c03b69e9e989aa1aacc40f2f638de252cc7c",
+    "scripts/ablate_material.py": "dd446734bc4594a243b582d7a390c6372ebfcb704b766f070141b80182fe971a",
+    "models/material.py": "e1a4fb3fe1db683355aedb2e6f8fc0212414e18631bea2e307ef6de4f9c760c4",
+    "src/material.py": "d39775fa6c9fc324550c322154a61613bcfc55ce05559d952ccf7414163a5013",
+    "src/utils.py": "a541d8ba90b3a51e576e43f88559b1bf4cd80abdc83cd0e1674c87d8f00ecf1e"
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda": "12.8"
+}

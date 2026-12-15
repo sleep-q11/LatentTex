@@ -22,7 +22,7 @@ def digest(path):
 
 def time_draw(scene, size, label, repeat):
     # Submit state outside the timer. One identical pass also warms texture caches.
-    scene.draw(size, model=0, view=1, bc=label == 'bc512')
+    scene.draw(size, model=0, view=1, bc=label.startswith('bc') and label[2:].isdigit())
     query = scene.ctx.query(time=True)
     with query:
         for _ in range(repeat):
@@ -35,7 +35,7 @@ def measure(ctx, scenes, size, seed, count=60, repeat=4):
     fb = ctx.simple_framebuffer(size)
     fb.use()
     for name, scene in scenes.items():
-        scene.draw(size, model=0, view=1, bc=name == 'bc512')
+        scene.draw(size, model=0, view=1, bc=name.startswith('bc') and name[2:].isdigit())
         if np.ptp(np.frombuffer(fb.read(), np.uint8)) == 0:
             raise RuntimeError(name)
     ctx.finish()
@@ -54,11 +54,11 @@ def measure(ctx, scenes, size, seed, count=60, repeat=4):
     return rows
 
 
-def summary(rows, labels):
+def summary(rows, labels, baseline='bc512'):
     out = []
     for width, height in SIZES:
         a = [r for r in rows if r['width']==width]
-        bc = np.array([r['bc512'] for r in a])
+        bc = np.array([r[baseline] for r in a])
         for label in labels:
             ms = np.array([r[label] for r in a])
             out.append(dict(width=width, height=height, method=label, p50=np.median(ms),

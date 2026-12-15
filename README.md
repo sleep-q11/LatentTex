@@ -4,6 +4,8 @@ Latent Texture Representation & Compression
 
 [2E · GPU 解码性能与 BC1 研究](DECODER.md) 纳入 Intel HPG 2025 论文、公开 SDK 与本项目的验证方案。
 
+默认 Viewer 已启用 4 位向量化解码。双击 [LatentTex-BC1.cmd](LatentTex-BC1.cmd) 进入 256² 实验，切换 BC1 features、QAT 4-bit 和 BCn 128。训练和评分步骤见 [2E 实验记录](DECODER.md)。
+
 **实时演示**　双击 [LatentTex.cmd](LatentTex.cmd) 或在根目录运行 `.\.venv\Scripts\python.exe -m viewer`。本机已有 1K 材质包。查看 [Viewer 使用说明与 4 位量化训练报告](VIEWER.md)，包含对照结果、操作方法与复跑步骤。
 
 [2C · 通道分配与贴图错位实验](PBR_2C.md) 对比了两种独立法线预算与联合解码，包含两组空间偏移和 3、6、12 通道的率失真结果。

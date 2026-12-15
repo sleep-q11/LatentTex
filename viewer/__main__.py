@@ -37,7 +37,7 @@ def style():
 
 
 class View:
-    def __init__(self, ctx, root, neural_only=False, original=False):
+    def __init__(self, ctx, root, neural_only=False, original=False, bcf=None, scores=None):
         self.root = root
         self.ctx = ctx
         self.fast = 'fast' if 'GL_ARB_texture_gather' in ctx.extensions else 'vector'
@@ -52,6 +52,12 @@ class View:
         self.seed = str(cfg['seeds'][0])
         with (root/'scores.csv').open() as f:
             self.scores = list(csv.DictReader(f))
+        self.bcf = bcf
+        if bcf:
+            self.methods = ['bcf', *self.methods]
+            self.titles = ['BC1 features   /   220', *self.titles]
+            with scores.open() as f:
+                self.scores.extend(r for r in csv.DictReader(f) if r['method']=='bcf')
         self.index = self.method = self.channel = 0
         self.view, self.model = (1 if neural_only else 2), 1
         self.loaded = None
@@ -97,15 +103,20 @@ class View:
             self.spin = False
         ui.pop_item_width()
         name, method = self.names[self.index], self.methods[self.method]
-        self.bc = method.startswith('bc')
+        self.bc = method.startswith('bc') and method[2:].isdigit()
         if self.loaded != (name, method):
             variant = self.fast if method in ('qat4', 'ptq4') and not self.original else 'original'
+            if method=='bcf':
+                variant = 'bcf'
             if self.renderer is None or self.renderer.variant != variant:
                 if self.renderer is not None:
                     self.renderer.release()
                 self.renderer = Renderer(self.ctx, variant)
-            self.renderer.load(self.root/self.seed/name/('qat4' if self.bc else method),
-                               None if self.neural_only else name)
+            ref = None if self.neural_only else name
+            if method=='bcf':
+                self.renderer.load_bcf(self.bcf/self.seed/name,self.size,ref)
+            else:
+                self.renderer.load(self.root/self.seed/name/('qat4' if self.bc else method),ref)
             if self.bc:
                 side = int(method[2:])
                 self.renderer.load_bc(self.root/'bc'/name/str(side),side)
@@ -153,12 +164,21 @@ class View:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--run', type=Path, default=HD if (HD/'scores.csv').exists() else RUN)
+    p.add_argument('--run', type=Path)
+    p.add_argument('--bcf', action='store_true', help='Compare the experimental BC1 features on 256px assets')
+    p.add_argument('--bcf-root',type=Path,default=RUN.parent/'bcf_220')
+    p.add_argument('--bcf-scores',type=Path,default=RUN.parent/'bcf_results/attributes.csv')
     p.add_argument('--smoke', action='store_true', help='Render hidden frames and exit')
     p.add_argument('--neural-only', action='store_true', help='Never load original images or BCn textures')
     p.add_argument('--original', action='store_true', help='Use the original scalar decoder')
     p.add_argument('--capture', type=Path, help='Optional screenshot destination for --smoke')
     args = p.parse_args()
+    if args.bcf:
+        if args.run or not args.bcf_scores.is_file() or not (args.bcf_root/'manifest.json').is_file():
+            p.error('Use --bcf without --run after scripts.fit_bcf and viewer.study_bcf')
+        args.run = RUN
+    elif not args.run:
+        args.run = HD if (HD/'scores.csv').exists() else RUN
     if not (args.run/'scores.csv').exists():
         p.error('Run python -m scripts.fit_qat then python -m scripts.score_qat first')
     torch.set_num_threads(2)
@@ -180,7 +200,8 @@ def main():
         ui.get_io().set_ini_filename(None)
         style()
         impl = GlfwRenderer(win)
-        scene = View(ctx,args.run,args.neural_only,args.original)
+        scene = View(ctx,args.run,args.neural_only,args.original,
+                     args.bcf_root if args.bcf else None,args.bcf_scores)
         frame = 0
         while not glfw.window_should_close(win):
             glfw.poll_events()

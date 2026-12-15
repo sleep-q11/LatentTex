@@ -70,7 +70,7 @@ class Renderer:
     def __init__(self, ctx, variant='original'):
         self.ctx = ctx
         self.variant = variant
-        self.flags = VARIANTS[variant]
+        self.flags = ('BCF','VECTOR') if variant=='bcf' else VARIANTS[variant]
         header = '#version 330\n'
         if 'GATHER' in self.flags:
             header += '#extension GL_ARB_texture_gather : require\n'
@@ -80,9 +80,14 @@ class Renderer:
         self.vao = ctx.vertex_array(self.program, [])
         self.textures = []
         self.blocks = []
+        self.features = []
         for i, key in enumerate(('codes', 'baseMap', 'normalMap', 'armMap',
                                  'bcColor', 'bcXY', 'bcArm')):
-            self.program[key] = i
+            if key in self.program:
+                self.program[key] = i
+        if variant=='bcf':
+            self.program['features0'] = 0
+            self.program['features1'] = 7
 
     def load_bc(self, folder, width):
         if not self.blocks:
@@ -101,6 +106,43 @@ class Renderer:
             self.bc_bytes += int(GL.glGetTexLevelParameteriv(target, 0, GL.GL_TEXTURE_COMPRESSED_IMAGE_SIZE))
         GL.glActiveTexture(GL.GL_TEXTURE0)
 
+    def load_bcf(self, folder, size, reference=None):
+        if self.variant!='bcf':
+            raise ValueError('Need a BC1 shader')
+        from math import isqrt
+        weights = np.fromfile(folder/'weights.f32',dtype='<f4')
+        if weights.shape!=(297,) or not np.isfinite(weights).all():
+            raise ValueError('Invalid BCF decoder')
+        data = [(folder/f'feat{i}.bc1').read_bytes() for i in range(2)]
+        width = isqrt(2*len(data[0]))
+        if not width or width%4 or any(len(b)*2!=width**2 for b in data):
+            raise ValueError('Invalid BC1 payload')
+        for tex in self.textures:
+            tex.release()
+        self.textures = []
+        if not self.features:
+            self.features = list(GL.glGenTextures(2))
+        self.bytes = weights.nbytes
+        target = GL.GL_TEXTURE_2D
+        for idx,raw in zip(self.features,data):
+            GL.glBindTexture(target,idx)
+            GL.glTexParameteri(target,GL.GL_TEXTURE_MIN_FILTER,GL.GL_LINEAR)
+            # GL_COMPRESSED_RGB_S3TC_DXT1_EXT
+            GL.glCompressedTexImage2D(target,0,0x83F0,width,width,0,raw)
+            self.bytes += int(GL.glGetTexLevelParameteriv(target,0,GL.GL_TEXTURE_COMPRESSED_IMAGE_SIZE))
+        self.upload_weights(fuse(weights,[-2.]*6,[4.]*6))
+        self.load_reference(reference,size)
+
+    def upload_weights(self,weights):
+        p = self.program
+        if 'VECTOR' in self.flags:
+            values = vector_weights(weights)
+            p['wide'].write(values[:256].tobytes())
+            p['tail'].write(values[256:288].tobytes())
+            p['bias'].write(values[288:].tobytes())
+        else:
+            p['w'].write(weights.tobytes())
+
     def load(self, folder, reference=None):
         size, depth, data, weights, lows, steps = pack(folder)
         if 'FOUR' in self.flags and depth != 4:
@@ -115,13 +157,7 @@ class Renderer:
         else:
             p['low'].value = lows
             p['stepSize'].value = steps
-        if 'VECTOR' in self.flags:
-            values = vector_weights(weights)
-            p['wide'].write(values[:256].tobytes())
-            p['tail'].write(values[256:288].tobytes())
-            p['bias'].write(values[288:].tobytes())
-        else:
-            p['w'].write(weights.tobytes())
+        self.upload_weights(weights)
         layers, h, w = data.shape
         if 'GATHER' in self.flags:
             codes = self.ctx.texture_array((w,h,layers),1,data.tobytes(),dtype='u1')
@@ -130,6 +166,9 @@ class Renderer:
         codes.filter = (gl.NEAREST, gl.NEAREST)
         self.textures = [codes]
         self.bytes = data.nbytes + weights.nbytes + (0 if 'FUSED' in self.flags else 12*4)
+        self.load_reference(reference,size)
+
+    def load_reference(self,reference,size):
         if reference is not None:
             tex = load_maps(ROOT/'data/processed/pbr'/reference, size)
             for part in tex[0].permute(1, 2, 0).split(3, -1):
@@ -138,12 +177,15 @@ class Renderer:
         self.bind()
 
     def bind(self):
-        for i, texture in enumerate(self.textures):
+        for i, texture in enumerate(self.textures,start=int(bool(self.features))):
             texture.use(i)
+        for unit, idx in zip((0,7),self.features):
+            GL.glActiveTexture(GL.GL_TEXTURE0+unit)
+            GL.glBindTexture(GL.GL_TEXTURE_2D,idx)
         for i, idx in enumerate(self.blocks):
             GL.glActiveTexture(GL.GL_TEXTURE0+4+i)
             GL.glBindTexture(GL.GL_TEXTURE_2D,idx)
-        if self.blocks:
+        if self.blocks or self.features:
             GL.glActiveTexture(GL.GL_TEXTURE0)
 
     def draw(self, size, model=1, view=2, channel=0, zoom=.82, pan=(0.,0.),
@@ -166,6 +208,8 @@ class Renderer:
         return img
 
     def release(self):
+        if self.features:
+            GL.glDeleteTextures(self.features)
         if self.blocks:
             GL.glDeleteTextures(self.blocks)
         for tex in self.textures:
