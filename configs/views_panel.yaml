@@ -1,0 +1,6 @@
+metal: [blue_metal_plate, green_metal_rust, metal_plate_02]
+wood: [dark_wood, oak_wood_planks, rosewood_veneer_02]
+brick: [brick_wall_005, dark_brick_wall]
+mineral: [smooth_concrete_floor, concrete_wall_003]
+ground: [sandy_gravel]
+soft: [fabric_leather_01]

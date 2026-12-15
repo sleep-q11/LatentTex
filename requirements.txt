@@ -11,4 +11,5 @@ imgui-bundle==1.93.101
 PyOpenGL==4.0.0
 ispc-texcomp==1.0.1
 texture2ddecoder==1.0.6
+flip-evaluator==1.7
 
