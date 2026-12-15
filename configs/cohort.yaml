@@ -1,0 +1,8 @@
+pilot: [red_brick, wood_planks, rusty_metal_03, rusty_metal_04]
+groups:
+  brick: [brick_wall_001, brick_floor, red_bricks_02, painted_brick]
+  rust: [rusty_metal, rusty_metal_02, rusty_metal_05, rusty_painted_metal]
+  wood: [wood_floor, dark_wooden_planks, plywood]
+  mineral: [concrete_floor_01, concrete_wall_001, grey_plaster]
+  ground: [cobblestone_01, sand_01, rocky_terrain_02]
+  soft: [denim_fabric, leather_white, brown_leather]

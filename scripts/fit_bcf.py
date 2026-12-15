@@ -58,8 +58,10 @@ def fit(cfg, tex, seed, root):
 if __name__=='__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--config',default='configs/bcf.yaml')
-    cfg = load_yaml(ROOT/p.parse_args().config)
-    control = ROOT/'outputs/runs/qat_v2'
+    p.add_argument('--control',default='outputs/runs/qat_v2')
+    args = p.parse_args()
+    cfg = load_yaml(ROOT/args.config)
+    control = ROOT/args.control
     manifest = json.loads((control/'manifest.json').read_text())
     for k,v in cfg.items():
         if k not in ('grid','run_dir') and manifest['config'][k]!=v:
