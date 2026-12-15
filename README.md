@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+[2E · GPU 解码性能与 BC1 研究](DECODER.md) 纳入 Intel HPG 2025 论文、公开 SDK 与本项目的验证方案。
+
 **实时演示**　双击 [LatentTex.cmd](LatentTex.cmd) 或在根目录运行 `.\.venv\Scripts\python.exe -m viewer`。本机已有 1K 材质包。查看 [Viewer 使用说明与 4 位量化训练报告](VIEWER.md)，包含对照结果、操作方法与复跑步骤。
 
 [2C · 通道分配与贴图错位实验](PBR_2C.md) 对比了两种独立法线预算与联合解码，包含两组空间偏移和 3、6、12 通道的率失真结果。
