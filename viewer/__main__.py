@@ -53,11 +53,20 @@ class View:
         with (root/'scores.csv').open() as f:
             self.scores = list(csv.DictReader(f))
         self.bcf = bcf
+        self.picks = {}
         if bcf:
             self.methods = ['bcf', *self.methods]
             self.titles = ['BC1 features   /   220', *self.titles]
             with scores.open() as f:
                 self.scores.extend(r for r in csv.DictReader(f) if r['method']=='bcf')
+            diagnostics = scores.with_name('diagnostics.csv')
+            if diagnostics.exists():
+                with diagnostics.open() as f:
+                    self.picks = {r['material']:r['choice'] for r in csv.DictReader(f)}
+                if set(self.names)!=set(self.picks) or not set(self.picks.values())<={'qat4','bcf'}:
+                    raise ValueError('Mismatched material choices')
+                self.methods = ['auto',*self.methods]
+                self.titles = ['Auto   /   Preview',*self.titles]
         self.index = self.method = self.channel = 0
         self.view, self.model = (1 if neural_only else 2), 1
         self.loaded = None
@@ -103,6 +112,8 @@ class View:
             self.spin = False
         ui.pop_item_width()
         name, method = self.names[self.index], self.methods[self.method]
+        if method=='auto':
+            method = self.picks[name]
         self.bc = method.startswith('bc') and method[2:].isdigit()
         if self.loaded != (name, method):
             variant = self.fast if method in ('qat4', 'ptq4') and not self.original else 'original'
@@ -151,6 +162,8 @@ class View:
             badge(width+20,20,'REFERENCE')
         if self.view in (1,2):
             label = self.titles[self.method].upper()
+            if self.methods[self.method]=='auto':
+                label = 'AUTO   /   '+('BC1 FEATURES' if method=='bcf' else 'QAT4')
             badge(w-ui.calc_text_size(label).x-44,20,label)
         if self.view == 3:
             badge(width+20,20,'MAX RGB ERROR   /   10x')
@@ -165,6 +178,8 @@ class View:
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--run', type=Path)
+    p.add_argument('--cohort',nargs='?',type=Path,const=RUN.parent/'cohort24',
+                   help='View all 24 paired materials, optionally from another run')
     p.add_argument('--bcf', action='store_true', help='Compare the experimental BC1 features on 256px assets')
     p.add_argument('--bcf-root',type=Path,default=RUN.parent/'bcf_220')
     p.add_argument('--bcf-scores',type=Path,default=RUN.parent/'bcf_results/attributes.csv')
@@ -173,7 +188,16 @@ def main():
     p.add_argument('--original', action='store_true', help='Use the original scalar decoder')
     p.add_argument('--capture', type=Path, help='Optional screenshot destination for --smoke')
     args = p.parse_args()
-    if args.bcf:
+    if args.cohort:
+        if args.run or args.bcf:
+            p.error('Use --cohort alone to select the paired run')
+        args.run = args.cohort/'qat'
+        args.bcf_root = args.cohort/'bcf'
+        args.bcf_scores = args.cohort/'results/attributes.csv'
+        args.bcf = True
+        if not args.bcf_scores.is_file():
+            p.error('First run scripts.fit_cohort and viewer.cohort')
+    elif args.bcf:
         if args.run or not args.bcf_scores.is_file() or not (args.bcf_root/'manifest.json').is_file():
             p.error('Use --bcf without --run after scripts.fit_bcf and viewer.study_bcf')
         args.run = RUN
@@ -202,6 +226,7 @@ def main():
         impl = GlfwRenderer(win)
         scene = View(ctx,args.run,args.neural_only,args.original,
                      args.bcf_root if args.bcf else None,args.bcf_scores)
+        cycles = len(scene.names)*len(scene.methods) if args.cohort else 10
         frame = 0
         while not glfw.window_should_close(win):
             glfw.poll_events()
@@ -218,6 +243,8 @@ def main():
                 start = time.perf_counter()
             if args.smoke and frame >= 142:
                 scene.index,scene.method = frame%len(scene.names),frame%len(scene.methods)
+                if args.cohort:
+                    scene.method,scene.index = divmod(frame-142,len(scene.names))
                 scene.view = 1 if args.neural_only else frame%4
                 scene.channel,scene.model = frame%7,frame%2
             scene.panel(w,h,300)
@@ -241,7 +268,7 @@ def main():
                     raise RuntimeError((frame,err))
             glfw.swap_buffers(win)
             frame += 1
-            if args.smoke and frame==152:
+            if args.smoke and frame==142+cycles:
                 print(ctx.info['GL_RENDERER'],frame,'frames',ctx.error)
                 break
         scene.renderer.release()

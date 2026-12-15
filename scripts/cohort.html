@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentTex · 24 套材质对照</title>
+<style>
+*{box-sizing:border-box} body{margin:auto;padding:28px;max-width:1500px;background:#10171e;color:#e1eaf2;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+header,.tools,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:26px;margin:0} h2{margin:6px 0;font-size:21px}p,small{color:#a4b4c5}b{color:#74e1c5}
+main{display:grid;grid-template-columns:320px 1fr;gap:24px;margin-top:24px}
+aside,section{min-width:0}select,button{font:inherit;color:inherit;background:#1d2935;border:1px solid #354352;border-radius:6px;padding:7px;cursor:pointer}
+button:hover{background:#2c3b4b}select{flex:1;min-width:0}#list{max-height:68vh;overflow:auto;margin-top:10px}
+.row{width:100%;border:0;background:none;padding:10px;text-align:left;gap:4px;font-size:14px}
+.row[aria-current=true]{background:#283c48;box-shadow:inset 3px 0 #81e3c8}
+.row span{font-variant-numeric:tabular-nums}
+.pos{color:#7de6c7}.neg{color:#ffb688}.tools{flex-wrap:wrap}
+#images{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0}img{display:block;width:100%;border-radius:8px}figcaption{display:flex;justify-content:space-between;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
+@media(min-width:901px){#images{width:100%;max-width:max(540px,calc(100vh - 310px));margin:0 auto}section p{font-size:13px}}
+#summary{background:#1a2834;border-radius:8px;padding:12px 16px;margin:10px 0 15px}
+#stat{font-size:15px}#zoom{accent-color:#66d7ba} .tile{overflow:hidden;border-radius:8px}
+@media(max-width:900px){main{grid-template-columns:1fr} #list{max-height:185px}header{align-items:start;flex-direction:column}body{padding:14px}}
+</style>
+<header><h1><b>LatentTex</b>　材质对照实验</h1><small>2F　/　LOD 0　/　256 × 256</small></header>
+<p>左列数值为 BC1 特征减去 QAT4 的渲染 PSNR。正值表示 BC1 特征更好。分数按材质在 4 个方向取平均，神经方案另平均 3 个种子。</p>
+<main><aside>
+<div class="tools"><select id="filter" aria-label="材质分组"></select><select id="sort" aria-label="排序"><option value="0">分组顺序</option><option value="1">BC1 优先</option><option value="-1">QAT4 优先</option></select></div>
+<div id="summary"></div><div id="list"></div></aside>
+<section><div class="tools"><div><small id="group"></small><h2 id="name"></h2></div>
+<label>同步放大　<input id="zoom" type="range" min="1" max="4" step=".1" value="1"></label>
+<button id="toggle">显示全分辨率 BC</button></div>
+<div id="images"></div>
+<p>示例画面采用种子 42、光源角 −0.45 弧度。移动指针可同步检查局部。图片为实际 GPU 输出，分数汇总了全部光照。BC 256 的文件约为其他方案的四倍，仅作为质量参照。</p>
+</section></main>
+<script>
+const assets=/*DATA*/;
+const el=id=>document.getElementById(id);
+const groups={new:'新增 20 套',all:'全部 24 套',brick:'砖',rust:'锈金属',wood:'木材',mineral:'混凝土与灰泥',ground:'地表',soft:'织物与皮革',pilot:'先导 4 套'};
+const labels={ref:'原始参考',bc128:'BC 128',bc256:'BC 256',qat4:'QAT4',bcf:'BC1 特征'};
+const bytes={bc128:'49,152 B',bc256:'196,608 B',qat4:'50,463 B',bcf:'49,588 B'};
+let selected, full=false;
+const fmt=v=>(v>0?'+':'')+v.toFixed(2);
+const title=s=>s.replaceAll('_',' ');
+for(const [id,label] of Object.entries(groups))el('filter').add(new Option(label,id));
+function zoom(){document.querySelectorAll('img').forEach(im=>im.style.transform='scale('+el('zoom').value+')')}
+function choose(a){
+ selected=a;el('name').textContent=title(a.material);el('group').textContent=groups[a.group]+'　/　差值 '+fmt(a.delta)+' dB';
+ document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-current',String(b.value===a.material)));
+ el('images').replaceChildren();
+ for(const k of ['ref',full?'bc256':'bc128','qat4','bcf']){
+  const fig=document.createElement('figure'), cap=document.createElement('figcaption');
+  cap.innerHTML='<strong>'+labels[k]+'</strong>'+(k==='ref'?'': '<small>'+bytes[k]+'</small><b>'+a[k].toFixed(2)+' dB</b>');
+  const tile=document.createElement('div');tile.className='tile';const img=new Image();
+  img.alt=title(a.material)+' '+labels[k];img.src='previews/'+a.material+'/'+k+'.png';
+  tile.onpointermove=e=>{const r=tile.getBoundingClientRect();document.querySelectorAll('img').forEach(x=>x.style.transformOrigin=100*(e.clientX-r.left)/r.width+'% '+100*(e.clientY-r.top)/r.height+'%')};
+  tile.append(img);fig.append(cap,tile);el('images').append(fig)
+ }
+ zoom()
+}
+function refresh(){
+ const g=el('filter').value,order=Number(el('sort').value);
+ const data=assets.filter(a=>g==='all'||(g==='new'?a.group!=='pilot':a.group===g)).sort((a,b)=>order*(b.delta-a.delta));
+ el('summary').textContent='BC1 领先 '+data.filter(a=>a.delta>0).length+' / '+data.length+'　平均 '+fmt(data.reduce((s,a)=>s+a.delta,0)/data.length)+' dB';
+ el('list').replaceChildren();
+ for(const a of data){let b=document.createElement('button');b.className='row';b.value=a.material;
+ b.innerHTML=title(a.material)+'<span class="'+(a.delta>0?'pos':'neg')+'">'+fmt(a.delta)+'</span>';b.onclick=()=>choose(a);el('list').append(b)}
+ choose(data[0])
+}
+el('filter').onchange=el('sort').onchange=refresh;el('zoom').oninput=zoom;
+el('toggle').onclick=()=>{full=!full;el('toggle').textContent=full?'显示相近预算 BC':'显示全分辨率 BC';choose(selected)};
+refresh()
+</script></html>

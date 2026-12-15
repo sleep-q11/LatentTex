@@ -4,7 +4,6 @@ import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
-from pathlib import Path
 import time
 from urllib.error import URLError
 
@@ -66,7 +65,8 @@ def download():
             jobs.append((n,k,info,cached))
         total = sum(m['size'] for _,_,m,c in jobs if not c)
         print('Missing',len(jobs),'download bytes',total,flush=True)
-        if total>36*1024**2:
+        # A fresh checkout also needs the four pilot sets.
+        if total>40*1024**2:
             raise ValueError('Download limit exceeded')
         def fetch(job):
             n,k,m,cache = job

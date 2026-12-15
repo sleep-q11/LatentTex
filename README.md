@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**24 套材质对照**　双击 [LatentTex-24.cmd](LatentTex-24.cmd) 试用 256² 自动选型，或查看[离线同步放大对照](outputs/runs/cohort24/results/index.html)。[2F 复测报告](research/2f/README.md) 收录实验条件、原始测量与复跑步骤。默认 1K 入口保留原四套。
+
 [2E · GPU 解码性能与 BC1 研究](DECODER.md) 纳入 Intel HPG 2025 论文、公开 SDK 与本项目的验证方案。
 
 默认 Viewer 已启用 4 位向量化解码。双击 [LatentTex-BC1.cmd](LatentTex-BC1.cmd) 进入 256² 实验，切换 BC1 features、QAT 4-bit 和 BCn 128。训练和评分步骤见 [2E 实验记录](DECODER.md)。
