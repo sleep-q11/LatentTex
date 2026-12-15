@@ -37,7 +37,7 @@ def style():
 
 
 class View:
-    def __init__(self, ctx, root, neural_only=False, original=False, bcf=None, scores=None):
+    def __init__(self, ctx, root, neural_only=False, original=False, bcf=None, scores=None, prefit=None):
         self.root = root
         self.ctx = ctx
         self.fast = 'fast' if 'GL_ARB_texture_gather' in ctx.extensions else 'vector'
@@ -67,6 +67,13 @@ class View:
                     raise ValueError('Mismatched material choices')
                 self.methods = ['auto',*self.methods]
                 self.titles = ['Auto   /   Preview',*self.titles]
+            if prefit:
+                self.prefit = json.loads(prefit.read_text())
+                if set(self.names)!=set(self.prefit) or not set(self.prefit.values())<={'qat4','bcf'}:
+                    raise ValueError('Mismatched source-only choices')
+                pos = int('auto' in self.methods)
+                self.methods.insert(pos, 'prefit')
+                self.titles.insert(pos, 'PreFit   /   Source only')
         self.index = self.method = self.channel = 0
         self.view, self.model = (1 if neural_only else 2), 1
         self.loaded = None
@@ -114,6 +121,8 @@ class View:
         name, method = self.names[self.index], self.methods[self.method]
         if method=='auto':
             method = self.picks[name]
+        elif method=='prefit':
+            method = self.prefit[name]
         self.bc = method.startswith('bc') and method[2:].isdigit()
         if self.loaded != (name, method):
             variant = self.fast if method in ('qat4', 'ptq4') and not self.original else 'original'
@@ -162,8 +171,9 @@ class View:
             badge(width+20,20,'REFERENCE')
         if self.view in (1,2):
             label = self.titles[self.method].upper()
-            if self.methods[self.method]=='auto':
-                label = 'AUTO   /   '+('BC1 FEATURES' if method=='bcf' else 'QAT4')
+            policy = self.methods[self.method]
+            if policy in ('auto','prefit'):
+                label = policy.upper()+'   /   '+('BC1 FEATURES' if method=='bcf' else 'QAT4')
             badge(w-ui.calc_text_size(label).x-44,20,label)
         if self.view == 3:
             badge(width+20,20,'MAX RGB ERROR   /   10x')
@@ -179,7 +189,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--run', type=Path)
     p.add_argument('--cohort',nargs='?',type=Path,const=RUN.parent/'cohort24',
-                   help='View all 24 paired materials, optionally from another run')
+                   help='View paired materials, optionally from another run')
+    p.add_argument('--prefit',type=Path,help='Frozen source-only choices for this cohort')
     p.add_argument('--bcf', action='store_true', help='Compare the experimental BC1 features on 256px assets')
     p.add_argument('--bcf-root',type=Path,default=RUN.parent/'bcf_220')
     p.add_argument('--bcf-scores',type=Path,default=RUN.parent/'bcf_results/attributes.csv')
@@ -188,6 +199,8 @@ def main():
     p.add_argument('--original', action='store_true', help='Use the original scalar decoder')
     p.add_argument('--capture', type=Path, help='Optional screenshot destination for --smoke')
     args = p.parse_args()
+    if args.prefit and not args.cohort:
+        p.error('--prefit requires --cohort')
     if args.cohort:
         if args.run or args.bcf:
             p.error('Use --cohort alone to select the paired run')
@@ -225,7 +238,7 @@ def main():
         style()
         impl = GlfwRenderer(win)
         scene = View(ctx,args.run,args.neural_only,args.original,
-                     args.bcf_root if args.bcf else None,args.bcf_scores)
+                     args.bcf_root if args.bcf else None,args.bcf_scores,args.prefit)
         cycles = len(scene.names)*len(scene.methods) if args.cohort else 10
         frame = 0
         while not glfw.window_should_close(win):

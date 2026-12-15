@@ -145,6 +145,7 @@ class Renderer:
 
     def load(self, folder, reference=None):
         size, depth, data, weights, lows, steps = pack(folder)
+        self.size = size
         if 'FOUR' in self.flags and depth != 4:
             raise ValueError('This shader requires a 4-bit package')
         for tex in self.textures:

@@ -1,0 +1,5 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "git": "89cd7ebc600548a057ebef558712d806155571d8"
+}

@@ -1,0 +1,59 @@
+{
+  "config": {
+    "materials": [
+      "broken_brick_wall",
+      "brown_brick_02",
+      "corrugated_iron",
+      "metal_plate",
+      "rusty_metal_sheet",
+      "fine_grained_wood",
+      "wood_plank_wall",
+      "cracked_concrete",
+      "concrete_floor_02",
+      "gravel",
+      "forest_ground_04",
+      "fabric_leather_02"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "size": 256,
+    "grid": 220,
+    "steps": 1000,
+    "samples": 4096,
+    "grid_lr": 0.04,
+    "head_lr": 0.01,
+    "warmup": 700,
+    "final_lr_factor": 0.05,
+    "device": "cuda",
+    "run_dir": "outputs\\runs\\holdout12\\bcf"
+  },
+  "inputs": {
+    "broken_brick_wall": "1322079a93d3196a2501f95fac39f3163d5d14c0e6d89da5e5735b7f5251b02f",
+    "brown_brick_02": "a3ed2afb73e89e1e102502167db55ba181989e08e41a2eee0496a408d61b8666",
+    "corrugated_iron": "a026ea5300acdac281df1e10dd1d76aa7eca8bd9490a00b22e33169492fc1655",
+    "metal_plate": "650af5f1cc2f70506a0c41cdebca455d59369a7bbe5ce77adc6bbde054cf1c60",
+    "rusty_metal_sheet": "24c0249f450bd8b745fbc79f3a499513f0b232b0904c04dd233af0ac0978660b",
+    "fine_grained_wood": "0a3bc93895f8ec8916d167b4fae247a81cf5b92fb4f339bff8e58088b5189351",
+    "wood_plank_wall": "8e2d9f5936066f0f31fe4de951013ba3fe9f2e6cd3513eb95e1e7ee791a0e405",
+    "cracked_concrete": "e7821781b197132b0b7b0e357e6f1631d7d6e754f712d5d01d580a0afd1405ef",
+    "concrete_floor_02": "896dee1b1f5f0710b5d4228690916ec149125252a1507b0d88f00f8dc4933113",
+    "gravel": "548edb91fcabb94804f1792b11c68f6cbc0b1f6b070f2b8667d432fca014bf1d",
+    "forest_ground_04": "eb89a3e11ba0451c15a29a2e649f92d1154d6fb33b9fbd9a2c25b798a051310d",
+    "fabric_leather_02": "5a59d878b50c50b46558a7266be917beaf7810689424746ef69b347a3ece52ee"
+  },
+  "torch": "2.11.0+cu128",
+  "git": "7b56e59886b0f36ae9cf06b34afa6ec70eb27255",
+  "hashes": {
+    "src/bcf.py": "4dfbc75e8bd46a7afdc47066c5aa4da5b9072fcc524d720a340798518eea02c1",
+    "scripts/fit_bcf.py": "39ff1ece483cf7eda22fc5e118755ddbd2632d7d9330c4cda72c5e821e03b6cb",
+    "scripts/ablate_material.py": "dd446734bc4594a243b582d7a390c6372ebfcb704b766f070141b80182fe971a",
+    "models/material.py": "e1a4fb3fe1db683355aedb2e6f8fc0212414e18631bea2e307ef6de4f9c760c4",
+    "src/material.py": "d39775fa6c9fc324550c322154a61613bcfc55ce05559d952ccf7414163a5013",
+    "src/utils.py": "a541d8ba90b3a51e576e43f88559b1bf4cd80abdc83cd0e1674c87d8f00ecf1e"
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda": "12.8"
+}

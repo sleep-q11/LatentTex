@@ -74,6 +74,21 @@ if __name__ == '__main__':
     picks = json.loads((STUDY/'picks.json').read_text())
     rows = collapse(read(folder/'lights.csv'), read(folder/'sphere.csv'), picks)
     table = summarize(rows)
-    csv_out(folder/'selection.csv', rows)
-    csv_out(folder/'summary.csv', table)
+    for filename, records in [('selection.csv',rows), ('summary.csv',table)]:
+        path = folder/filename
+        if not path.exists():
+            csv_out(path,records)
+        elif read(path)!=[{k:str(row.get(k,'')) for k in records[0]} for row in records]:
+            raise ValueError(f'Conflicting metrics in {path}')
+    template = Path(__file__).with_name('cohort.html').read_text(encoding='utf8')
+    page = [dict(r, group=g, delta=r['bcf']-r['qat4']) for r in rows if r['shape']=='plane'
+            for g, members in PANEL.items() if r['material'] in members]
+    html = template.replace('/*DATA*/',json.dumps(page))
+    index = folder/'index.html'
+    if index.exists():
+        if index.read_text(encoding='utf8') != html:
+            raise ValueError(f'Conflicting report in {index}')
+    else:
+        with index.open('x',encoding='utf8') as f:
+            f.write(html)
     print((folder/'summary.csv').read_text())

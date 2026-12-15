@@ -34,7 +34,15 @@ figure{margin:0}img{display:block;width:100%;border-radius:8px}figcaption{displa
 <script>
 const assets=/*DATA*/;
 const el=id=>document.getElementById(id);
-const groups={new:'新增 20 套',all:'全部 24 套',brick:'砖',rust:'锈金属',wood:'木材',mineral:'混凝土与灰泥',ground:'地表',soft:'织物与皮革',pilot:'先导 4 套'};
+const holdout=assets[0].choice!==undefined;
+const common={brick:'砖',wood:'木材',mineral:'混凝土与灰泥',ground:'地表',soft:'织物与皮革'};
+const groups=holdout?{all:'全部 12 套',metal:'金属',...common}:{new:'新增 20 套',all:'全部 24 套',rust:'锈金属',...common,pilot:'先导 4 套'};
+if(holdout){
+ document.title='LatentTex · 12 套独立材质验证';
+ document.querySelector('header small').textContent='2G　/　LOD 0　/　256 × 256';
+ document.querySelector('header + p').textContent='左列为 BC1 特征减去 QAT4 的平面渲染 PSNR，正值代表 BC1 特征更好。分数取种子 43、44 和三个保留光照的均值。';
+ document.querySelector('section p').textContent='预览图取自种子 42、光源角 −0.45 弧度。Auto 用这张图选型，PreFit 只读源图。评分排除了这组种子与光照。移动指针同步检查局部。';
+}
 const labels={ref:'原始参考',bc128:'BC 128',bc256:'BC 256',qat4:'QAT4',bcf:'BC1 特征'};
 const bytes={bc128:'49,152 B',bc256:'196,608 B',qat4:'50,463 B',bcf:'49,588 B'};
 let selected, full=false;
@@ -44,6 +52,7 @@ for(const [id,label] of Object.entries(groups))el('filter').add(new Option(label
 function zoom(){document.querySelectorAll('img').forEach(im=>im.style.transform='scale('+el('zoom').value+')')}
 function choose(a){
  selected=a;el('name').textContent=title(a.material);el('group').textContent=groups[a.group]+'　/　差值 '+fmt(a.delta)+' dB';
+ if(holdout)el('group').textContent+='　/　Auto 选 '+labels[a.preview]+'　/　PreFit 选 '+labels[a.choice]+'，比最佳低 '+a.regret.toFixed(2)+' dB';
  document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-current',String(b.value===a.material)));
  el('images').replaceChildren();
  for(const k of ['ref',full?'bc256':'bc128','qat4','bcf']){

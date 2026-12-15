@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**12 套独立验证**　双击 [LatentTex-12.cmd](LatentTex-12.cmd) 切换 Auto 预览选型和 PreFit 源图选型，或打开[离线同步对照](outputs/runs/holdout12/results/index.html)。[2G 报告](research/2g/README.md) 包含单套 PBR 编码、解压和实测时间。[项目交接](PROJECT_HANDOFF.md) 汇总当前状态与研究约定。
+
 **24 套材质对照**　双击 [LatentTex-24.cmd](LatentTex-24.cmd) 试用 256² 自动选型，或查看[离线同步放大对照](outputs/runs/cohort24/results/index.html)。[2F 复测报告](research/2f/README.md) 收录实验条件、原始测量与复跑步骤。默认 1K 入口保留原四套。
 
 [2E · GPU 解码性能与 BC1 研究](DECODER.md) 纳入 Intel HPG 2025 论文、公开 SDK 与本项目的验证方案。
