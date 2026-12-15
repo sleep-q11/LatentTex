@@ -89,15 +89,23 @@ class Renderer:
             self.program['features0'] = 0
             self.program['features1'] = 7
 
-    def load_bc(self, folder, width):
+    def load_bc(self, folder, width=None):
+        from math import isqrt
+        parts = [(folder/name).read_bytes() for name in MAPS]
+        widths = tuple(isqrt(len(p)) for p in parts)
+        if width is not None and widths != (width,)*3:
+            raise ValueError('Unexpected BCn dimensions')
+        self.upload_bc(parts, widths)
+
+    def upload_bc(self, parts, widths):
+        if len(parts)!=3 or len(widths)!=3 or any(
+                w<=0 or w%4 or len(data)!=w*w for data,w in zip(parts,widths)):
+            raise ValueError('Invalid BCn size')
         if not self.blocks:
             self.blocks = list(GL.glGenTextures(3))
         target = GL.GL_TEXTURE_2D
         self.bc_bytes = 0
-        for i, (idx, name) in enumerate(zip(self.blocks, MAPS)):
-            data = (folder/name).read_bytes()
-            if len(data) != width**2:
-                raise ValueError('Invalid BCn size')
+        for i, (idx, data, width) in enumerate(zip(self.blocks, parts, widths)):
             GL.glActiveTexture(GL.GL_TEXTURE0 + 4 + i)
             GL.glBindTexture(target, idx)
             GL.glTexParameteri(target, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
