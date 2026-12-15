@@ -15,7 +15,7 @@ from src.material import metrics, load_maps
 from src.utils import write_json
 from src.view_metrics import mask_for, quality
 from src.view_policy import CANDIDATES, policies
-from viewer.allocate import package
+from viewer.allocate import package, read
 from viewer.profile import csv_out, digest
 from viewer.render import Renderer
 from viewer.study_bcf import attributes
@@ -106,6 +106,11 @@ def run(root,split):
     csv_out(dest/'views.csv',rows)
     csv_out(dest/'attributes.csv',attr)
     if not test:
+        for pick in read(root/'picks.csv'):
+            first, = [r for r in rows if r['material']==pick['material']
+                      and r['method']=='adaptive' and r['index']==0]
+            if not np.isclose(first['mse'],float(pick['mse']),atol=1e-12,rtol=1e-5):
+                raise ValueError('BC search and preview differ')
         csv_out(dest/'choices.csv',choices)
     write_json(dest/'run.json',dict(
         git=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),

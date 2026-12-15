@@ -12,14 +12,14 @@ from scripts.fit_cohort import train
 from scripts.holdout import PANEL as OLD, PIN as OLD_PIN
 from src.allocation import CAP, save_selected, select
 from src.material import load_maps
-from viewer.allocate import PREVIEW, package, render, search
+from viewer.allocate import PREVIEW, package, render, search, error
 from viewer.profile import csv_out
 from viewer.render import Renderer
 
 STUDY = ROOT/'research/2i'
 PIN = STUDY/'sources.json'
 PANEL = yaml.safe_load((ROOT/'configs/views_panel.yaml').read_text())
-OUT = ROOT/'outputs/runs/views12'
+OUT = ROOT/'outputs/runs/views12_clean'
 
 
 def verify(freeze=False):
@@ -48,7 +48,12 @@ def allocate(root):
         rows,cache,enc,total = search(r,load_maps(DATA/n,256),ref,n,path)
         csv_out(path/'search.csv',rows)
         best = select(rows,CAP)
+        if not 0<best['mse']<1 or len({r['mse'] for r in rows})<2:
+            raise ValueError('Degenerate BC search: '+n)
         save_selected(cache,best,path/'adaptive')
+        r.load_bc(path/'adaptive')
+        if error(render(r,'plane',PREVIEW),ref)!=best['mse']:
+            raise ValueError('BC package failed readback: '+n)
         picks.append(dict(encode_s=enc,total_s=total,**best))
         print(n,round(total,2),flush=True)
     if ctx.error!='GL_NO_ERROR':
