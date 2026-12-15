@@ -37,9 +37,12 @@ def style():
 
 
 class View:
-    def __init__(self, ctx, root, neural_only=False):
+    def __init__(self, ctx, root, neural_only=False, original=False):
         self.root = root
-        self.renderer = Renderer(ctx)
+        self.ctx = ctx
+        self.fast = 'fast' if 'GL_ARB_texture_gather' in ctx.extensions else 'vector'
+        self.original = original
+        self.renderer = None
         cfg = json.loads((root/'manifest.json').read_text())['config']
         self.names = cfg['materials']
         self.size = cfg['size']
@@ -96,6 +99,11 @@ class View:
         name, method = self.names[self.index], self.methods[self.method]
         self.bc = method.startswith('bc')
         if self.loaded != (name, method):
+            variant = self.fast if method in ('qat4', 'ptq4') and not self.original else 'original'
+            if self.renderer is None or self.renderer.variant != variant:
+                if self.renderer is not None:
+                    self.renderer.release()
+                self.renderer = Renderer(self.ctx, variant)
             self.renderer.load(self.root/self.seed/name/('qat4' if self.bc else method),
                                None if self.neural_only else name)
             if self.bc:
@@ -105,7 +113,7 @@ class View:
                             and r['seed'] in ('',self.seed))
             self.loaded = name, method
         ui.separator()
-        ui.text_colored(MINT,'MODEL DATA')
+        ui.text_colored(MINT,'MODEL DATA   /   '+('BC' if self.bc else self.renderer.variant.upper()))
         nbytes = self.renderer.bc_bytes if self.bc else self.renderer.bytes
         for key, val in [('File',f"{int(self.row['bytes']):,} B"), ('GPU payload',f'{nbytes:,} B'),
                          ('Color',f"{float(self.row['color_db']):.2f} dB"),
@@ -148,6 +156,8 @@ def main():
     p.add_argument('--run', type=Path, default=HD if (HD/'scores.csv').exists() else RUN)
     p.add_argument('--smoke', action='store_true', help='Render hidden frames and exit')
     p.add_argument('--neural-only', action='store_true', help='Never load original images or BCn textures')
+    p.add_argument('--original', action='store_true', help='Use the original scalar decoder')
+    p.add_argument('--capture', type=Path, help='Optional screenshot destination for --smoke')
     args = p.parse_args()
     if not (args.run/'scores.csv').exists():
         p.error('Run python -m scripts.fit_qat then python -m scripts.score_qat first')
@@ -170,7 +180,7 @@ def main():
         ui.get_io().set_ini_filename(None)
         style()
         impl = GlfwRenderer(win)
-        scene = View(ctx,args.run,args.neural_only)
+        scene = View(ctx,args.run,args.neural_only,args.original)
         frame = 0
         while not glfw.window_should_close(win):
             glfw.poll_events()
@@ -202,8 +212,8 @@ def main():
                 print('Window FPS over 120 steady frames',120/(time.perf_counter()-start))
                 pixels = GL.glReadPixels(0,0,fw,fh,GL.GL_RGB,GL.GL_UNSIGNED_BYTE)
                 img = Image.frombytes('RGB',(fw,fh),pixels)
-                img.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(
-                    args.run/('neural.png' if args.neural_only else 'viewer.png'))
+                if args.capture:
+                    img.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(args.capture)
             if args.smoke:
                 err = ctx.error
                 if err != 'GL_NO_ERROR':

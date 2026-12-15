@@ -19,7 +19,8 @@ from viewer.render import Renderer, RUN, ROOT
 def check(ctx, renderer, folder):
     model, side = restore(folder, 'cpu')
     worst = worst64 = 0.
-    for n, delta in [(side, (0., 0.)), (64, (-.5/64, .25/64))]:
+    for n, delta in [(side, (0., 0.)), (64, (-.5/64, .25/64)),
+                     (128, (1.+.375/side, -.625/side))]:
         fb = ctx.simple_framebuffer((n, n), components=4, dtype='f4')
         fb.use()
         values = []

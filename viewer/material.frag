@@ -1,12 +1,21 @@
 #version 330
 in vec2 screen;
 out vec4 result;
+#ifdef GATHER
+uniform usampler2DArray codes;
+#else
 uniform usampler2D codes;
+#endif
 uniform sampler2D baseMap, normalMap, armMap;
 uniform sampler2D bcColor, bcXY, bcArm;
 uniform bool useBC;
 uniform int bits, model, channel, viewMode, probe;
 uniform float w[297], low[6], stepSize[6];
+#ifdef VECTOR
+uniform vec4 wide[64];
+uniform vec2 tail[16];
+uniform vec3 bias[3];
+#endif
 uniform vec2 size, pan, offset;
 uniform float zoom, split, lightAngle, exposure;
 const float pi=3.14159265;
@@ -18,10 +27,12 @@ vec3 safeNormal(vec3 v) {
 vec3 sigmoid(vec3 x) { return 1.0/(1.0+exp(-x)); }
 
 // Each byte holds two features at the same texel. Interpolate AFTER unpacking.
+#ifndef GATHER
 uint fetch(ivec2 p,int layer,int side) {
     ivec2 q=(p+side)%side;
     return texelFetch(codes, q+ivec2(0,layer*side), 0).r;
 }
+#endif
 float bilinear(uvec4 a,vec2 t) {
     vec4 v=vec4(a);
     return mix(mix(v.x,v.y,t.x),mix(v.z,v.w,t.x),t.y);
@@ -32,6 +43,19 @@ Surface neural(vec2 uv) {
     ivec2 q=ivec2(floor(p));
     vec2 t=fract(p);
     float z[6];
+#ifdef FOUR
+    for(int i=0;i<3;++i) {
+#ifdef GATHER
+        // Gather at the footprint center to avoid rounding across texel boundaries.
+        uvec4 b=textureGather(codes,vec3((vec2(q)+1.)/float(side),float(i))).wzxy;
+#else
+        uvec4 b=uvec4(fetch(q,i,side),fetch(q+ivec2(1,0),i,side),
+                       fetch(q+ivec2(0,1),i,side),fetch(q+ivec2(1),i,side));
+#endif
+        z[2*i]=bilinear(b & 15u,t);
+        z[2*i+1]=bilinear(b >> 4u,t);
+    }
+#else
     for(int i=0;i<(bits==4 ? 3:6);++i) {
         uvec4 b=uvec4(fetch(q,i,side),fetch(q+ivec2(1,0),i,side),
                        fetch(q+ivec2(0,1),i,side),fetch(q+ivec2(1),i,side));
@@ -40,8 +64,28 @@ Surface neural(vec2 uv) {
             z[2*i+1]=bilinear(b >> 4u,t);
         } else z[i]=bilinear(b,t);
     }
+#endif
+#ifndef FUSED
     for(int i=0;i<6;++i) z[i]=low[i]+stepSize[i]*z[i];
-    float h[18], y[9];
+#endif
+    float y[9];
+#ifdef VECTOR
+    vec4 h[4];
+    for(int i=0;i<4;++i) {
+        vec4 s=wide[24+i];
+        for(int j=0;j<6;++j) s+=wide[4*j+i]*z[j];
+        h[i]=max(s,vec4(0));
+    }
+    vec2 last=tail[6];
+    for(int j=0;j<6;++j) last+=tail[j]*z[j];
+    last=max(last,vec2(0));
+    for(int i=0;i<9;++i){
+        float s=bias[i/3][i%3]+dot(tail[7+i],last);
+        for(int j=0;j<4;++j) s+=dot(wide[28+4*i+j],h[j]);
+        y[i]=s;
+    }
+#else
+    float h[18];
     for(int i=0;i<18;++i){
         float s=w[108+i];
         for(int j=0;j<6;++j) s+=w[6*i+j]*z[j];
@@ -52,6 +96,7 @@ Surface neural(vec2 uv) {
         for(int j=0;j<18;++j) s+=w[126+18*i+j]*h[j];
         y[i]=s;
     }
+#endif
     return Surface(sigmoid(vec3(y[0],y[1],y[2])),
                    safeNormal(vec3(y[3],y[4],y[5]+1.)),
                    sigmoid(vec3(y[6],y[7],y[8])));

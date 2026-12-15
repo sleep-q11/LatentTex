@@ -45,11 +45,38 @@ def pack(folder):
     return size, depth, array, weights, lows, steps
 
 
+VARIANTS = {'original': (), 'fixed': ('FOUR',), 'fused': ('FOUR','FUSED'),
+            'gather': ('FOUR','FUSED','GATHER'),
+            'vector': ('FOUR','FUSED','VECTOR'),
+            'fast': ('FOUR','FUSED','GATHER','VECTOR')}
+
+
+def fuse(weights, lows, steps):
+    """W (S q + b) + c = (W S) q + (W b + c), rounded once on upload."""
+    out = weights.copy()
+    first = weights[:108].reshape(18, 6).astype(np.float64)
+    out[108:126] = first @ lows + weights[108:126]
+    out[:108] = (first * steps).ravel()
+    return out
+
+
+def vector_weights(w):
+    """Transpose the two linear layers into 16 + 2 hidden lanes. No padding."""
+    m = np.concatenate([w[:108].reshape(18,6).T, w[108:126][None,:], w[126:288].reshape(9,18)])
+    return np.concatenate([m[:,:16].ravel(), m[:,16:].ravel(), w[288:]])
+
+
 class Renderer:
-    def __init__(self, ctx):
+    def __init__(self, ctx, variant='original'):
         self.ctx = ctx
-        self.program = ctx.program(vertex_shader=VERTEX,
-            fragment_shader=Path(__file__).with_name('material.frag').read_text())
+        self.variant = variant
+        self.flags = VARIANTS[variant]
+        header = '#version 330\n'
+        if 'GATHER' in self.flags:
+            header += '#extension GL_ARB_texture_gather : require\n'
+        header += ''.join('#define '+key+'\n' for key in self.flags)
+        source = Path(__file__).with_name('material.frag').read_text()
+        self.program = ctx.program(vertex_shader=VERTEX, fragment_shader=header+source.split('\n',1)[1])
         self.vao = ctx.vertex_array(self.program, [])
         self.textures = []
         self.blocks = []
@@ -76,18 +103,33 @@ class Renderer:
 
     def load(self, folder, reference=None):
         size, depth, data, weights, lows, steps = pack(folder)
+        if 'FOUR' in self.flags and depth != 4:
+            raise ValueError('This shader requires a 4-bit package')
         for tex in self.textures:
             tex.release()
         p = self.program
-        p['bits'] = depth
-        p['w'].write(weights.tobytes())
-        p['low'].value = lows
-        p['stepSize'].value = steps
+        if 'FOUR' not in self.flags:
+            p['bits'] = depth
+        if 'FUSED' in self.flags:
+            weights = fuse(weights, lows, steps)
+        else:
+            p['low'].value = lows
+            p['stepSize'].value = steps
+        if 'VECTOR' in self.flags:
+            values = vector_weights(weights)
+            p['wide'].write(values[:256].tobytes())
+            p['tail'].write(values[256:288].tobytes())
+            p['bias'].write(values[288:].tobytes())
+        else:
+            p['w'].write(weights.tobytes())
         layers, h, w = data.shape
-        codes = self.ctx.texture((w, h*layers), 1, data.tobytes(), dtype='u1')
+        if 'GATHER' in self.flags:
+            codes = self.ctx.texture_array((w,h,layers),1,data.tobytes(),dtype='u1')
+        else:
+            codes = self.ctx.texture((w, h*layers), 1, data.tobytes(), dtype='u1')
         codes.filter = (gl.NEAREST, gl.NEAREST)
         self.textures = [codes]
-        self.bytes = data.nbytes + weights.nbytes + 12*4
+        self.bytes = data.nbytes + weights.nbytes + (0 if 'FUSED' in self.flags else 12*4)
         if reference is not None:
             tex = load_maps(ROOT/'data/processed/pbr'/reference, size)
             for part in tex[0].permute(1, 2, 0).split(3, -1):
