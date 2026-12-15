@@ -1,0 +1,11 @@
+seed: 42
+image_size: 256
+latent_channels: 64
+batch_size: 1
+epochs: 250
+learning_rate: 0.001
+num_workers: 0
+device: auto
+data_dir: data/samples
+test_dir: null
+run_dir: outputs/runs/fp32-single

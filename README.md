@@ -1,0 +1,58 @@
+# LatentTex
+
+Latent Texture Representation & Compression · 第一阶段 RGB 卷积自编码器
+
+把 256×256 图片编码到空间特征网格，量化并写盘，再用独立 Decoder 重建。从 [第一阶段实测记录](PHASE1.md) 查看质量、实际文件大小和限制。项目只包含 RGB 实验。
+
+## 本机环境
+
+在项目根目录用 PowerShell 运行。Windows x64，uv 管理 CPython 3.11.15。PyTorch 2.11.0+cu128、TorchVision 0.26.0+cu128、NumPy 2.4.6、Pillow 13.0.0、PyYAML 6.0.3。版本来源为 `pyproject.toml` 和 `uv.lock`，`requirements.txt` 仅列直接依赖。
+
+```powershell
+uv sync --locked --offline --link-mode copy
+uv pip check --offline --python .\.venv\Scripts\python.exe
+$py = ".\.venv\Scripts\python.exe"
+& $py -m unittest discover -s tests -v
+```
+
+已配置的本机环境可离线运行。首次在新机器安装或删除 .venv 后缓存缺失时，使用 `uv sync --locked --link-mode copy` 允许下载。锁文件使用本机配置的清华 PyPI 镜像和 PyTorch cu128 官方索引。无需激活 Conda。不要把其他项目的 .venv 加入 PYTHONPATH。
+
+## 先观察现有结果
+
+本机的 `outputs/runs/fp32-single` 和 `outputs/runs/fp32-multi` 已包含实验结果。每次训练使用新目录以保护已有权重。评估会刷新指定运行目录里的对比图和指标。以下示例使用新的目录名，重复运行时换名。
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+$single = "outputs/runs/try-single"
+$multi = "outputs/runs/try-multi"
+& $py scripts/train.py --run-dir $single
+& $py scripts/evaluate.py --run-dir $single
+& $py scripts/make_samples.py
+& $py scripts/train.py --config configs/multi.yaml --run-dir $multi
+& $py scripts/evaluate.py --run-dir $multi
+```
+
+单图默认读取 `data/samples`，当前只放了 demo.png。多图脚本只补充缺失的样本，生成训练种子 0–7 和测试种子 100–103。评估使用训练时保存的配置，留出集和训练集若有预处理后像素完全相同的图片，评估会报错。换用自己的图片时，复制 `configs/multi.yaml`，分别指定 `data_dir`、`test_dir` 和新的 `run_dir`。调整超参数应另设验证集。
+
+## 独立压缩和解码
+
+下面使用上面训练的多图模型。解码时只需要匹配的 decoder.pt 和 latent.npz，原图仅用于质量评价。输出为预处理分辨率。不同训练轮次的 Decoder 即使形状相同也不能混用。
+
+```powershell
+& $py scripts/compress.py --checkpoint "$multi/autoencoder.pt" --input data/processed/demo/test/pattern_100.png --output "$multi/example.npz"
+& $py scripts/decompress.py --checkpoint "$multi/decoder.pt" --latent "$multi/example.npz" --output "$multi/example.png"
+& $py scripts/inspect_latent.py "$multi/example.npz"
+```
+
+## 如何读代码
+
+| 文件 | 实验步骤和检查方法 |
+|---|---|
+| src/dataset.py | 图片转换为 RGB，Lanczos 缩放为正方形，像素除以 255。检查单张张量形状为 3×H×W。非正方形会拉伸，透明度不保留。 |
+| models/autoencoder.py | 4 层 4×4 步幅 2 卷积，通道 3→32→64→96→64。末层保留正负值。Decoder 使用反向通道序列的转置卷积和 Sigmoid，恢复到 [0,1]。 |
+| scripts/train.py | Adam 通过反向传播降低像素 MSE。观察 loss.png 和训练集外的质量。可改学习率、轮数、批大小和 latent_channels，边长需为 16 的倍数。CUDA 关闭 TF32，启用确定性 cuDNN 卷积。 |
+| src/utils.py、src/codec.py | 对每张图设 s=max(max(abs(z))/127, 1e-8)，保存 round(z/s) 的 int8 与 FP32 的 s，读回后乘 s。NPZ 内含形状和类型并使用 DEFLATE。量化误差约束为半个步长加浮点误差。 |
+| scripts/inspect_latent.py | 展示 int8 空间标准差最大的 8 个通道。每格对应 16×16 网格中的一个位置。色标统一为 −127 到 127，蓝负、白零、红正。 |
+| src/metrics.py、scripts/evaluate.py | 对比连续重建、磁盘 int8 解码、输出 PNG 回读和 JPEG。每张结果在 sample_NNN 下，汇总在 metrics.json。 |
+
+观察输入区域在多个特征通道中的响应。网络通过共享卷积核学习能降低 MSE 的空间模式，每个通道不一定对应某种可命名的物体或颜色。训练没有直接优化实际字节数。
