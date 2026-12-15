@@ -23,11 +23,12 @@ def ste4(z):
     return q + (z - z.detach())
 
 
-def train(cfg, textures, seed, root, device):
+def train(cfg, textures, seed, root, device, *, paired=True):
     set_seed(seed)
     base = Material('joint', cfg['grid'])
     n = len(textures)
-    model = ParallelFits(base, 2*n).to(device)
+    arms = 2 if paired else 1
+    model = ParallelFits(base, arms*n).to(device)
     tex = torch.cat(textures).to(device)
     rng = torch.Generator(device=device).manual_seed(seed)
     opt = torch.optim.Adam([dict(params=[model.grid], lr=cfg['grid_lr']),
@@ -39,7 +40,7 @@ def train(cfg, textures, seed, root, device):
     start = time.perf_counter()
     history = []
     for i in range(cfg['steps']):
-        if i == cfg['warmup']:
+        if paired and i == cfg['warmup']:
             # CUDA grid sampling has nondeterministic backward accumulation.
             # Fork the same checkpoint including both Adam moment buffers.
             with torch.no_grad():
@@ -55,9 +56,9 @@ def train(cfg, textures, seed, root, device):
             t = (i + 1 - cfg['warmup']) / (cfg['steps'] - cfg['warmup'])
             for group, key in zip(opt.param_groups, ('grid_lr', 'head_lr')):
                 group['lr'] = cfg[key] * (1 - t * (1 - cfg['final_lr_factor']))
-            grid = torch.cat((grid[:n], ste4(grid[n:])))
-        pred = model(uv.expand(2*n, -1, -1), grid)
-        losses = [objective(x.reshape(-1, 9), target.reshape(-1, 9)) for x in pred.chunk(2)]
+            grid = torch.cat((grid[:n], ste4(grid[n:]))) if paired else ste4(grid)
+        pred = model(uv.expand(arms*n, -1, -1), grid)
+        losses = [objective(x.reshape(-1, 9), target.reshape(-1, 9)) for x in pred.chunk(arms)]
         opt.zero_grad(set_to_none=True)
         (sum(losses) * n).backward()
         opt.step()
@@ -65,11 +66,12 @@ def train(cfg, textures, seed, root, device):
             history.append([i+1, *[v.item() for v in losses]])
     if cuda:
         torch.cuda.synchronize()
-    stats = dict(seconds=time.perf_counter()-start, fits=2*n, history=history,
+    stats = dict(seconds=time.perf_counter()-start, fits=arms*n, history=history,
                  peak_mib=torch.cuda.max_memory_allocated()/2**20 if cuda else 0)
     model.cpu()
     for j, name in enumerate(cfg['materials']):
-        for label, index, bits in [('ptq4', j, 4), ('qat4', j+n, 4), ('ptq8', j, 8)]:
+        exports = [('ptq4', j, 4), ('qat4', j+n, 4), ('ptq8', j, 8)] if paired else [('qat4', j, 4)]
+        for label, index, bits in exports:
             export(model.unpack(base, index), root / str(seed) / name / label, cfg['size'], bits)
     write_json(root / str(seed) / 'training.json', stats)
     print(seed, stats, flush=True)
