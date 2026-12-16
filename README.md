@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**2K · 按显存预算挑选解码方案**　双击 [LatentTex-2K.cmd](LatentTex-2K.cmd) 试用 36 套实时材质墙，切换显存预算与神经解码数量上限。打开[逐材质交互对照](outputs/runs/budget36/index.html)同步放大原材质、纯 BC 和混合重建。查看[研究记录与自定义预算](research/2k/README.md)。
+
 **2J · 纹理布局与显存**　[打开 36 套材质的交互报告](outputs/runs/layout36/index.html)，比较分组前后的显存和绘制耗时，查看按本机分配成本改选尺寸的画质损失。[研究记录与复跑步骤](research/2j/README.md) 包含原始数据和结论边界。
 
 **2I · 离线材质选型**　[打开 12 套新材质的交互对照](outputs/runs/views12_clean/index.html)，查看单张与八张预览的选择差异。[研究报告](research/2i/README.md) 记录了未见视图的画质、部署开销、实验异常和复跑方法。

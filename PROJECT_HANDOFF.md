@@ -4,14 +4,16 @@
 
 ## 接手入口
 
-最新为 [2J · 纹理布局与离线尺寸选择](research/2j/README.md)，打开[单文件交互页](outputs/runs/layout36/index.html)查看结果。2J 复用 2H 的 36 套，项目共 48 套、50 项测试。[2I 的 12 套验证](outputs/runs/views12_clean/index.html)需要同目录 test 文件夹。[2H · 36 套对照](research/2h/README.md) 的[交互页](outputs/runs/allocation36/index.html)仍可用。
+最新为 [2K · 显存预算下的混合解码](research/2k/README.md)。启动 [LatentTex-2K.cmd](LatentTex-2K.cmd) 或打开[逐材质交互对照](outputs/runs/budget36/index.html)，需同目录 test。2K 复用 2H 的 36 套，项目共 48 套、53 项测试。自定义演示可用项目 Python 运行 `-m viewer.budget_demo --out outputs/runs/custom1920`。此前的 [2J 单文件报告](outputs/runs/layout36/index.html)、[2I 的 12 套验证](outputs/runs/views12_clean/index.html)和 [2H 交互页](outputs/runs/allocation36/index.html)仍可用。
 
 1. 先运行 `git status -sb`、`git log -5 --oneline`，核查 `nvidia-smi` 和本地 .venv。最近实测 Windows、RTX 4060 Laptop 8 GB、621.01、Python 3.11、PyTorch 2.11.0+cu128。使用 uv 项目环境和 uv.lock，不修改系统或其他项目。工作区有忽略文件，复跑另选新输出目录。
 2. [README](README.md) 汇总入口。[第一阶段](PHASE1.md) 与 [RGB 实验](RGB_STUDY.md) 研究通用编码器。[第二阶段](PHASE2.md) 针对单个 PBR 材质优化特征网格和小型 MLP。两者评测口径不同。
 3. [GPU 研究](DECODER.md) 记录 2E 的 GLSL 优化、BC1 特征、Intel 论文与相关路线。采用公开资料和自有实现，未接入 Cooperative Vectors。2E 的单材质热缓存计时不能代表整个场景。[2F](research/2f/README.md) 是 24 套开发集。[2G](research/2g/README.md) 用另外 12 套验证选择策略，共 36 套 PBR。模型、贴图和交互页在 data/processed 与 outputs/runs，未入 Git。Git 存测量和复跑方法。
-4. Windows 入口 [1K 四套](LatentTex.cmd)、[24 套开发集](LatentTex-24.cmd)、[12 套独立验证](LatentTex-12.cmd)。最新入口比较 Auto 和 PreFit。试用单套编码与解压请看 [2G 操作步骤](research/2g/README.md)。本机样例位于 [one_brick](outputs/runs/one_brick/decoded)。回归命令为 `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`。
+4. Windows 入口 [1K 四套](LatentTex.cmd)、[24 套开发集](LatentTex-24.cmd)、[12 套独立验证](LatentTex-12.cmd)。12 套入口比较 Auto 和 PreFit。试用单套编码与解压请看 [2G 操作步骤](research/2g/README.md)。本机样例位于 [one_brick](outputs/runs/one_brick/decoded)。回归命令为 `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`。
 
 ## 最近的证据
+
+- 2K 在 452c511 预注册，dab3cac 冻结 13 个选型结果。2 MiB 稳态增量下限 9 混合比同预算优化 BC 高 0.745 dB，1080p 用时 0.1664 对 0.0760 ms。主实验通过，单次首次加载为 4272 KiB。多预览没有明显优势。下一轮可冻结同一方法，优先用新材质检验收益，保留强 BC 对照与较差个例。不要把这批材料再当独立验证集。
 
 - 7b56e59 在验证前冻结 2G 源图预测与协议。89cd7eb 加入真实单候选编码。Auto 从两个候选的预览选，仍是默认。PreFit 单次拟合相对两种串行编码合计省 49.3%，但与 Auto 相比平面平均低 0.22 dB，未满足预设的质量条件。不要将结果推广到实时解码、其他分辨率或所有材质。
 - 2G 的 12 套已经用于验证。若据此修改选择器，下一轮需保留新验证数据。不要将同一材质的视角、种子或切块视为独立资产。

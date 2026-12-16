@@ -42,6 +42,10 @@ def choose(data,label,budget):
         for n,group in data.items():
             picked[n], = [k for k,r in group.items() if int(r[tag])]
         return picked
+    return allocate(data,budget,limit,views)
+
+
+def allocate(data,budget,limit,views=4):
     groups = [[Option(k,int(r['kib']),k in NEURAL,sum(float(r[f'p{i}']) for i in range(views))/views)
                for k,r in g.items()] for g in data.values()]
     return dict(zip(data,(o.key for o in solve(groups,budget,limit)),strict=True))
@@ -59,6 +63,19 @@ def probe(folder,name):
     rows = json.loads(raw)
     usage = {r['copies']:r['usage'] for r in rows}
     return rows,(usage[33]-usage[1])/32768
+
+
+def export(folder,path,picks,info,files):
+    for n,k in picks.items():
+        source = folder/'pool'/n/k
+        dest = path/n/k
+        shutil.copytree(source,dest)
+        for f in dest.iterdir():
+            rel = f.relative_to(path.parents[1]).as_posix()
+            files[rel] = digest(f)
+            if files[rel]!=info['files'][(source/f.name).relative_to(folder).as_posix()]:
+                raise ValueError('Changed pool file')
+    write_json(path/'plan.json',picks)
 
 
 def verify_files(folder,manifest):
@@ -83,26 +100,16 @@ def run(folder):
             secs = perf_counter()-start
             name = f'{label}_v{step}'
             path = base/name
-            estimate = size = 0
-            for n,k in picks.items():
-                source = folder/'pool'/n/k
-                dest = path/n/k
-                shutil.copytree(source,dest)
-                for f in dest.iterdir():
-                    rel = f.relative_to(folder).as_posix()
-                    files[rel] = digest(f)
-                    if files[rel]!=info['files'][(source/f.name).relative_to(folder).as_posix()]:
-                        raise ValueError('Changed pool file')
-                estimate += int(data[n][k]['kib'])
-                size += int(data[n][k]['bytes'])
-            write_json(path/'plan.json',picks)
+            export(folder,path,picks,info,files)
+            estimate = sum(int(data[n][k]['kib']) for n,k in picks.items())
+            size = sum(int(data[n][k]['bytes']) for n,k in picks.items())
             sample,used = probe(folder,name)
             mem.extend(dict(pass_id=0,**r) for r in sample)
             count = sum(k in NEURAL for k in picks.values())
             row = dict(label=label,name=name,cap=cap,target=target,estimate=estimate,actual=used,
                        neural=count,bytes=size,solve_s=secs,views=views)
             print(label,step,estimate,used,count,round(secs,3),flush=True)
-            logs.append(row)
+            logs.append(row.copy())
             if not cap or used<=cap or step==3:
                 rows.append(row)
                 break

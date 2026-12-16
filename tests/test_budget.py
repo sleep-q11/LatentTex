@@ -1,11 +1,27 @@
 import itertools
 import random
 import unittest
+from pathlib import Path
 
 from src.budget import Option, solve
 
 
 class BudgetTest(unittest.TestCase):
+    def test_frozen_experiment(self):
+        from scripts.report_budget import summarize
+        from viewer.allocate import read
+        folder = Path(__file__).resolve().parents[1]/'research/2k/measurements'
+        plans,assets,paired = summarize(folder)
+        self.assertEqual((len(plans),len(assets),len(paired)),(13,468,7))
+        for rows,source in ((plans,'summary'),(assets,'assets'),(paired,'paired')):
+            for r,ref in zip(rows,read(folder/(source+'.csv')),strict=True):
+                self.assertEqual(r.keys(),ref.keys())
+                for k,value in r.items():
+                    if isinstance(value,str):
+                        self.assertEqual(value,ref[k])
+                    else:
+                        self.assertAlmostEqual(value,float(ref[k]))
+
     def test_exact_against_enumeration(self):
         rng = random.Random(2026)
         for _ in range(40):

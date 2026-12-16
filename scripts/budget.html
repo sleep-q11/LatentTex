@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentTex · 2K 材质预算实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181b;color:#edf5f4;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:auto;padding:28px 4%}header,.row,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{letter-spacing:2px;font:600 14px monospace;color:#70ebc8;padding-bottom:16px;border-bottom:1px solid #304146}
+h1{font-size:clamp(25px,3.4vw,38px);margin:14px 0 6px;letter-spacing:1px}h2{font-size:19px;margin:0}
+p,small{color:#b2c5c9;margin:5px 0 12px}section{padding:20px 0;border-top:1px solid #304146;margin-top:15px}
+select,button{color:#e4efec;font:inherit;background:#202e33;padding:7px 12px;border:1px solid #41575e;border-radius:6px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#79e7c5;color:#0c2624;border-color:#79e7c5}
+.cards,.shots{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{border:1px solid #34484d;background:#192528;padding:13px 17px;border-radius:10px}b,.good{color:#79e7c5}.bad{color:#ffa97e}
+article strong{font-size:26px}article span{font-size:14px;color:#c6d5d8}article.active{border-color:#79e7c5}
+figure{margin:0;position:relative}figcaption{padding:6px 0;color:#d0dfdf;font-size:14px}
+.frame{overflow:hidden;aspect-ratio:1;border-radius:8px;background:#1c2428;cursor:crosshair}
+img{width:100%;height:100%;display:block;transform-origin:var(--x,50%) var(--y,50%);transform:scale(var(--scale,1))}
+nav{justify-content:flex-start;margin:11px 0;gap:8px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:7px 11px;border-bottom:1px solid #2a3c40}
+td:first-child,th:first-child{text-align:left}th{color:#96b2b7}tbody tr:hover{background:#223539}
+#assets tr{cursor:pointer}td button{font-size:13px;padding:3px 8px}summary{cursor:pointer}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.shots{gap:5px}article{padding:9px}figcaption{font-size:11px}select{max-width:100%}}
+</style><main>
+<header><span>LATENTTEX　 /　 2K</span><span>RTX 4060 LAPTOP　 ·　 36 MATERIALS　 ·　 LOD 0</span></header>
+<div class="row"><h1>把有限的显存分给谁？</h1><nav id="budgets"><button value="1792">1.75 MiB</button><button value="2048">2.00 MiB</button><button value="2304">2.25 MiB</button></nav></div>
+<p>同一组 36 套材质，离线分配，运行时直接解码。选择预算查看三种策略的实测表现。</p>
+<div class="cards" id="cards"></div>
+<section><div class="row"><h2>逐材质比较</h2><select aria-label="比较方案" id="mode"><option value="mix">限 9 混合 vs 纯 BC</option><option value="open">不限数量 vs 纯 BC</option></select></div>
+<p id="stats"></p>
+<nav><select aria-label="材质" id="name"></select><select aria-label="视图" id="view"></select>
+<button id="best">提升最大</button><button id="worst">退步最大</button><button id="zoom" aria-pressed="false">同步放大 3×</button></nav>
+<div class="shots" id="shots"></div>
+<p id="caption"></p><small id="note">选择材质可查看八个测试视图。开启放大后移动鼠标，三张图同步定位。PSNR 差值为八个视图平均。</small></section>
+<section><h2>同预算下的材质得失</h2><p>按平均 PSNR 增益降序。点击行切换上方对照图。BC 三个数字依次为颜色、法线和 ARM 边长。</p>
+<div class="scroll"><table><thead><tr><th>材质</th><th>纯 BC</th><th>混合方案</th><th>BC · dB</th><th>混合 · dB</th><th>Δ PSNR ↑</th><th>Δ SSIM ↑</th><th>Δ FLIP ↓</th></tr></thead><tbody id="assets"></tbody></table></div></section>
+<section><h2>全部实测结果</h2><p>显存为 DXGI 进程本地增量，两轮中取较高值。稳态采用 (33 组 − 1 组) / 32，首次加载单列。GPU 用时仅含 1080p 满屏材质绘制。存储含模型包，不含选型清单。</p>
+<div class="scroll"><table><thead><tr><th>策略</th><th>神经数</th><th>稳态 KiB</th><th>首次 KiB</th><th>文件 B</th><th>PSNR ↑</th><th>SSIM ↑</th><th>FLIP ↓</th><th>中位 ms</th><th>P95 ms</th></tr></thead><tbody id="all"></tbody></table></div>
+<p>这些材质用于过先前实验。测试视图没有参与本次选型。仅代表本机单层纹理与当前候选池，未验证新材质和完整游戏场景。</p></section>
+</main>
+<script>
+const D=/*DATA*/, $=id=>document.getElementById(id), f=(x,n=3)=>(+x).toFixed(n), signed=(x,n=3)=>(x>0?'+':'')+f(x,n);
+const names={bc:'纯 BC',mix:'混合 · 最多 9 套',open:'混合 · 不限数量',single:'单预览 · 2 MiB',local:'2J 改选 BC',auto:'2H 全神经 Auto',uniform:'统一 BC128'};
+const title=k=>names[k.split('_')[0]]+(k.includes('_')?' · '+f(k.split('_')[1]/1024,2):'');
+const label=k=>k.includes('x')?k.replaceAll('x',' / '):k.toUpperCase();
+let cap=2048, rows=[], scale=1;
+const tr=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+$('all').innerHTML=D.summary.map(r=>tr([title(r.label),r.neural,Math.max(+r.actual,+r.repeat),r.first,r.bytes,f(r.psnr),f(r.ssim,5),f(r.flip,5),f(r.median,4),f(r.p95,4)])).join('');
+$('view').innerHTML=D.views.map(([s,a],i)=>'<option value="'+i+'">'+['平面','球面','倾斜面','起伏面'][i%4]+' · '+a+' rad</option>').join('');
+$('view').value='1';
+function show(){
+ const row=rows.find(r=>r.material===$('name').value), n=row.material;
+ $('shots').innerHTML=[['原材质','ref'],['纯 BC',row.base.key],['混合',row.key]].map(([s,k])=>'<figure><figcaption>'+s+(k==='ref'?'':'　'+label(k))+'</figcaption><div class="frame"><img alt="'+s+' · '+n+'" src="test/'+n+'/'+$('view').value+'_'+k+'.png"></div></figure>').join('');
+ $('caption').textContent=n+'　 ·　平均 PSNR '+signed(row.delta)+' dB　 ·　SSIM '+signed(row.ssim-row.base.ssim,5)+'　 ·　FLIP '+signed(row.flip-row.base.flip,5);
+ $('shots').querySelectorAll('img').forEach(im=>im.onerror=()=>{$('note').textContent='缺少本机渲染图，请将报告放在原 test 目录旁。统计数据仍可使用。'});
+}
+function draw(){
+ const mode=$('mode').value, key=mode+'_'+cap, base='bc_'+cap;
+ Array.from($('budgets').children).forEach(b=>b.setAttribute('aria-pressed',+b.value===cap));
+ $('cards').innerHTML=['bc','mix','open'].map(k=>{
+ const r=D.summary.find(t=>t.label===k+'_'+cap);
+ return '<article class="'+(k===mode?'active':'')+'"><div class="row">'+names[k]+'<span>'+r.neural+' / 36 神经</span></div><strong>'+f(r.psnr)+' dB</strong><div class="row"><span>'+Math.max(+r.actual,+r.repeat)+' KiB</span><span>'+f(r.median,4)+' ms</span></div>'+(+r.pass_cap?'':'<span class="bad">超预算</span>')+'</article>';
+ }).join('');
+ const p=D.paired.find(r=>r.label===key);
+ $('stats').innerHTML='平均提升 <b>'+signed(p.delta)+' dB</b>　 ·　95% 配对区间 ['+f(p.lo)+', '+f(p.hi)+']　 ·　'+p.wins+' 套改善，'+p.ties+' 套持平，'+p.losses+' 套下降';
+ rows=D.details.filter(r=>r.label===key).map(r=>{const b=D.details.find(t=>t.label===base&&t.material===r.material);return {...r,base:b,delta:r.psnr-b.psnr}}).sort((a,b)=>b.delta-a.delta);
+ const last=$('name').value;
+ $('name').innerHTML=rows.map(r=>'<option>'+r.material+'</option>').join('');
+ if(last)$('name').value=last;
+ $('assets').innerHTML=rows.map(r=>tr(['<button>'+r.material+'</button>',label(r.base.key),label(r.key),f(r.base.psnr),f(r.psnr),'<span class="'+(r.delta>0?'good':r.delta<0?'bad':'')+'">'+signed(r.delta)+'</span>',signed(r.ssim-r.base.ssim,5),signed(r.flip-r.base.flip,5)])).join('');
+ Array.from($('assets').children).forEach((t,i)=>t.onclick=()=>{$('name').selectedIndex=i;show();$('stats').scrollIntoView()});
+ show();
+}
+$('budgets').onclick=e=>{if(e.target.value){cap=+e.target.value;draw()}};
+$('mode').onchange=draw;
+$('name').onchange=$('view').onchange=show;
+$('best').onclick=()=>{$('name').selectedIndex=0;show()};
+$('worst').onclick=()=>{$('name').selectedIndex=rows.length-1;show()};
+$('zoom').onclick=()=>{scale=scale===1?3:1;$('shots').style.setProperty('--scale',scale);$('zoom').setAttribute('aria-pressed',scale>1)};
+$('shots').onpointermove=e=>{const box=e.target.closest('.frame');if(!box)return;const r=box.getBoundingClientRect();$('shots').style.setProperty('--x',100*(e.clientX-r.left)/r.width+'%');$('shots').style.setProperty('--y',100*(e.clientY-r.top)/r.height+'%')};
+draw();
+</script></html>
