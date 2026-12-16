@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**2I · 离线材质选型**　[打开 12 套新材质的交互对照](outputs/runs/views12_clean/index.html)，查看单张与八张预览的选择差异。[研究报告](research/2i/README.md) 记录了未见视图的画质、部署开销、实验异常和复跑方法。
+
 **36 套材质对照**　打开[离线交互报告](outputs/runs/allocation36/index.html)，逐套比较优化 BC、全神经 Auto 与混合解码。查看 [2H 研究记录](research/2h/README.md) 中的强基线、GPU 计时、Windows 进程显存和复跑步骤。
 
 **12 套独立验证**　双击 [LatentTex-12.cmd](LatentTex-12.cmd) 切换 Auto 预览选型和 PreFit 源图选型，或打开[离线同步对照](outputs/runs/holdout12/results/index.html)。[2G 报告](research/2g/README.md) 包含单套 PBR 编码、解压和实测时间。[项目交接](PROJECT_HANDOFF.md) 汇总当前状态与研究约定。

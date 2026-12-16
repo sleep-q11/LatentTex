@@ -2,12 +2,42 @@ import unittest
 
 import numpy as np
 
+from scripts.report_views import paired, records, summarize
+from scripts.views_data import STUDY
 from src.view_metrics import mask_for, quality
 from src.view_policy import CANDIDATES, choose, policies
+from viewer.allocate import read
 from viewer.views import VIEWS
 
 
 class ViewTests(unittest.TestCase):
+    def test_archived_results(self):
+        folder = STUDY/'measurements'
+        rows,ranks = records(folder)
+        self.assertEqual(len(ranks),36)
+        self.assertEqual(len(read(folder/'test/views.csv')),1008)
+        for values,filename in [(summarize(rows),'summary.csv'),(paired(rows),'paired.csv')]:
+            expected = read(folder/filename)
+            for row,ref in zip(values,expected,strict=True):
+                for key,value in row.items():
+                    if isinstance(value,str):
+                        self.assertEqual(value,ref[key])
+                    else:
+                        self.assertAlmostEqual(value,float(ref[key]),places=8)
+
+    def test_bc_readback_and_deployment(self):
+        folder = STUDY/'measurements'
+        previews = {r['material']:float(r['mse']) for r in read(folder/'preview/views.csv')
+                    if r['method']=='adaptive' and r['index']=='0'}
+        self.assertEqual(len(previews),12)
+        for r in read(folder/'picks.csv'):
+            self.assertGreater(float(r['mse']),0.)
+            self.assertAlmostEqual(previews[r['material']],float(r['mse']),places=9)
+        checks = read(folder/'deployment/check.csv')
+        self.assertEqual(len({(r['policy'],r['slot']) for r in checks}),252)
+        self.assertEqual(max(int(r['max_error']) for r in checks),0)
+        self.assertEqual(len(read(folder/'deployment/gpu.csv')),60)
+
     def test_conditions(self):
         self.assertEqual([len(VIEWS[k]) for k in ('preview','test')],[8,12])
         self.assertEqual(len({tuple(row) for views in VIEWS.values() for row in views}),20)

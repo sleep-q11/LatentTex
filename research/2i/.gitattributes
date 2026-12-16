@@ -1,0 +1,3 @@
+# Keep the original byte hashes in preview/run.json and test/run.json valid on Windows.
+measurements/preview/*.csv text eol=lf
+measurements/test/*.csv text eol=lf

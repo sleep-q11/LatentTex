@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LatentTex · 离线材质选型</title>
+<style>
+*{box-sizing:border-box}body{background:#10161c;color:#ecf2f6;margin:auto;padding:22px 3%;max-width:1540px;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,.line,button,figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{border-bottom:1px solid #32414f;padding-bottom:14px;margin-bottom:20px}
+h1,h2,p,figure{margin:0}h1{font-size:23px}h2{font-size:18px}b,.gain{color:#77e6c4}.loss{color:#ffb584}
+small,p{color:#a7bac9;font-size:13px}main{display:grid;grid-template-columns:270px 1fr;gap:24px}
+section{min-width:0}button,select{font:inherit;background:#1a2732;color:inherit;border:1px solid #354659;border-radius:6px;cursor:pointer;padding:6px 10px}
+button{width:100%;background:none;border:none;padding:8px;font-size:14px}button:hover,button[aria-pressed=true]{background:#273d4b}
+button[aria-pressed=true]{box-shadow:inset 3px 0 #77e6c4}select{max-width:100%}
+.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+figcaption{font-size:14px;margin-bottom:6px}figure div{overflow:hidden;aspect-ratio:1;background:#18232c;border-radius:8px}
+img{width:100%;display:block}input{accent-color:#72e8c6;width:110px;vertical-align:middle}
+.line{flex-wrap:wrap}.note{margin:10px 0;padding:10px 14px;background:#1c2a33;border-radius:6px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin:8px 0}
+td,th{padding:5px 7px;border-bottom:1px solid #2e3b48}th{font-weight:400;color:#b2c6d2}td:first-child,th:first-child{text-align:left}
+tr.focus{color:#77e6c4;background:#182831}.scroll{overflow:auto}aside p{margin:8px 0}#result{margin:8px 0}
+@media(max-width:940px){main{display:flex;flex-direction:column}#list{max-height:148px;overflow:auto}header{flex-wrap:wrap}}
+@media(max-width:640px){.images{grid-template-columns:1fr}body{padding:14px}.scroll{font-size:12px}table{white-space:nowrap}}
+</style>
+<header><h1><b>LatentTex</b>　离线材质选型</h1><small>2I　/　12 套独立材质　/　256² · LOD 0　/　RTX 4060 Laptop</small></header>
+<main><aside><h2>多看七张，选得更好吗？</h2>
+<p>数字为八张预览相对单张的测试画质变化。<b>绿色</b>为改善，<span class="loss">橙色</span>为退步。点击切换材质。</p>
+<div id="list"></div><p>按差异绝对值排序。分数为 12 种测试条件与保留种子的平均值。</p>
+<div class="note" id="change"></div></aside>
+<section>
+<div class="line"><h2 id="asset"></h2><select id="view" aria-label="测试条件"></select><label>同步放大 <input type="range" id="zoom" min="1" max="4" step=".1" value="1"></label></div>
+<div id="result"></div>
+<div class="images">
+<figure><figcaption>原始材质 <small>参考</small></figcaption><div><img alt="参考渲染"></div></figure>
+<figure><figcaption>单张选型 <b></b></figcaption><div><img alt="单张预览所选材质"></div><small></small></figure>
+<figure><figcaption>八张选型 <b></b></figcaption><div><img alt="八张预览所选材质"></div><small></small></figure>
+</div>
+<p id="scene"></p>
+<div class="note" id="conclusion"></div>
+<h2>全部材质的测试表现</h2>
+<div class="scroll"><table><thead><tr><th>离线策略</th><th>命中</th><th>损失 dB ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>FLIP ↓</th><th>GPU ms</th><th>显存 MiB</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p>损失相对每套材质测试后才知道的最佳候选。1 dB 门槛策略只在预览中神经优势超过 1 dB 时启用。GPU 时间取 1080p 中位数，显存是 Windows 本地分配增量。每组为 12 套各重复 3 次。空项未测。</p>
+</section></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=(x,d=2)=>x==null?'—':Number(x).toFixed(d);
+const labels={adaptive:'优化 BC',qat4:'QAT4',bcf:'BC1 特征',view1:'单张',view2:'两张',view4:'四张',view8:'八张',cost1:'单张 · 1 dB 门槛',cost8:'八张 · 1 dB 门槛',attribute:'属性损失',oracle:'事后最佳'};
+const shapes={plane:'平面',sphere:'球面',tilt:'倾斜平面',wave:'起伏表面'};
+const p=data.pair;
+$('conclusion').textContent='单张损失减八张损失的均值为 '+fmt(p.saved_db,3)+' dB，95% 区间 ['+fmt(p.low,3)+', '+fmt(p.high,3)+']。'+p.wins+' 套改善，'+p.losses+' 套退步。'+(+p.low>0?'平均收益达到预设标准。':'平均收益未达到预设标准。');
+const delta=a=>a.values.view8.psnr-a.values.view1.psnr;
+const assets=data.assets.sort((a,b)=>Math.abs(delta(b))-Math.abs(delta(a)));
+let index=0;
+const tiles=document.querySelectorAll('figure');
+function show(){
+ const a=assets[index],i=+$('view').value,v=data.views[i];
+ $('asset').textContent=a.material.replaceAll('_',' ');
+ $('result').textContent='单张选择 '+labels[a.view1]+'　/　八张选择 '+labels[a.view8]+'　/　综合测试最佳 '+labels[a.values.oracle.method];
+ $('scene').textContent='光向 '+v[1]+' rad　·　缩放 '+v[2]+'　·　直射光 ×'+v[5]+'　·　补光 ×'+v[6]+'　·　神经包种子 43。移动指针同步放大。';
+ $('change').textContent='单张损失 '+fmt(a.values.view1.regret,3)+' dB　八张损失 '+fmt(a.values.view8.regret,3)+' dB';
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+ ['ref',a.view1,a.view8].forEach((m,j)=>{
+   const fig=tiles[j];fig.querySelector('img').src='test/'+a.material+'/'+i+'_'+m+'.png';
+   if(j){
+    const r=data.captures.find(r=>r.material===a.material && +r.index===i && r.method===m);
+    fig.querySelector('b').textContent=labels[m];
+    fig.querySelector('small').textContent=fmt(r.psnr)+' dB　·　FLIP '+fmt(r.flip,4);
+   }
+ })
+}
+for(const [i,v] of data.views.entries())$('view').add(new Option((i+1)+'　'+shapes[v[0]]+'　'+v[1]+' rad',i));
+$('view').value='1';$('view').onchange=show;
+for(const [i,a] of assets.entries()){
+ const b=document.createElement('button'),s=document.createElement('span'),d=delta(a);
+ b.textContent=a.material.replaceAll('_',' ');s.className=d>0?'gain':d<0?'loss':'';
+ s.textContent=d===0?'相同':(d>0?'+':'')+fmt(d);b.append(s);b.onclick=()=>{index=i;show()};$('list').append(b)
+}
+for(const k of ['adaptive','qat4','bcf','attribute','view1','view2','view4','view8','cost1','cost8','oracle']){
+ const r=data.summary.find(x=>x.policy===k),tr=$('scores').insertRow();
+ if(k==='view1'||k==='view8')tr.className='focus';
+ for(const t of [labels[k],r.hits+'/12',fmt(r.regret,3),fmt(r.psnr,3),fmt(r.ssim,4),fmt(r.flip,4),fmt(r.ms,3),fmt(r.mib)])tr.insertCell().textContent=t
+}
+const images=document.querySelectorAll('img');
+$('zoom').oninput=()=>images.forEach(x=>x.style.transform='scale('+$('zoom').value+')');
+for(const t of tiles)t.querySelector('div').onpointermove=e=>{
+ const r=e.currentTarget.getBoundingClientRect();images.forEach(x=>x.style.transformOrigin=100*(e.clientX-r.left)/r.width+'% '+100*(e.clientY-r.top)/r.height+'%')
+};
+show()
+</script></html>

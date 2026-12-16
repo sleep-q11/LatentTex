@@ -1,0 +1,20 @@
+{
+  "git": "dbff2159dce7b56b88f01f406d5353cb9d5c4bf3",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "driver": "4.5.0 NVIDIA 621.01",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "seed": 43,
+  "repeat_panel": 3,
+  "bytes": {
+    "adaptive": 1802736,
+    "qat4": 1813680,
+    "bcf": 1786896,
+    "view1": 1803864,
+    "view8": 1805784,
+    "cost1": 1802736,
+    "cost8": 1803864
+  }
+}
