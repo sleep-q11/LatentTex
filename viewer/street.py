@@ -47,7 +47,7 @@ def mat(m):
     return np.ascontiguousarray(m.T,'f4').tobytes()
 
 
-def program(ctx,family):
+def program(ctx,family,film=False):
     header = '#version 450\n#extension GL_ARB_bindless_texture : require\n'
     if family in ('fixed','original'):
         frag = '#define '+family.upper()+'\nin vec2 screen;out vec4 result;flat in int asset;\n'
@@ -56,13 +56,18 @@ def program(ctx,family):
         flags = {'bc':'TRADITIONAL','bcf':'BCF VECTOR NEURAL_TILE','qat4':'GATHER FOUR FUSED VECTOR NEURAL_TILE'}
         frag = '#define MULTI\n'+''.join('#define '+v+'\n' for v in flags[family].split())
         frag += (HERE/'material.frag').read_text().split('\n',1)[1].split('// Direct GGX')[0]
+    lighting = (HERE/'street.frag').read_text()
+    if film:
+        lighting = lighting.split('    float nl=')[0]+(HERE/'film.frag').read_text()
+        lighting = lighting.replace('void main(){',(HERE/'lights.glsl').read_text()+'\nvoid main(){')
     return ctx.program(vertex_shader=(HERE/'street.vert').read_text(),
-                       fragment_shader=header+frag+'\n'+(HERE/'street.frag').read_text())
+                       fragment_shader=header+frag+'\n'+lighting)
 
 
 class Street:
-    def __init__(self,ctx,folder):
+    def __init__(self,ctx,folder,film=False):
         self.ctx,self.folder = ctx,folder
+        self.film = film
         data = folder/'street'
         self.ranges = {int(k):v for k,v in json.loads((data/'ranges.json').read_text()).items()}
         self.vbo,self.ibo,self.params = [ctx.buffer(np.load(data/(k+'.npy'),mmap_mode='r'))
@@ -76,7 +81,7 @@ class Street:
         self.shadow.repeat_x,self.shadow.repeat_y = False,False
         self.shadow.compare_func = '<='
         self.depth = ctx.framebuffer(depth_attachment=self.shadow)
-        self.sun = norm(SUN)
+        self.sun = norm(np.array([.72,1.,-.87]) if film else SUN)
         self.shadow_pass()
         self.sky = ctx.program(vertex_shader="""#version 450
 out vec2 xy;
@@ -88,7 +93,7 @@ void main(){result=vec4(mix(vec3(.92,.94,.97),vec3(.35,.64,.89),xy.y),0.);}""")
 
     def batch(self,family,indices):
         if family not in self.programs:
-            p = program(self.ctx,family)
+            p = program(self.ctx,family,self.film)
             content = [(self.vbo,'3f 3f 4f 2f 1f','xyz','normal','tangent','uv','slot')]
             vao = self.ctx.vertex_array(p,content,self.ibo,skip_errors=True)
             self.programs[family] = (p,vao)
@@ -158,14 +163,15 @@ class View:
         self.cam = CAMERAS[0]
         self.ev,self.highlight = .16,0
 
-    def draw(self):
+    def draw(self,film=None,mirror=False):
         s = self.street
         ctx = s.ctx
         ctx.disable(gl.DEPTH_TEST)
-        s.sky_vao.render(vertices=3)
+        if not film:
+            s.sky_vao.render(vertices=3)
         ctx.enable_only(gl.DEPTH_TEST)
         eye,target = self.cam
-        vp = camera(eye,target,ctx.viewport[2]/ctx.viewport[3])
+        vp = camera(eye,target,ctx.viewport[2]/ctx.viewport[3],film.fov if film else 60)
         s.shadow.use(8)
         s.params.bind_to_storage_buffer(2)
         for family,(cmd,count),b in [('fixed',s.background,None),*self.items]:
@@ -185,6 +191,8 @@ class View:
             p['depthTex'] = 8
             p['eye'],p['sun'] = tuple(eye),tuple(s.sun)
             p['highlight'],p['ev'] = self.highlight,self.ev
+            if film:
+                film.bind(p,mirror)
             vao.render_indirect(cmd,mode=gl.TRIANGLES,count=count)
 
     def release(self):
