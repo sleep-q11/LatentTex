@@ -114,8 +114,9 @@ class Batch:
             header += '#define LAYERED\n'
         self.owner = program is None
         self.p = program or ctx.program(vertex_shader=VERTEX,fragment_shader=header+variants[family]+'\n'+frag)
-        self.p['lightAngle'] = .45
-        self.p['exposure'] = .4
+        if 'lightAngle' in self.p:
+            self.p['lightAngle'] = .45
+            self.p['exposure'] = .4
         self.vao = ctx.vertex_array(self.p,[])
         self.count = len(items)
         self.commands = ctx.buffer(np.array([[6,1,i*6,0,0] for i,_,_ in items],dtype='u4'))

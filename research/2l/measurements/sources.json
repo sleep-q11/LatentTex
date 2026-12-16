@@ -1,0 +1,493 @@
+{
+  "materials": {
+    "bistro_002": {
+      "index": 2,
+      "source": "objects/props/street/paris_bistroawning_01/paris_bistroawning_fabric_01a_diff.dds",
+      "maps": {
+        "Diffuse": "34b05fdecc75af6563343e748b875fdc32870610a2de2624d252ec1f32dc1115",
+        "nor_gl": "0768c1ec1c8c35a3d06775a369d301721f7c85d02277fc9452e60d72820c41c8",
+        "arm": "bd6e579bbac94cd87d30fcaf93b67942c65a198a5fbec60548b82bcf296a2a64"
+      }
+    },
+    "bistro_003": {
+      "index": 3,
+      "source": "objects/props/street/paris_bistroawning_01/paris_bistroawning_beams_01a_diff.dds",
+      "maps": {
+        "Diffuse": "31cc1f0a7f54daf10596725b57709566bad5e0fca85b876491e88ad4c746676c",
+        "nor_gl": "e8a74d8e7164a75079b4d55398482afa5d326c00c373ac89cfd7f3a9ace5c58d",
+        "arm": "87cbfbe7d099864b1628759d46ad8cbe90b43cb58f3b63c9721ed6c7ea975b46"
+      }
+    },
+    "bistro_007": {
+      "index": 7,
+      "source": "objects/props/street/paris_mainbalcony_01/paris_mainbalcony_02a_diff.dds",
+      "maps": {
+        "Diffuse": "5ea0c157489cbec78550b08e35fad8dbcb29e46b8e85fbcdaa3fdc33300f66b6",
+        "nor_gl": "540bd0cbb261064057fb8db72efd11a38a8f1699d08a36d5a2ee7aaef0403a06",
+        "arm": "934679a075e06155b58f81c5f04b562d200fbfa78f643f022dd0cfce5f8fad4c"
+      }
+    },
+    "bistro_008": {
+      "index": 8,
+      "source": "objects/props/street/paris_mainbalcony_01/paris_mainbalcony_01a_diff.dds",
+      "maps": {
+        "Diffuse": "9387439c9b8a0d32fd51438df923d07911bdcb302d6a83b4eeab8cdf04407907",
+        "nor_gl": "18bb0607bbc7b483e4a54ad3961608f23c8d5248414571d4f7bd751d3785defb",
+        "arm": "dac5a12bfa450821c3bc87086a1ba7cdb86abe05560d868a552f20c4fa767c97"
+      }
+    },
+    "bistro_009": {
+      "index": 9,
+      "source": "objects/props/street/paris_mainbalcony_01/paris_doors_03a_diff.dds",
+      "maps": {
+        "Diffuse": "ff8fca36b46282cbdc77b6d7ac87a30264248820301d3d500d575bce344f004d",
+        "nor_gl": "d9227b4a015fdea29464671a7a954d47ba62282cf657f42cd0b3a1306139f87a",
+        "arm": "c566c1d8378419dedddb86f402e22a42c5d7825e98929f075249a8a10b958210"
+      }
+    },
+    "bistro_011": {
+      "index": 11,
+      "source": "textures/shared/tiling/concrete_smooth_03/Concrete_Smooth_03_Diff.dds",
+      "maps": {
+        "Diffuse": "6053722101c42a47881fb7c71b3e1f566002b433bfa51ddc9cd854ac16fafab8",
+        "nor_gl": "85fc46748451aa3c528993a59c32a29b4ff10f0cfda5cdd80b94d47e3f286ec3",
+        "arm": "9fef21e2957b7cf6034ad36e21831a7b0607047bc9b0055bf14624dc1f820cdb"
+      }
+    },
+    "bistro_016": {
+      "index": 16,
+      "source": "textures/shared/tiling/concrete_smooth_02/concrete_smooth_02_diff.dds",
+      "maps": {
+        "Diffuse": "661ad1b3263a7025713ec3b32d24298cef24e76c612fa84e54aaa1518df5a20d",
+        "nor_gl": "e876516852a6b466daa9e9ed137ca43f6cfdd5e739f0dd049a848f13401921b3",
+        "arm": "f9603d25c17420d9f58abb993d149b53ebe3d8662bd12f51ff58027ff5e2bf58"
+      }
+    },
+    "bistro_019": {
+      "index": 19,
+      "source": "objects/structures/standard/doors/paris_doors_01a/paris_doors_01a_diff.dds",
+      "maps": {
+        "Diffuse": "26146048b2318bac83c458b37fb69edaaa340f5b19ad3ccf2c48ba398a4b822a",
+        "nor_gl": "4bf469d2759a25dbd874643f7b838db153e586cf5338f465f6a914345b0dd2bc",
+        "arm": "2df06dbbe409fff3fa70951b4ba587e5d76e621fdce1675141fa4d9d52fa7ede"
+      }
+    },
+    "bistro_028": {
+      "index": 28,
+      "source": "textures/shared/tiling/grain_metal_01/grain_metal_01_diff.dds",
+      "maps": {
+        "Diffuse": "1a27330d879d0d5fe68e9b17b5aac34d62b372dff56168dba8ba083931f7af1a",
+        "nor_gl": "c9def86f120517a34ce0989b135d93c81a0f6e73020bace5cb48ccbdfda0d0a4",
+        "arm": "76b97d5e44c9223a1033ee87ea83ad587998ba9c06ac57187c7ecb28ae6d0d1d"
+      }
+    },
+    "bistro_029": {
+      "index": 29,
+      "source": "textures/shared/tiling/plaster_01/plaster_01a_diff.dds",
+      "maps": {
+        "Diffuse": "f2880ae245d15abb0a2b28d7f89b1d190abe87b3dad4a0213b7ff145b0f4ae8b",
+        "nor_gl": "e876516852a6b466daa9e9ed137ca43f6cfdd5e739f0dd049a848f13401921b3",
+        "arm": "52da9caa90ce91c315379df04dd258a2a5f16ad870e9e56535bf7d33a8ebadc7"
+      }
+    },
+    "bistro_036": {
+      "index": 36,
+      "source": "textures/shared/tiling/wood_painted_flat_grey_01/wood_painted_flat_grey_01_diff.dds",
+      "maps": {
+        "Diffuse": "65acf319b4f56488c6328bf3a94effbe76923ecc07f67e0077420214047ff06d",
+        "nor_gl": "47a21e8314eafee11b0f15e39d3884e75aa4fc89cd79c52eec5bdfd10a54bca1",
+        "arm": "93fe805b73a341e204b85c12af817bfae236a9955f31d10a3135eeda1f331cca"
+      }
+    },
+    "bistro_047": {
+      "index": 47,
+      "source": "objects/props/street/paris_bistroexteriorspotlight_01/paris_bistroexteriorspotlight_01_diff.dds",
+      "maps": {
+        "Diffuse": "d5b0e244a900477557fad2625d7889f2f518afdc7ef7791a74ab2c7d209f3756",
+        "nor_gl": "cce0cb9b7de25b9bc91669682c2e452ca369fe72e6e837afdf5ca5c8f4b5c75b",
+        "arm": "efef75f47c33b5e44929658ba046f71dd79d4bc3f00458b456d14c047e603d00"
+      }
+    },
+    "bistro_048": {
+      "index": 48,
+      "source": "textures/shared/tiling/metal_chrome_01/metal_chrome_01_diff.dds",
+      "maps": {
+        "Diffuse": "e1bc752d66eecd2bfec4604c96979bf30108fdd19b640649915edde921b9c812",
+        "nor_gl": "d33978c18e313530887b99a040338310c47ae7ab6be3302f4dd01ca15b03a06b",
+        "arm": "4d42981b54370c1bee2fc147cd5fffaf831c514472552e95e7d4c8dc4e8aba16"
+      }
+    },
+    "bistro_050": {
+      "index": 50,
+      "source": "objects/structures/standard/walls/bistro_woodpanel_01/bistro_woodpanelornament_01_diff.dds",
+      "maps": {
+        "Diffuse": "29bc6750652a8876a77f763f819fb32b342c68fe26c03008e04ac60598c97534",
+        "nor_gl": "3e2f2d1dfc67715aa62f1734f0bcaf30364f21297fba50a846ee8ca829aea3ce",
+        "arm": "5150859b6d56cda9300cd3a842d5ef4f420d6eed7288fd71ef35c9335a87e282"
+      }
+    },
+    "bistro_051": {
+      "index": 51,
+      "source": "objects/structures/standard/doors/bistro_main_door/bistro_main_door_diff.dds",
+      "maps": {
+        "Diffuse": "d98213b09b5e1e44422e0d23d17c59e78be3abe3ae8fdd5fab6d8b2d8203590c",
+        "nor_gl": "6cc3324f35f0b94bcb701dbf0b010481a88f123c5412a368d7a719677fc2f7f0",
+        "arm": "ea6b0099c511a96440b3bff417ae7300fdb27920573b78e5426fdce10ebbe0b7"
+      }
+    },
+    "bistro_052": {
+      "index": 52,
+      "source": "textures/shared/tiling/concrete_grooved_02/Concrete_Grooved_02_Diff.dds",
+      "maps": {
+        "Diffuse": "ff4e4b41b25b4d4f17d973706ec1f1ca02f86345af1116defa5b22fd1a3ae2bb",
+        "nor_gl": "a1ec6fa9541f5cc3457e762b6316d7a4da156739882e87fe15989bb59e12f17b",
+        "arm": "52da9caa90ce91c315379df04dd258a2a5f16ad870e9e56535bf7d33a8ebadc7"
+      }
+    },
+    "bistro_056": {
+      "index": 56,
+      "source": "textures/shared/tiling/wood_painted_02/wood_painted_02_diff.dds",
+      "maps": {
+        "Diffuse": "fc14e5763b9b4d01697fc0c0c0094b958e78b7b431b3ee352335bdffeed89f74",
+        "nor_gl": "47a21e8314eafee11b0f15e39d3884e75aa4fc89cd79c52eec5bdfd10a54bca1",
+        "arm": "ee961f62f441a9350265bc936c0ea9531e5500eb43a387259fe70a7bd994ce10"
+      }
+    },
+    "bistro_059": {
+      "index": 59,
+      "source": "objects/structures/standard/doors/bistro_main_door_concrete_01a/bistro_main_door_concrete_01a_diff.dds",
+      "maps": {
+        "Diffuse": "66719fcef0f0a2d8c95f8028d4cc115a18b38267c6fca74310702b31fb6d09de",
+        "nor_gl": "f9c56e9144a6dd6109f0fd46080e1a6a226971ea828fc90e1d9b7061f520d23b",
+        "arm": "e364bc1d3fec08edb894cb6950e37d3e440b22018ab1665c309a76a8e0d45438"
+      }
+    },
+    "bistro_088": {
+      "index": 88,
+      "source": "objects/props/bistro/paris_ashtray_01/paris_ashtray_01a_diff.dds",
+      "maps": {
+        "Diffuse": "6e75df93dc0baebf0374510fcb708bebebed11a87a556214979fd798b693df0e",
+        "nor_gl": "e2e2086f6e125052ee40d616cc1b911c8dcdf73827845394d690399834543877",
+        "arm": "4cb244d414ed57a0a81ad808c62ff855a390b00b01f2f8591fcf8d035317ec78"
+      }
+    },
+    "bistro_089": {
+      "index": 89,
+      "source": "objects/props/bistro/paris_chair_01/paris_chair_01a_diff.dds",
+      "maps": {
+        "Diffuse": "adb2f94ad4b64a4f7ffe558f48158e8303738049ea3ef336b186c9cf3c9b8306",
+        "nor_gl": "2d54511c9e2c95929f0418bba0e1e01f84a74b3b8bd08032228516ee8e2347d4",
+        "arm": "17ffc8f006a1294b55677e98fb8c3d44db95ad32a0519c45fa63bba111c36b1d"
+      }
+    },
+    "bistro_090": {
+      "index": 90,
+      "source": "objects/props/bistro/paris_napkinholder_01/paris_napkinholder_01_diff.dds",
+      "maps": {
+        "Diffuse": "89104bff91f40081f72173b5d5972719cb95c293c15067cd2b55e20265022654",
+        "nor_gl": "c895f3dd637710121a63a33d57f97a0d1d8da5ab9ead83f38eac16bc4b949080",
+        "arm": "b62045235e5bdc13713614e15fff97432cf01ac4b11b255ccb4fce29704eb400"
+      }
+    },
+    "bistro_094": {
+      "index": 94,
+      "source": "objects/props/bistro/paris_table_01/paris_table_01a_diff.dds",
+      "maps": {
+        "Diffuse": "ba598494f6d75eef4bb82a8962ab17b6b70ea7ec5b738d3103702dc912b6ac5e",
+        "nor_gl": "1e6cc531215bad53735877a59bc83dc3a31b2fbe29c941d7ddb47cb979975c61",
+        "arm": "c566c1d8378419dedddb86f402e22a42c5d7825e98929f075249a8a10b958210"
+      }
+    },
+    "bistro_095": {
+      "index": 95,
+      "source": "objects/props/street/paris_bollard_01/paris_bollard_01a_diff.dds",
+      "maps": {
+        "Diffuse": "20cd0d006b89d411b31216fa3b73935bab3ee20f9fd7b570a291ac22ae8818fe",
+        "nor_gl": "7e154207601f672ae47c4b9f2f8e10bae6b0c789e101eeda2fcc44ce3bf0a003",
+        "arm": "17647f02c88cac656055cbca563530da6fcf8b7f8f249578617e3149281c3e78"
+      }
+    },
+    "bistro_096": {
+      "index": 96,
+      "source": "objects/props/street/paris_menusign_01/paris_menusign_01a_diff.dds",
+      "maps": {
+        "Diffuse": "6c55d15019009dfafd86a8e267e757e9c1e3e2d8b6d8c9624e9c59cdafa651c0",
+        "nor_gl": "32c6208cece2e4618445203f371f9cfaecd28fb65c4276a7320cfb73659358ad",
+        "arm": "52da9caa90ce91c315379df04dd258a2a5f16ad870e9e56535bf7d33a8ebadc7"
+      }
+    },
+    "bistro_097": {
+      "index": 97,
+      "source": "objects/props/street/paris_menusign_01/paris_menusign_01b_diff.dds",
+      "maps": {
+        "Diffuse": "b2b4c248f8f158691f4112ce0ca68d3d3f0dd8fb5c1c86f8112f94c3d898b59d",
+        "nor_gl": "2f027fd454a878d7fbc7bfdf167e9818ff6d59680762247c1ceb9169fde9b198",
+        "arm": "80b8706949f339b2b257b2d0ffedf6a3b0885b4f15fbc9585679b8a0d999050c"
+      }
+    },
+    "bistro_099": {
+      "index": 99,
+      "source": "objects/props/street/paris_sidewalkbarrier_01/paris_sidewalkbarrier_01_diff.dds",
+      "maps": {
+        "Diffuse": "8904960ba188b57ffda8483efa026a34b410e2ef9c4b3b79aaf36b97da7ad942",
+        "nor_gl": "c4fdfb24eed13e490343b54f33ea64eb1d6ed2059523614ddae3a61172a52d3a",
+        "arm": "e9ac5de46a66b2c6190a1a01450a2a923a8b260603967e6f58478354f6cf517d"
+      }
+    },
+    "bistro_113": {
+      "index": 113,
+      "source": "objects/props/street/paris_plantpot_01/paris_plantpot_01a_diff.dds",
+      "maps": {
+        "Diffuse": "1e7494199ca3a9ab5c613b699a49b36bb9e7440d0c0c0066fffed88a535a9624",
+        "nor_gl": "7abbed4006c9413b06ea061264ed94df6ff4295df860b0f67b59643537a858de",
+        "arm": "c566c1d8378419dedddb86f402e22a42c5d7825e98929f075249a8a10b958210"
+      }
+    },
+    "bistro_115": {
+      "index": 115,
+      "source": "objects/props/street/paris_vespascooter_01/paris_vespascooter_01_diff.dds",
+      "maps": {
+        "Diffuse": "7123b3a6a614dbda35aba8a6b4cd43b86a4a6d8b1702d0c4c73c7eb7181cf390",
+        "nor_gl": "9a5a28b31dcb5d92cb764f5643bc327708c9f5f76eb37e20230c1332593ed6db",
+        "arm": "1d103cdbd7f378513818f56cabec8fc1769a54bb8676c5e8d9eac89bad23e372"
+      }
+    },
+    "bistro_121": {
+      "index": 121,
+      "source": "objects/props/bistro/paris_doormats/paris_doormat_01_diff.dds",
+      "maps": {
+        "Diffuse": "77e2c4a6854472081e023ebe08426858d537dd91f4889a858abaccc174910d30",
+        "nor_gl": "b1e79036fd1c4fa3fce0f5857ce391cb2920a83bdaf1ea99b2fbbf1b8330a712",
+        "arm": "52da9caa90ce91c315379df04dd258a2a5f16ad870e9e56535bf7d33a8ebadc7"
+      }
+    },
+    "bistro_193": {
+      "index": 193,
+      "source": "objects/structures/street/paris_curbstones_01_diff.dds",
+      "maps": {
+        "Diffuse": "885be6e240b19915c050a2ae3da4588207a7267ed564f0ca7a9b1cc6300172c6",
+        "nor_gl": "35092165d7bcdc40dcf88e8de76e007ce51589316f9d764d12928042a4284e9b",
+        "arm": "e899f0d7df1c2dd512c1140fa6761c9240e9b89e6fd506198638c410efdd06cf"
+      }
+    },
+    "bistro_194": {
+      "index": 194,
+      "source": "textures/shared/tiling/pavement_cobblestone_small_01/pavement_cobblestone_small_01_diff.dds",
+      "maps": {
+        "Diffuse": "960243c6968c9537ed8c062c686fc49230230a4228ee61b1bf429d6bce7b2a29",
+        "nor_gl": "8a97d15413ab62d8e10136b3a742b035d9fa6d1c793d0761e27902358030767f",
+        "arm": "e899f0d7df1c2dd512c1140fa6761c9240e9b89e6fd506198638c410efdd06cf"
+      }
+    },
+    "bistro_196": {
+      "index": 196,
+      "source": "textures/shared/tiling/pavement_brick_01/pavement_brick_01_diff.dds",
+      "maps": {
+        "Diffuse": "60891fea4acb8edcdfd8ab657484a4fd4c27de1b275b55cfc5c2521228fd5d48",
+        "nor_gl": "2e9e6a955285ba84d86a5203cabb7744d1cf1fddae78c4c394a2499b7b376baf",
+        "arm": "52da9caa90ce91c315379df04dd258a2a5f16ad870e9e56535bf7d33a8ebadc7"
+      }
+    },
+    "bistro_200": {
+      "index": 200,
+      "source": "textures/shared/tiling/pavement_cobblestone_02/cobble_02b_diff.dds",
+      "maps": {
+        "Diffuse": "6d3ae9558ace2e0328726f474c133aaa5d9451c4aba27b777bd5d089e3447e02",
+        "nor_gl": "bb154d747629f6dc75659c39988cff34a95a395ba11cac34993260ce498377fe",
+        "arm": "52da9caa90ce91c315379df04dd258a2a5f16ad870e9e56535bf7d33a8ebadc7"
+      }
+    },
+    "bistro_206": {
+      "index": 206,
+      "source": "objects/props/street/paris_streetpivot/paris_streetpivot_diff.dds",
+      "maps": {
+        "Diffuse": "78c06537022ee9d2e31c9e8e7fe675cd4a221cd3fafcd2f1fb7a356b03afb502",
+        "nor_gl": "51046901343a603e76b04a0ec03cab1ddfc28f2f5efa9b322ace60d1efa59247",
+        "arm": "cbf5e87b776eb16db2b7bffb138f8f915c2b48e177dff3860a005e3625d216a3"
+      }
+    },
+    "bistro_215": {
+      "index": 215,
+      "source": "objects/props/street/paris_streetlight_01/paris_streetlight_01_diff.dds",
+      "maps": {
+        "Diffuse": "51aca0f5893452f3ddfaaa3bf98607d3b2117b0de1802c2466f52e55a5a4d28a",
+        "nor_gl": "d055c5b880686923f83cb5175a8c683660e836285b02b318a523d31d09f304cb",
+        "arm": "00cbae3cfd64f8cbf42a27bf5dd19c040925c522b4966f6c689817dff2e3afe3"
+      }
+    },
+    "bistro_232": {
+      "index": 232,
+      "source": "objects/props/street/paris_bistrofrontbanner_01/paris_bistrofrontbanner_01_diff.dds",
+      "maps": {
+        "Diffuse": "60cd05c3816f71f9c2aa783c17dde226a3a6d909a389b23a09b2b1b7550a5b50",
+        "nor_gl": "9a456999f103f30c6b94ef729d376abb3e03811f7f85aa56e0a1e3b51f42f974",
+        "arm": "24e4fa011a2c381453be472a221ff693371c65d753a6152dbd25143ac5afaebd"
+      }
+    }
+  },
+  "geometry": "5fb11a1d61aeb2537197aa97833ff950638c9d42451ee4fafbc9550f03918faa",
+  "scene": "1535f8c394ff4f11407d48626cc88cf7bd17da0dbd1468ec2d51b1e397cdce74",
+  "dds": {
+    "dds/objects/natural/bushes/buxus/buxus_diff.dds": "bd330fc47217683225d721da675d58e867e11f47b4f8982bdda419df14077311",
+    "dds/objects/natural/ground/forest_ground/forest_ground_diff.dds": "438aa0a2b36cd02bfd29d8417d11a27e6e5772727e1c410605f947e98c0104d8",
+    "dds/objects/natural/ground/forest_ground/forest_rocks_diff.dds": "57198b5e1676b89630288a396edee97ba39b94b2c24a3d8d11642b46d8b16d76",
+    "dds/objects/props/bistro/paris_ashtray_01/paris_ashtray_01a_ddna.dds": "89caad9694d5700daf3514822050080312d74c308003b239b1dd452d0a45fd65",
+    "dds/objects/props/bistro/paris_ashtray_01/paris_ashtray_01a_diff.dds": "d6c642962b727356c3b812fc56c39b11b5e00521d6b8091135712f1e791b6cb2",
+    "dds/objects/props/bistro/paris_ashtray_01/paris_ashtray_01a_spec.dds": "8711f4b5edfed7e0b0cc9e1241fe0f16540aa082affb170526c769e47dfb90db",
+    "dds/objects/props/bistro/paris_bistro_glass_decal_ornament/paris_bistro_glass_decal_ornament_diff.dds": "197beeb89b910200b9924f650bfe54fddd3abf0ddc9bbdd3946accef2f382870",
+    "dds/objects/props/bistro/paris_ceiling_lamp_01/paris_ceiling_lamp_01_diff.dds": "7ec07cc0b153592fddbd819f15203c31f938ee83599622c4bea91bc769e14091",
+    "dds/objects/props/bistro/paris_ceilingfan_01/paris_ceilingfan_01a_diff.dds": "8d9f5033948cb4ac4f68abd5ab30e8731391cee513649b341d39fc9d0282dd8c",
+    "dds/objects/props/bistro/paris_chair_01/paris_chair_01a_ddna.dds": "27580b60ff4f0c30927c3c3e76f513880f5716595130b9ad1063bb4184447b07",
+    "dds/objects/props/bistro/paris_chair_01/paris_chair_01a_diff.dds": "8e0b65ca7091a9db8051e92a42f571f060ce458fa8bb5e6ead6274fdd45ea097",
+    "dds/objects/props/bistro/paris_chair_01/paris_chair_01a_spec.dds": "8eac80573aa90925e4891f8e0ff05a1718b7d6ed66c5a19986e92588e67954b3",
+    "dds/objects/props/bistro/paris_curtain_01/paris_curtain_01a_diff.dds": "2896b4ed7069c2bac5d785ab219107fa10c7700c591e3f1e2e852fd89916b3f7",
+    "dds/objects/props/bistro/paris_curtain_01/paris_curtain_01b_diff.dds": "0f2ee5d5855f54bdea2c681dd457c1e47263d5fa57004fd4428d01a5685f5f25",
+    "dds/objects/props/bistro/paris_doormats/paris_doormat_01_ddna.dds": "2f5e3eff543b5928dab3c64db76df5e001c224f574227fe32db373c9faebc0c8",
+    "dds/objects/props/bistro/paris_doormats/paris_doormat_01_diff.dds": "8dfea577af3c90a9984569570ccca312b6a6dcbddf2ca6fbe4f52b43fb47d6fe",
+    "dds/objects/props/bistro/paris_liquorbottle_01/Paris_LiquorBottle_01_Cap_Diff.dds": "3eb62c73a2d276fbcda0970caf1dfcaf83d360469bea073207c9b2422b93c032",
+    "dds/objects/props/bistro/paris_liquorbottle_01/paris_liquorbottle_labels_01_diff.dds": "af4f28750aca81c15fdda35e58eabf9797a3b90b9334752ae8acebe83086c602",
+    "dds/objects/props/bistro/paris_napkinholder_01/paris_napkinholder_01_ddna.dds": "3c3cca6545067e2cadbe7e8724f5f83480c7f4a26ff205cc69f4f7ae1a7c377b",
+    "dds/objects/props/bistro/paris_napkinholder_01/paris_napkinholder_01_diff.dds": "9e09685ad82220582e9a8e3619b548b7a91179aa54ac4bce488720dbcac3cb6d",
+    "dds/objects/props/bistro/paris_napkinholder_01/paris_napkinholder_01_spec.dds": "f83835873b4f4d3ecb02d9042b935f941a870ef789e450567b8a3bb14919b94e",
+    "dds/objects/props/bistro/paris_table_01/paris_table_01a_ddna.dds": "da5f5a6867cc5eb3477854abcce5e6208e00383b9652827a8b5a1c75c66517be",
+    "dds/objects/props/bistro/paris_table_01/paris_table_01a_diff.dds": "9977078cc20a7725f88cf63a5aa6eacfc66f9131dc923f0089cdc6c5a703dc86",
+    "dds/objects/props/bistro/paris_table_01/paris_table_01a_spec.dds": "318e49887b9afc407586aa1e15f8fd64cdd0d7a83d810a5b871511a29e83dcbf",
+    "dds/objects/props/bistro/paris_wall_light_interior_01/paris_wall_light_interior_diff.dds": "0e04cc7d25a815c0a4be6f788f2a9f65e1a002056e0ea684bca60fceb2bec533",
+    "dds/objects/props/bistro/paris_wickerbasket_01/paris_wickerbasket_01_diff.dds": "3a67a930794a96f8b5ef026d752be66fe75031e6f2d3c0d8dd44d3dba9fea1a7",
+    "dds/objects/props/natural/italian_cypress/italian_cypress_bark_diff.dds": "e5406f2850774a8d33739a1b55ad86ef0635b51cd23e8c8402394fd648a2d6a4",
+    "dds/objects/props/natural/italian_cypress/italian_cypress_leaves_diff.dds": "590077eccf8e0dc6a0da9f52a2a24e825772b52f8581aff3b1ec646ca098f80d",
+    "dds/objects/props/natural/paris_flowers_01a/paris_flowers_01a_diff.dds": "0dbb3151b621f63943e7a01b9a372375e70b5c1041b6ff34d0ce551e16e9fbfa",
+    "dds/objects/props/natural/paris_flowers_01a/paris_foliage_01a_diff.dds": "fce6a5642049755ca558960e864554ce8f492d1695d2120a2d3bc7b4f5a2b7c7",
+    "dds/objects/props/natural/paris_ivy_01a/paris_ivy_branch_diff.dds": "53ceb5551f77beac77609a8df8c3fd27331f2dede3ad74161393f8ad6259cb51",
+    "dds/objects/props/natural/paris_ivy_01a/paris_ivy_leaf_a_diff.dds": "0bd5a54a765f9c2a28db2ed9c537ff5f908cb17d6571968cffd392d7c8f0ccc1",
+    "dds/objects/props/natural/paris_ivy_01a/paris_ivy_leaf_b_diff.dds": "9319d88554cb20fe7583b4cdb8d73e4dedcb76e8ef7eef29051c6b5e10d32e18",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_beams_01a_ddna.dds": "3ae43ee0417dd345d39f75d4e3871a30a3c4e8799e6006267ecbd3bc011518bb",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_beams_01a_diff.dds": "31151c22d18f16bae3e783276d030d49537e862babc4eda0a440612e5c6e2ff3",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_beams_01a_spec.dds": "9ecc08806efb28b112a16f995316cf84cca3499688f34e6e43e3404dbe751306",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_beams_01b_diff.dds": "3a97269d6545dc157d54ecdcfc95fd8a026c77264952e2cae81d766c22e0904d",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_fabric_01a_ddna.dds": "0deddbb305c16c1b95585e74909412b614543b6cb8690c460a237ba56ccc288f",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_fabric_01a_diff.dds": "348d1556ba3eefaeba8807fd37cd400584801427e14160b2a1e873a3a0128eda",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_fabric_01a_spec.dds": "b8a425a15ecd44f734ab079ad2cf436c1fb6955823ef6d86bec13d98cf58c317",
+    "dds/objects/props/street/paris_bistroawning_01/paris_bistroawning_fabric_greyscale_01a_diff.dds": "d836489ee384a200c09b921508ff32e159a28c5b555424a8ca2b7e3d723502e2",
+    "dds/objects/props/street/paris_bistroawning_02/paris_bistroawning_02_diff.dds": "c6b7f38b4c2dcd5e692cbf170f6b0c098b466661c5a71d661ecd0c51797113f9",
+    "dds/objects/props/street/paris_bistroexteriorspotlight_01/paris_bistroexteriorspotlight_01_ddna.dds": "9d3e50724a0d3a990529034ee8f01d36f38853c2a3b7ec8fa3c190d021788e0d",
+    "dds/objects/props/street/paris_bistroexteriorspotlight_01/paris_bistroexteriorspotlight_01_diff.dds": "a10b07f73b706b632e61b7bfd70410ecef884f61e4ba52960ddf20618b722b1c",
+    "dds/objects/props/street/paris_bistroexteriorspotlight_01/paris_bistroexteriorspotlight_01_spec.dds": "7450d402ba494980eaf7aa51c6b0ff7e3428acf790c9f0c77df4cab62bd47efa",
+    "dds/objects/props/street/paris_bistrofrontbanner_01/paris_bistrofrontbanner_01_ddna.dds": "de9d981639a26755fb0b9e92e23cac911575f678954d0640a723541673051174",
+    "dds/objects/props/street/paris_bistrofrontbanner_01/paris_bistrofrontbanner_01_diff.dds": "8c799ab3769e3aa1bc0b602e326bfd5691900f74b52f3fb5d4f34c1bd22003c5",
+    "dds/objects/props/street/paris_bistrofrontbanner_01/paris_bistrofrontbanner_01_spec.dds": "e5ceb1e56380498fe1cdba576235e2dc02c0244989a4c69466e6193f2592debd",
+    "dds/objects/props/street/paris_bistrofrontbanner_01/paris_bistrosidebanner_diff.dds": "ff4daac46c50bdf2038994723aab4876ec8b4ffb44fd07c70e9ca4d92f9ee0f6",
+    "dds/objects/props/street/paris_bollard_01/paris_bollard_01a_ddna.dds": "5e2319c24a671b45738e48b94465d4b862128b9208704f3d5c4714dcc1eb8023",
+    "dds/objects/props/street/paris_bollard_01/paris_bollard_01a_diff.dds": "9bda177f89eacb60e4ebde400e270819d4a274642bab4e86d3667ee22942f348",
+    "dds/objects/props/street/paris_bollard_01/paris_bollard_01a_spec.dds": "c52361f34ff644e19896627138285f9950b4b3a233f55df9fdc87a36c3542eb4",
+    "dds/objects/props/street/paris_electricbox_01/paris_electricbox_01_diff.dds": "06fe35944d282638559d21e2828c7355096feae6d7d13eebd0a2fc834f9602d9",
+    "dds/objects/props/street/paris_lantern_01/paris_lantern_01a_diff.dds": "53c70810017929e8ac5ec569659a3b549d3ee658543b3973a422c62cf620ea3d",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_doors_03a_ddna.dds": "460d2cafb081680afd3d61615490b7b75a459542b982c08c9e4bedb20c6aabec",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_doors_03a_diff.dds": "7f4ab9a58b5ede77544a54b99063f8d5ce24d649440c15f2c4c5e8233db40e74",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_doors_03a_spec.dds": "a7d91c28995be0a5e8ac227d72a428508ce7c9786964e588adf98460211faca7",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_doors_04a_diff.dds": "384e4d5d410d0398e635f0117701ec333425000eacbfe47a5103a32eb21ccca4",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_mainbalcony_01a_ddna.dds": "da79920ed4ffac47d633b2e1020388c51988c44fc8ef8a4a7a82f09e7d3f5893",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_mainbalcony_01a_diff.dds": "d89223f656c46017fa84bd3e2f4a1fec838829f27121908f3b175f93191535a4",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_mainbalcony_01a_spec.dds": "1473949aa60cd03b329eeb8af2ec41169f3271ea01fd84ab0ed9567e95af3e13",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_mainbalcony_02a_ddna.dds": "a169a64fd7f8e5ecd2066994154eab564d0d4b7e8a763d6eaabf966580b4e14e",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_mainbalcony_02a_diff.dds": "175a704c9f9312ce3058faa78f01fcce189369f8411884dfe1fb04ee0cd335a3",
+    "dds/objects/props/street/paris_mainbalcony_01/paris_mainbalcony_02a_spec.dds": "9094a55eb4328fa2318d2039d8e16506bbb9b81bd0efbe3f43a801efb918d233",
+    "dds/objects/props/street/paris_manholecover_01/paris_manholecover_01b/paris_manholecover_01b_diff.dds": "4904ec37ee8a9c50a6df3f588bdad6251365b7ea4806ef631d3cb589a5eb6838",
+    "dds/objects/props/street/paris_menusign_01/paris_menusign_01a_ddna.dds": "76bdafb646837bdc2c1886691bc918c06e66f83a55a3765e4b97895554693cd4",
+    "dds/objects/props/street/paris_menusign_01/paris_menusign_01a_diff.dds": "97e64667564409e61d6550dbc1ba8a1f65c447c36831107e12b4e30365478bd8",
+    "dds/objects/props/street/paris_menusign_01/paris_menusign_01a_spec.dds": "89aadc6f54ed53765edcbf7b75a4788348ca389ef5defae28e39efd599fb8828",
+    "dds/objects/props/street/paris_menusign_01/paris_menusign_01b_ddna.dds": "7c85912bf8eb97b3de6cba1c51a15c8312864e09dbaba54020cf1de4848d6c3c",
+    "dds/objects/props/street/paris_menusign_01/paris_menusign_01b_diff.dds": "f91d60199d2850f1391ec3e03139f19f794a7619c472bc59687203a498106ffc",
+    "dds/objects/props/street/paris_menusign_01/paris_menusign_01b_spec.dds": "96806ce12440996bc0a512b5ae6a0e650c2c81158832646aa8f774de1642fd69",
+    "dds/objects/props/street/paris_plantpot_01/paris_plantpot_01a_ddna.dds": "4db32001786e756864a62ff1cb85698acf6d5af47df39c7599744d1486601674",
+    "dds/objects/props/street/paris_plantpot_01/paris_plantpot_01a_diff.dds": "8a4fe705d9c594544fb3e0626d49c23ee7dec80c18058076953c7dc5a3766ef5",
+    "dds/objects/props/street/paris_shopsign_01/paris_shopsign_bakery_diff.dds": "9956067848798c8c05f0650b32f0de661daff23fafff039ccc0fbe9957a5392a",
+    "dds/objects/props/street/paris_sidewalkbarrier_01/paris_sidewalkbarrier_01_ddna.dds": "69facf5172f5b80a982be9845ec2e9ee1a6e8da7352b502af3aab8ba199b3ea8",
+    "dds/objects/props/street/paris_sidewalkbarrier_01/paris_sidewalkbarrier_01_diff.dds": "dcab6623bd5d326997fc768438c7ca44d6394570fc7e95c6fc4f5cc55970338d",
+    "dds/objects/props/street/paris_sidewalkbarrier_01/paris_sidewalkbarrier_01_spec.dds": "c903ec0318d6c82d8a143afca3f8c7c3beb76d1fae9179c5d17e06935f967f24",
+    "dds/objects/props/street/paris_streetlight_01/paris_streetlight_01_ddna.dds": "ae84d5645dd1288d7529058ac3a70b42dfafd7b560c3c71524bb94f5823b3bae",
+    "dds/objects/props/street/paris_streetlight_01/paris_streetlight_01_diff.dds": "2eae6f68dec289559458f43f48ac9dd2b2786ee0342b0561f1c48ee4aa05fb17",
+    "dds/objects/props/street/paris_streetlight_01/paris_streetlight_01_spec.dds": "b6a6d19ea1952bf9bdb5da196bd2888d79497f5a31159d50f894c6e30d53ef6c",
+    "dds/objects/props/street/paris_streetlight_01/paris_streetlight_bulb_01_diff.dds": "33a3e0750c992bc740ed0692f34f1bafbe668fd57d5ca2b0a10c61012b6978c2",
+    "dds/objects/props/street/paris_streetpivot/paris_streetpivot_ddna.dds": "cfb9482bcd141e50b788eceec66d76af6afcec0be0f17bead46838ba49ef0a10",
+    "dds/objects/props/street/paris_streetpivot/paris_streetpivot_diff.dds": "d2430acd29ff719e535c999180a3a765ed9397796f41da381526851989fe0bb0",
+    "dds/objects/props/street/paris_streetsign_01/paris_streetsign_01a_diff.dds": "909b0030909f68f8462ac7985e79525b98e7ab9086c25e35d71dfa27f7cffa01",
+    "dds/objects/props/street/paris_stringlights_01/Paris_StringLights_01_diff.dds": "c6453bcabbf5e3007681eddc96466dc4e64d6812590a063a5278d6d896c079b6",
+    "dds/objects/props/street/paris_trafficsign_01/paris_trafficsign_01_diff.dds": "b19be63d17907c5dc96f41b8f757c202912376f79b0c0cecc7485371d73e13c6",
+    "dds/objects/props/street/paris_vespascooter_01/paris_vespascooter_01_ddna.dds": "72a4a1b6cf56450672f30d3af70682897148f7ce409adc019484e4e3bd2a1294",
+    "dds/objects/props/street/paris_vespascooter_01/paris_vespascooter_01_diff.dds": "e482b5f784b85992bcbe0f2b7d80d392a76fc107fc582e46223c3db9edf5fb43",
+    "dds/objects/props/street/paris_vespascooter_01/paris_vespascooter_01_odometer_diff.dds": "c3ead25845e26f17e578106cce349018ff6f3fd85ab40ddea77b4594c6054204",
+    "dds/objects/props/street/paris_vespascooter_01/paris_vespascooter_01_spec.dds": "73f39e2e9461bdc1633da18b6c6f64bc992c9f234c7393c0f671dcddf5d240c9",
+    "dds/objects/structures/buildings/paris_building_09/paris_building_09_details_diff.dds": "534b8ee088072710eda82e781c4e7f86075c70c1a8909836762b5759870df94e",
+    "dds/objects/structures/buildings/paris_building_09/room_interior_diff.dds": "64ca37d71c1764348e9b1cc6fd4ec39c0ee78715389e91e5a5c939d8d1ffd2ac",
+    "dds/objects/structures/buildings/paris_building_09/windows_curtains_diff.dds": "f7e23ebe2fcb464ce5e9c2bfaace81e6aa4270a314270198e62bf5841d344466",
+    "dds/objects/structures/buildings/paris_building_10/frosted_glass_diff.dds": "7d8013a535dc23ec9fe7d3f9d81363aa8cd40337ab9b0d9d1735627d31a5ff6e",
+    "dds/objects/structures/modular/windows/paris_building01_window/paris_building01_window_01_diff.dds": "ea5aaceded9c54bdbfdd79250955271f88351e7235063fc9712fd0183c49f9f5",
+    "dds/objects/structures/standard/doors/bistro_main_door/bistro_main_door_ddna.dds": "1958415448e8101043206ea314bd4f13117a12d6f744b31864d0c9d6839566cc",
+    "dds/objects/structures/standard/doors/bistro_main_door/bistro_main_door_diff.dds": "194a43e5847c3a3ba86ac5cbe1929083ab985305a90c578060e294fc76fb802a",
+    "dds/objects/structures/standard/doors/bistro_main_door/bistro_main_door_spec.dds": "7f7fa59d95db0f50666cfd7a5393dd3cf702d98377e8c1bdcfaef3ee6f2b6776",
+    "dds/objects/structures/standard/doors/bistro_main_door_concrete_01a/bistro_main_door_concrete_01a_ddna.dds": "7782d29cb085602e598869590e4420ed7e83856d9ac4bc21d125fe106527ddb4",
+    "dds/objects/structures/standard/doors/bistro_main_door_concrete_01a/bistro_main_door_concrete_01a_diff.dds": "96c5a91b05de0d187db23bbbca38cc0741cdccb519675947d3a769678c5139c0",
+    "dds/objects/structures/standard/doors/bistro_main_door_concrete_01a/bistro_main_door_concrete_01a_spec.dds": "9ea6b7f6f7ecda6a448013d31560177c5c22e19d5e4dc36e0840d7ca83d9913a",
+    "dds/objects/structures/standard/doors/paris_doors_01a/paris_doors_01a_ddna.dds": "14ee416ec1ba9dc78fcf3ad8c040d17e378a0c7102cfdbf559d41f7dd87a1b08",
+    "dds/objects/structures/standard/doors/paris_doors_01a/paris_doors_01a_diff.dds": "e91842bcb0208ce7e0be024a2dfd837e7e1ca371d88a08d7ee5bfc731e1e6fd1",
+    "dds/objects/structures/standard/doors/paris_doors_01a/paris_doors_01a_spec.dds": "7933e70f6a6941793f12fc237c5e2f07f59d58401f68335eab1fb32c5d0fe9d5",
+    "dds/objects/structures/standard/walls/bistro_woodpanel_01/bistro_woodpanelornament_01_ddna.dds": "c776e6722dd34bae398f3e63a32ef26c07f7501c1fc63ac6e02e8ce9d825bea3",
+    "dds/objects/structures/standard/walls/bistro_woodpanel_01/bistro_woodpanelornament_01_diff.dds": "90c785a3f6220d61ebfd69a57c28aed3c9e314e16cef34be43481c19c54414f7",
+    "dds/objects/structures/standard/walls/bistro_woodpanel_01/bistro_woodpanelornament_01_spec.dds": "871693d45cd9b16f6d62eb2c8f12e1b2e82f9def1dedd6cbdf3c619039bd1fd9",
+    "dds/objects/structures/street/paris_curbstones_01_ddna.dds": "c7ac03c3f69d4fb2a852679267cdb1716ebef0100cd91409d8e4a51a554bae32",
+    "dds/objects/structures/street/paris_curbstones_01_diff.dds": "7f05ca65b285694286bbbcd974cfa544f917413ddef66a5785ae56b7631d64d2",
+    "dds/textures/decals/bottomdirt_01/bottomdirt_01_diff.dds": "0b2ea2ad411ac40e985fb878e1bccb1ea4874d808a563844832b7850d1bd6e4d",
+    "dds/textures/decals/plastercracks_02/plastercracks_02_diff.dds": "f5d7b46389f091bb4c8bb541625ded36856b140e42d9922f231a1319c72056b6",
+    "dds/textures/decals/street_decals_diff.dds": "8c3f961a8d05a802c1f70d5b188447e343194f12a1c3f18ee30acf0b37fb8bed",
+    "dds/textures/shared/colors/grey_128.dds": "7ab79a00a46c22593ae77b565084489a12a7ca3cb42b90e3346c414fa637a35f",
+    "dds/textures/shared/colors/Grey_30.dds": "b689140a6ed6438a9747875a48e969409635c4f5c09d91e848068300979720da",
+    "dds/textures/shared/colors/white.dds": "220f5db29deba59b0bf8eb47aac5d04b21b4d5cc08e3a18613f1d4363f1349b0",
+    "dds/textures/shared/decals/wall_decals/wall_decals.dds": "56ef8e055fefb387ebd87702186fffe2866d64894ffcb113e27a1f3f9f3042b0",
+    "dds/textures/shared/tiling/bar_trim_01/paris_bartrim_01a_diff.dds": "51dd6758f0c26a4e2804e1495412db0b3aaf238f7a4188c8114ef30bb0446f26",
+    "dds/textures/shared/tiling/boulangerie/boulangeria_diff.dds": "8c9620b8d1b2e387742bcb165dec3c6b60b036739913591e3f4557b5fadf2464",
+    "dds/textures/shared/tiling/brick_large_01/brick_large_01_diff.dds": "ad92839238cac13769a92a3c5ead5e09815953ca02292ae6404ea663a1b6c9dc",
+    "dds/textures/shared/tiling/brick_large_03/brick_large_03_diff.dds": "4ef049324fb37810701223babb09b2821aa099f6002ee0d8bacd9727e5acfbf6",
+    "dds/textures/shared/tiling/brick_small_02/brick_small_02_diff.dds": "4a97afef7bc24a0c01ace0c37de2147e2fb4e268a9efb3ef93aa4331a9645c34",
+    "dds/textures/shared/tiling/brick_small_03/brick_small_03_diff.dds": "ccb4848f18790cd0628a610372e939ec55ceeba1c5667008b10dca8a40584efe",
+    "dds/textures/shared/tiling/brushed_metal_01/paris_brushed_metal_diff.dds": "be99f0ed31d9a65d8e8e5227fa92b57ce5fd2a50b425fbe37bd69d1c653ed5e0",
+    "dds/textures/shared/tiling/concrete_grooved_02/Concrete_Grooved_02_ddna.dds": "61af86929577a147f5b24fa89e0e997fc713917dba0dc297593fc1fc89db123c",
+    "dds/textures/shared/tiling/concrete_grooved_02/Concrete_Grooved_02_Diff.dds": "68d3cc09e46e0903f556969cc7b1bc5c99845b07d2f6aad80620deec76735129",
+    "dds/textures/shared/tiling/concrete_smooth_01/concrete_smooth_01_diff.dds": "ce816e436a2c8c45dc75fda9d012a13e829ad238f146a455df2512645484f376",
+    "dds/textures/shared/tiling/concrete_smooth_02/concrete_smooth_02_diff.dds": "3b30de51fc505ac589baeb1b8043345b02c560c332ed56a27989bdc410d0a8c8",
+    "dds/textures/shared/tiling/concrete_smooth_03/Concrete_Smooth_03_ddna.dds": "454d16f84c93d764674fbc79c3e62ad77d56015360ce5968a871c9a6edc141ac",
+    "dds/textures/shared/tiling/concrete_smooth_03/Concrete_Smooth_03_Diff.dds": "ca992293eb3ceaabe9218aec7f2c736cb886fce0cc8463c65d81717639e0927d",
+    "dds/textures/shared/tiling/edge_decals_01/edge_decals_01_diff.dds": "b7e9e06891adc53f6fce2140f72ee435f36ea00759e4c9a8d958c48365a5d54b",
+    "dds/textures/shared/tiling/grain_metal_01/grain_metal_01_ddna.dds": "445aeacda97e0dc44ffa65bfa502ef5a1f5d42ed07c564208d3a5ef05d00a503",
+    "dds/textures/shared/tiling/grain_metal_01/grain_metal_01_diff.dds": "3182af9da7da0a0e3ce97a7f448f9f00b723a0a93f31778ced4f8f162809ee95",
+    "dds/textures/shared/tiling/ground_wet_01/ground_wet_01_diff.dds": "1ea09fa869c737e2363cce185febf6c07fe4758c990b9b63f5f48d017384b9bf",
+    "dds/textures/shared/tiling/metal_chrome_01/metal_chrome_01_ddna.dds": "3e614b78f1f684961b67b1b71b3958e9d8f3b649bb157fd282ac86a2b167c148",
+    "dds/textures/shared/tiling/metal_chrome_01/metal_chrome_01_diff.dds": "ea79e350756c2d96ca488831b31dbd76892434df4f62311e24a5c64712b67696",
+    "dds/textures/shared/tiling/metal_clean_01/metal_clean_01_diff.dds": "3182af9da7da0a0e3ce97a7f448f9f00b723a0a93f31778ced4f8f162809ee95",
+    "dds/textures/shared/tiling/pavement_brick_01/pavement_brick_01_ddna.dds": "5f455536513ba1cca13455db1bc19eab755e6f451795e654424142173ee8ebfb",
+    "dds/textures/shared/tiling/pavement_brick_01/pavement_brick_01_diff.dds": "8fcaba9e7739581c0ed1437525dfa18a05ce5a6c5de4d18a08d5e8421b98fbe5",
+    "dds/textures/shared/tiling/pavement_cobblestone_01/pavement_cobblestone_01_b_diff.dds": "03905125112965b68b6faeee2bbd3c3f6c4bbdab199d55b49a48450b27a25f5c",
+    "dds/textures/shared/tiling/pavement_cobblestone_02/cobble_02b_ddna.dds": "795564a5e70ff55ed1bd186488799148b1d7cc86e0978b2a89e561291fe0991f",
+    "dds/textures/shared/tiling/pavement_cobblestone_02/cobble_02b_diff.dds": "d536b3b2ec80d7b230774184c0ec8f69cac21c2264e492ae937c2ee3088d68be",
+    "dds/textures/shared/tiling/pavement_cobblestone_big_01/pavement_cobblestone_big_01_diff.dds": "c4a063a1fa7fc6e5631d4c7be9fd42872ffd239924810e12f0d2bc339c991a2b",
+    "dds/textures/shared/tiling/pavement_cobblestone_small_01/pavement_cobblestone_small_01_ddna.dds": "d2ccd2574fc1884b2cb9a171de0b7d21916adb24a8f257b6f4a3e0f8eca52074",
+    "dds/textures/shared/tiling/pavement_cobblestone_small_01/pavement_cobblestone_small_01_diff.dds": "5cc59fbf6d7668ab6853f9e9ba03ee621603ac1d274c72740204f2b18e00d27f",
+    "dds/textures/shared/tiling/plaster_01/plaster_01a_ddna.dds": "0776cd3616d4769c815a8b7d20b2de90a4946ce6d7f74355b87b5958cf97242f",
+    "dds/textures/shared/tiling/plaster_01/plaster_01a_diff.dds": "4051694a442eab50a7eb5cf349a2daa6fc9c2281e4b2563b642ad8e87eb1119b",
+    "dds/textures/shared/tiling/plaster_yellow_01/plaster_yellow_01a_ddna.dds": "0776cd3616d4769c815a8b7d20b2de90a4946ce6d7f74355b87b5958cf97242f",
+    "dds/textures/shared/tiling/plastic_01/plastic_01_diff.dds": "4ca025a957b7aa211e648ac06d7aa1a3fe62d01e237623d7d2a04ed53d9a5bdc",
+    "dds/textures/shared/tiling/plastic_02/plastic_02_diff.dds": "14214b4abe794ba804e6331f161d6620c447f21df7317a30309d327dec833fa7",
+    "dds/textures/shared/tiling/roofing_metal_01/Roofing_Metal_01_diff.dds": "094970e77bdc7330756b8f027dfe7d65f396cbac1f67b7f6e8cf04e8ea062948",
+    "dds/textures/shared/tiling/roofing_shingle_01/roofing_shingle_01_diff.dds": "b1b15ee380d6e82015e065a7d45558ceaecf42b4a072c45d61e30f3c7d21ceb6",
+    "dds/textures/shared/tiling/roofing_shingle_03/roofing_shingle_03_diff.dds": "92b927adc4aa8ef91933e43a647596a010f9c413098e2f99250000015ab33e89",
+    "dds/textures/shared/tiling/tile_hexagonal_01/tile_hexagonal_01_diff.dds": "279a9ac7060503a92c061656a985b0e7769c49c044b0bb670cfee25e36b7b483",
+    "dds/textures/shared/tiling/Trim_cornice_01/Trim_cornice_01_diff.dds": "85bf8740f00ff7165b01b5115f050c8bc52a9c6f85fcf2d4397fa5e8e50be4a4",
+    "dds/textures/shared/tiling/wood_base_01/wood_base_01_diff.dds": "a7f4e7fcd60df0809a3be24601b96e0b088789165a248350d0cb1296f9983684",
+    "dds/textures/shared/tiling/wood_painted_02/wood_painted_02_ddna.dds": "ad65ae2a583f0282a950dfc4584eef9c138114176bff0902dc37badca148286a",
+    "dds/textures/shared/tiling/wood_painted_02/wood_painted_02_diff.dds": "7989c8eafdca5ea43d9439728b6a6d19da5d6f8b0659f34c59429db8b9c4b1ca",
+    "dds/textures/shared/tiling/wood_painted_04/wood_painted_04_diff.dds": "7989c8eafdca5ea43d9439728b6a6d19da5d6f8b0659f34c59429db8b9c4b1ca",
+    "dds/textures/shared/tiling/wood_painted_flat_grey_01/wood_painted_flat_grey_01_diff.dds": "8dca12eb7c8b0fec219547a8eb9996e36795a4b33b1f4a8e8e1b3f0706affb25",
+    "dds/textures/shared/tiling/wood_planks_01/wood_planks_01_diff.dds": "bfa6301575225f1f818553754a8024625026a938a1c53b3a40aaebab0e76dad3",
+    "dds/textures/shared/tiling/wood_polished_01/wood_polished_01_diff.dds": "3cd77a7dd0df9927b1948c55422d73c3342228f8ab3ac9bc560556d9e6776e46"
+  }
+}
