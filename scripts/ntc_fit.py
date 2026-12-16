@@ -14,7 +14,7 @@ from scripts.ntc_sources import FRESH,HIGH,KEYS,PATH,PIN
 
 SDK = Path('outputs/runs/ntc_sdk/official')
 CLI = SDK/'bin/windows-x64/ntc-cli.exe'
-OUT = Path('outputs/runs/ntc_2n')
+OUT = Path('outputs/runs/ntc_2n_v1')
 DEV = ['red_brick','wood_planks','rusty_metal_03','denim_fabric','concrete_floor_01','sand_01']
 GROUPS = {'dev':DEV,'poly1k':[k for k in FRESH if k not in HIGH],
           'ambient2k':['MetalPlates013','PavingStones070','Tiles135D'],'poly4k':list(HIGH)}
@@ -118,7 +118,8 @@ def prepare(n,folder):
         Image.fromarray(a).save(path,compress_level=1)
         textures.append(dict(name=k,fileName=path.name,isSRGB=k=='Diffuse',channelSwizzle=c))
     save(folder/'plain.json',dict(textures=textures))
-    for t,loss in zip(textures,(scales[:3],scales[3:5],scales[5:])):
+    # CLI validates source RGB before reducing normal to RG. Z is dropped.
+    for t,loss in zip(textures,(scales[:3],scales[3:5]+[1.],scales[5:])):
         t['lossFunctionScale'] = loss
     save(folder/'weighted.json',dict(textures=textures))
     save(folder/'meta.json',dict(source=n,w=w,h=h,side=side,weights=scales,
@@ -143,9 +144,10 @@ def run(folder,arm,steps):
             raise ValueError(d)
         return
     d.mkdir(exist_ok=True)
-    src = folder/('weighted.json' if arm=='weighted' else 'plain.json')
+    src = folder/(arm+'.json' if arm in ('weighted','fixed') else 'plain.json')
+    rate = RATES.get(arm,RATES['mid'])
     ntc = d/'material.ntc'
-    args = [src,'-c','-g','-b',RATES[arm],'-S',steps,'--randomSeed',43,
+    args = [src,'-c','-g','-b',rate,'-S',steps,'--randomSeed',43,
             '--stepsPerIteration',steps,'--gdeflate','none','-o',ntc]
     log,encode_s = invoke(args,d/'encode.log')
     log,decode_s = invoke([ntc,'-d','--vk','-D','--benchmark',20,'--no-dithering',
@@ -154,20 +156,36 @@ def run(folder,arm,steps):
         raise ValueError(log)
     ms = float(re.search(r'20 iterations: ([0-9.]+) ms',log)[1])
     stats = dict(bytes=ntc.stat().st_size,sha256=digest(ntc),steps=steps,seconds=encode_s,
-                 decode_process_s=decode_s,vk_ms=ms,rate=RATES[arm],
+                 decode_process_s=decode_s,vk_ms=ms,rate=rate,
                  decoded={p.name:digest(p) for p in sorted((d/'decoded').glob('*.png'))})
     save(d/'stats.json',stats)
     print(folder.name,arm,stats['bytes'],round(encode_s,2),ms,flush=True)
+
+
+def fixed_manifest(out,folder):
+    scales = np.mean([json.loads((out/'dev'/n/'meta.json').read_text())['weights']
+                      for n in DEV],axis=0).round(5).tolist()
+    manifest = json.loads((folder/'plain.json').read_text())
+    for t,w in zip(manifest['textures'],(scales[:3],scales[3:5]+[1.],scales[5:])):
+        t['lossFunctionScale'] = w
+    target = folder/'fixed.json'
+    if not target.exists():
+        save(target,manifest)
+    elif json.loads(target.read_text())!=manifest:
+        raise ValueError(target)
 
 
 if __name__=='__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--out',type=Path,default=OUT)
     p.add_argument('--groups',nargs='+',choices=GROUPS,default=list(GROUPS))
+    p.add_argument('--fixed',action='store_true')
     a = p.parse_args()
     if digest(CLI)!='cb2353fc7e14a42d27399c700915d4cb303a2396ac90fdc800a5fd2d5cbfdb49':
         raise ValueError('Expected official RTXNTC 0.10.1 Windows x64 release')
     for g in a.groups:
+        if a.fixed and g=='dev':
+            continue
         for n in GROUPS[g]:
             folder = a.out/g/n
             if not (folder/'meta.json').exists():
@@ -175,5 +193,9 @@ if __name__=='__main__':
             meta = json.loads((folder/'meta.json').read_text())
             if any(digest(folder/k)!=v for k,v in meta['hashes'].items()):
                 raise ValueError(folder)
+            if a.fixed:
+                fixed_manifest(a.out,folder)
+                run(folder,'fixed',4000*meta['side']//1024)
+                continue
             for arm in RATES:
                 run(folder,arm,4000*meta['side']//1024)
