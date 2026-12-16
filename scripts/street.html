@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentTex 2L · Bistro 街角对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8eee9;background:#111817;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1390px;padding:24px 4% 45px;margin:auto}header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{letter-spacing:2px;font:bold 14px monospace;color:#83e7c5;border-bottom:1px solid #3c4a46;padding-bottom:16px}
+a,b{color:#85ecc6}a{text-decoration:none}h1{font-size:clamp(25px,3vw,37px);margin:16px 0 6px}h2{font-size:20px;margin:22px 0 8px}p,small{color:#b7c8c2;margin:4px 0 10px}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#1b2825;border:1px solid #42544d;border-radius:7px;padding:6px 11px}
+button:hover,button.on{background:#8be7c6;color:#0b2921}nav{justify-content:flex-start;margin:10px 0}
+#frame{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:none;border-radius:10px;background:#26332f}
+img{position:absolute;inset:0;width:100%;pointer-events:none;user-select:none}#top{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#bcffe2;box-shadow:0 0 5px #111}
+#divider:after{content:"‹ ›";position:absolute;top:50%;transform:translate(-50%,-50%);color:#102920;background:#bcffe2;border-radius:50%;width:36px;line-height:36px;text-align:center;font-weight:bold}
+.tag{position:absolute;top:14px;left:14px;background:#0a1916d9;color:white;padding:5px 12px;border-radius:6px;font-size:14px}#rt{left:auto;right:14px}
+input{accent-color:#83e7c5;width:100%}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:right;padding:9px;border-bottom:1px solid #364740}
+th{font-size:13px;color:#b7c8c2}td:first-child,th:first-child{text-align:left}tr.active{background:#1b322b}.bad{color:#ffad83}
+</style><main><header>LATENTTEX　/　2L　 ·　 BISTRO <a href="materials.html">36 套材质实验 ↗</a></header>
+<div class="row"><h1>街角咖啡馆</h1><span>RTX 4060 Laptop　 ·　 1920 × 1080　 ·　 LOD 0</span></div>
+<p id="lead"></p>
+<div class="row"><nav id="cams"></nav><nav><select id="left" aria-label="左侧画面"><option value="bc_2048">左 · 优化 BC</option><option value="original">左 · 参考</option></select>
+<select id="right" aria-label="右侧方案"><option value="mix_2048">右 · 限 9 混合</option><option value="open_2048">右 · 数量不限</option><option value="bc_2048">右 · 优化 BC</option></select><button id="err">误差 ×8</button></nav></div>
+<div id="frame" style="--cut:50%"><img id="bottom" alt="右侧画面"><img id="top" alt="左侧画面"><div id="divider"></div><span id="lt" class="tag"></span><span id="rt" class="tag"></span></div>
+<input type="range" min="0" max="100" value="50" id="slider" aria-label="分界位置">
+<p id="note">拖动画面或滑块比较。误差模式显示各通道与参考帧的绝对差乘 8，参考本身为黑色。</p>
+<h2>六机位 · 同一显存上限下的取舍</h2><div class="scroll"><table><thead><tr><th>策略</th><th>神经套数</th><th>稳态 KiB</th><th>全帧 dB</th><th>测试区域 dB</th><th>神经像素占全屏</th><th>GPU 中位 ms</th><th>P95 ms</th></tr></thead><tbody id="summary"></tbody></table></div>
+<h2>各机位相对纯 BC 的变化</h2><div class="scroll"><table><thead><tr><th>机位</th><th>测试区域占比</th><th>限 9 全帧 dB</th><th>限 9 增益</th><th>不限增益</th><th>限 9 神经覆盖</th><th>限 9 中位 ms</th></tr></thead><tbody id="views"></tbody></table></div>
+<p>每套材质先独立训练和选型，整组分配在离线阶段完成。画质以六个机位等权平均，计时汇总 180 次 GPU 绘制。测试区域按参考画面的材质 ID 统计。2 MiB 只约束 36 套测试材质的稳态显存增量。场景还需要共享网格、背景纹理、阴影和帧缓冲。</p>
+<small>Amazon Lumberyard Bistro · <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">ORCA</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/NVIDIA-RTX/RTXGI-Assets/tree/main/Bistro">NVIDIA RTXGI</a> · LatentTex 局部场景、材质转换与自定义光照</small></main>
+<script>
+const D=/*DATA*/, $=id=>document.getElementById(id), f=x=>(+x).toFixed(3), pct=n=>(n/20736).toFixed(1)+'%', tags={original:'参考',bc_2048:'优化 BC',mix_2048:'限 9 混合',open_2048:'不限数量'}, cams=['街角','花箱','桌边','店门','踏板车','侧街'];
+let view=0,error=false;
+const score=(i,k)=>D.rows.find(r=>+r.view===i&&r.label===k);
+const tr=(a,c='')=>'<tr class="'+c+'">'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const delta=x=>x<0?'<span class="bad">'+f(x)+'</span>':'<b>+'+f(x)+'</b>';
+$('lead').innerHTML='2 MiB 材质预算下，限 9 混合相对优化 BC 的全帧 PSNR 平均 '+delta(D.totals[1].full-D.totals[0].full)+' dB，绘制耗时中位数增加 '+f(D.totals[1].ms-D.totals[0].ms)+' ms。';
+$('summary').innerHTML=D.totals.map(t=>{const p=D.plans.find(r=>r.label===t.label);return tr([tags[t.label],p.neural,p.repeat,f(t.full),f(t.visible),pct(t.neural),f(t.ms),f(t.p95)])}).join('');
+$('cams').innerHTML=cams.map((n,i)=>'<button value="'+i+'">'+n+'</button>').join('');
+function update(){
+ Array.from($('cams').children).forEach((b,i)=>b.classList.toggle('on',i===view));
+ $('err').classList.toggle('on',error);
+ for(const [id,side,tag] of [['top','left','lt'],['bottom','right','rt']]){
+ const k=$(side).value,ref=k==='original';
+ $(tag).textContent=tags[k]+(error?' · 误差 ×8':ref?'':' · '+f(score(view,k).full)+' dB');
+ $(id).style.filter=ref&&error?'brightness(0)':'none';
+ $(id).src='scene/'+view+'_'+k+(error&&!ref?'_err':'')+'.png';
+ }
+ $('views').innerHTML=cams.map((n,i)=>{const a=score(i,'bc_2048'),b=score(i,'mix_2048'),c=score(i,'open_2048');return tr([n,pct(a.pixels),f(b.full),delta(b.full-a.full),delta(c.full-a.full),pct(b.neural),f(b.ms)],i===view?'active':'')}).join('');
+}
+$('left').onchange=$('right').onchange=update;
+$('cams').onclick=e=>{if(e.target.tagName==='BUTTON'){view=+e.target.value;update()}};
+$('err').onclick=()=>{error=!error;update()};
+const frame=$('frame'),slider=$('slider');
+slider.oninput=()=>frame.style.setProperty('--cut',slider.value+'%');
+function move(e){const r=frame.getBoundingClientRect();slider.value=(e.clientX-r.left)*100/r.width;slider.oninput()}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);move(e)};
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))move(e)};
+update();
+</script></html>

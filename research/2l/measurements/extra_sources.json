@@ -1,0 +1,12 @@
+{
+  "dds/objects/props/bistro/paris_barstool_01/paris_barstool_01a_diff.dds": "5133f96cd6c0e3fd02a63b08cd8ab30e0af840d813c3aeb8c9c5029621753b60",
+  "dds/objects/props/bistro/paris_beertap_01/paris_beertap_01_diff.dds": "2e3d9f2c132cf551ccd2b66224cc14d48bcabbe91216306688f6ab7749184e8b",
+  "dds/objects/props/bistro/paris_cashregister_01/paris_cashregister_01_diff.dds": "0ac45a05bd9a0d105ebca66b3147d3481ac47edbf1f46738be4d206a6687fa31",
+  "dds/objects/props/bistro/paris_cashregister_01/paris_cashregister_buttons_01_diff.dds": "bc8e0f7adc265bd67b9b2007289c4aa95c6c5cec29658f425c7112b215f3c9bc",
+  "dds/objects/props/bistro/paris_cutlery_01/paris_cutlery_01_details_diff.dds": "06f32ff2a5135ebae8976ccec9de1b3280552505aec83977eda7ea4010575c31",
+  "dds/objects/props/bistro/paris_painting_01/paris_painting_01_diff.dds": "b824bff3f88a0626d8e3587920df420a264af2530c959bc2d031f60bcd21f899",
+  "dds/objects/props/bistro/paris_painting_01/paris_paintings_01_diff.dds": "b54b58865b78dc7851bc6f16463c61778630a656306cc33373154d7c7ed854cf",
+  "dds/objects/props/bistro/paris_plates_01/paris_plates_details_diff.dds": "3d15198cc1fcc6383bf63041b5e8f28b4c94be2db97f321c826c510e21443e67",
+  "dds/textures/shared/tiling/ceramic_01/ceramic_01_diff.dds": "47c88b5e239806dd42817a7837b9f719188161759002d4a7ee5f2939f2c311a8",
+  "dds/textures/shared/tiling/metal_chrome_02/metal_chrome_02_diff.dds": "cd5c10314edb7d3bad1c47c09f57b4cd1c4a34908aa8e2e46a5dd39028d1de4f"
+}
