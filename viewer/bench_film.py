@@ -121,7 +121,8 @@ def run(dest):
                 ref = img
                 continue
             row = metrics(ref,img,ids[k])
-            if row['different_id'] or ctx.error!='GL_NO_ERROR':
+            # Same tolerance as 2L for coplanar ties across material draw batches.
+            if row['different_id']>SIZE[0]*SIZE[1]*.0001 or ctx.error!='GL_NO_ERROR':
                 raise RuntimeError(row)
             scores = quality(ref[...,:3],rgb,ref[...,3]>0,device='cuda')
             if abs(scores['psnr']-row['visible'])>.001:
