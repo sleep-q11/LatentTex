@@ -2,7 +2,13 @@
 
 Latent Texture Representation & Compression
 
+**研发方向 · 仅基于 NVIDIA RTXNTC 官方 SDK。** [项目交接与 2O 建议起点](PROJECT_HANDOFF.md) 汇总运行环境、代码入口、当前证据和未验证事项。LatentTex 继续研究输入处理、训练权重、资源预算与场景集成。独立神经编解码器已停止研发。
+
 **2N · 按渲染敏感度训练神经材质**　[18 套材质交互对照](outputs/runs/ntc_2n_v1/index.html) · [研究结果与编码命令](research/2n/README.md) · [原始测量](research/2n/measurements)。与相同步数和文件大小的 RTXNTC 官方中档相比，平均渲染 PSNR 提高 0.563 dB，其中自适应相对固定权重多获 0.105 dB。两套材质 FLIP 退步，本轮未测显存。
+
+## 历史实验与演示
+
+以下旧版 Viewer 和 Bistro 启动器保留供复现，尚未接入官方 RTXNTC。旧路线的显存数据仅适用于原实验。
 
 **2M-A · 原生 4K 神经材质**　[启动漫游](LatentTex-4K.cmd) · [交互对照](outputs/runs/bistro/native4k/scene/index.html) · [实验记录](research/2m/README.md)。六槽测试中进程显存节省 104.875 MiB，平均 PSNR 损失 0.759 dB，未达到画质目标。
 

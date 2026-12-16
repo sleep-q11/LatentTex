@@ -1,30 +1,66 @@
-# LatentTex 交接 · 2026-12-16
+# LatentTex 项目交接 · 2026-12-16
 
-目标是把神经材质压缩做成能演示、能验证、最终可用于创作的小工具。希望在低显存预算下提高画面质量，同时控制实时采样开销。当前先做独立 Viewer，Blender 集成留到验证之后。
+**用户已决定，后续只基于 NVIDIA RTXNTC 官方 SDK 研发。** 2N 已完成，2O 尚未开始。接手时先读本文和 [2N 实验报告](research/2n/README.md)。此前的双路线建议已撤回。[旧交接快照](PROJECT_HANDOFF_2L.md)仅供追溯。
 
-## 接手入口
+## 研发边界
 
-最新为 [2L · Bistro 街角咖啡馆](research/2l/README.md)。[启动漫游](LatentTex-Bistro.cmd)，或看[六机位对照](outputs/runs/bistro/street.html)和[36 套新材质对照](outputs/runs/bistro/materials.html)。共 58 项测试。请保留 outputs/runs/bistro、data/processed/bistro 和 data/processed/pbr/bistro_*。复算统计使用 scripts.report_street。以 2L 报告为准。
+- 停止独立研发神经编解码器，包括自建网络、训练器、量化格式和自写神经推理内核。保留旧代码、数据、启动器与测量用于复现。历史文档中的“下一步”已失效。
+- 官方 SDK 负责神经训练、量化、标准 `.ntc` 和推理。当前使用原版二进制。项目继续做输入处理、通道权重估计、离线预算分配、官方运行时接入、显存测量、质量评价和可视化。现有场景、相机、评价模块可以复用。
+- 长期目标是在有限显存下提高可见画质，控制 GPU 时间，做出能实际使用的工具。近期以独立演示验证，Blender 插件留待验证之后。用户偏好全体材质都能使用的规则，避免逐套手调。压缩与策略选择离线完成，运行时执行既定方案。
 
-上一阶段 [2K · 显存预算下的混合解码](research/2k/README.md) 可启动 [LatentTex-2K.cmd](LatentTex-2K.cmd) 或打开[逐材质交互对照](outputs/runs/budget36/index.html)，需同目录 test。2K 复用 2H 的 36 套。自定义演示可用项目 Python 运行 `-m viewer.budget_demo --out outputs/runs/custom1920`。此前的 [2J 单文件报告](outputs/runs/layout36/index.html)、[2I 的 12 套验证](outputs/runs/views12_clean/index.html)和 [2H 交互页](outputs/runs/allocation36/index.html)仍可用。
+## 第一次接手
 
-1. 先运行 `git status -sb`、`git log -5 --oneline`，核查 `nvidia-smi` 和本地 .venv。最近实测 Windows、RTX 4060 Laptop 8 GB、621.01、Python 3.11、PyTorch 2.11.0+cu128。使用 uv 项目环境和 uv.lock，不修改系统或其他项目。工作区有忽略文件，复跑另选新输出目录。
-2. [README](README.md) 汇总入口。[第一阶段](PHASE1.md) 与 [RGB 实验](RGB_STUDY.md) 研究通用编码器。[第二阶段](PHASE2.md) 针对单个 PBR 材质优化特征网格和小型 MLP。两者评测口径不同。
-3. [GPU 研究](DECODER.md) 记录 2E 的 GLSL 优化、BC1 特征、Intel 论文与相关路线。采用公开资料和自有实现，未接入 Cooperative Vectors。2E 的单材质热缓存计时不能代表整个场景。[2F](research/2f/README.md) 是 24 套开发集。[2G](research/2g/README.md) 用另外 12 套验证选择策略，共 36 套 PBR。模型、贴图和交互页在 data/processed 与 outputs/runs，未入 Git。Git 存测量和复跑方法。
-4. Windows 入口 [1K 四套](LatentTex.cmd)、[24 套开发集](LatentTex-24.cmd)、[12 套独立验证](LatentTex-12.cmd)。12 套入口比较 Auto 和 PreFit。试用单套编码与解压请看 [2G 操作步骤](research/2g/README.md)。本机样例位于 [one_brick](outputs/runs/one_brick/decoded)。回归命令为 `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`。
+在 Windows 项目根目录 `D:\MyInformation\ZJUT\ZJUTpower\Year3\LatentTex` 运行以下只读检查和回归测试。测试不需要重训材质。
 
-## 最近的证据
+```powershell
+git status -sb
+git log -5 --oneline
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+$py = '.\.venv\Scripts\python.exe'
+$cli = '.\outputs\runs\ntc_sdk\official\bin\windows-x64\ntc-cli.exe'
+& $py --version
+& $cli --version
+Get-FileHash -LiteralPath $cli -Algorithm SHA256
+& $py -m scripts.report_ntc research/2n/measurements
+& $py -m unittest discover -s tests -q
+```
 
-- 2L 用 a0ae993 固定迁移协议，626ba75 冻结选型与机位。限 9 相对纯 BC 在新材质上 +0.593 dB，六机位街景平均 +1.516 dB，店门略降，场景绘制时间增加 0.140 ms。36 套均已看过。下一步可先查文献，再比较可见面积加权与等权选择，冻结新路线，避免复用六个机位做无偏验证。尚未验证神经 MipMap。
+交接时实测 RTX 4060 Laptop 8188 MiB，驱动 621.01，项目独立 uv 环境 Python 3.11.15。使用已有 `.venv` 和 [uv.lock](uv.lock)。SDK 与 Python 环境分开管理。归档复算仅需 Python 和 NumPy。完整测试在本机为 70 项。
 
-- 2K 在 452c511 预注册，dab3cac 冻结 13 个选型结果。2 MiB 稳态增量下限 9 混合比同预算优化 BC 高 0.745 dB，1080p 用时 0.1664 对 0.0760 ms。主实验通过，单次首次加载为 4272 KiB。多预览没有明显优势。下一轮可冻结同一方法，优先用新材质检验收益，保留强 BC 对照与较差个例。不要把这批材料再当独立验证集。
+- [官方 Windows 发行版](https://github.com/NVIDIA-RTX/RTXNTC/releases/tag/v0.10.1-beta) 为 v0.10.1-beta，LibNTC 0.10.1 HEAD-a8dca62，Tools main-8311b54。CLI SHA256 为 `cb2353fc7e14a42d27399c700915d4cb303a2396ac90fdc800a5fd2d5cbfdb49`。更换 SDK 后应重测基线。
+- 本机 `outputs/runs/ntc_sdk/official/` 含 CLI、配套 DLL、ntc-renderer.exe、ntc-explorer.exe 和样例资产。已验证 CLI，尚未验证渲染样例能直接加载本项目材质。新机器按 [2N 复现说明](research/2n/README.md) 核验压缩包并解压。
+- Git 保存源码、协议和原始测量。本地 SDK、材质、模型、交互页和场景主要在 `data/processed/`、`checkpoints/`、`outputs/runs/`，克隆仓库不会自动带上。保护这些目录，复跑时指定新目录。保留原有 Bistro 资源与[归属说明](research/2l/CREDITS.md)。
 
-- 7b56e59 在验证前冻结 2G 源图预测与协议。89cd7eb 加入真实单候选编码。Auto 从两个候选的预览选，仍是默认。PreFit 单次拟合相对两种串行编码合计省 49.3%，但与 Auto 相比平面平均低 0.22 dB，未满足预设的质量条件。不要将结果推广到实时解码、其他分辨率或所有材质。
-- 2G 的 12 套已经用于验证。若据此修改选择器，下一轮需保留新验证数据。不要将同一材质的视角、种子或切块视为独立资产。
-- 2H 已完成传统分辨率分配、多材质 GPU 计时和 DXGI 显存测量。主方案 072fc1b，传统枚举 3577a0d，多材质 cf3604b，混合探索 77ecba3。优化 BC 将 Auto 平面领先幅度缩小到 0.014 dB。混合只给 3/36 套启用神经解码，1080p 材质绘制比 Auto 快，但球面质量下降。两个假设都未全面成立。
-- 2I 在 30b7454 冻结选择后测试。单张和八张命中 9/12、10/12，平均损失差 0.028 dB，区间跨零，未改默认。只使用 views12_clean 的有效结果，旧 views12 的传统搜索因灯光参数异常作废。选型应离线执行，运行时按既定格式解码。当前 48 套都已看过，新的选择策略需要新验证集。
-- 2J 在 468ba56 固定协议，1eba088 验证同尺寸纹理分组。优化 BC 与 Auto 显存差距缩小 31.20%，主要由 Auto 增大造成，保留独立布局。33cbb0a 按本机显存成本离线改选 BC 尺寸，节省 7.82%，最坏视图损失 1.96 dB。后续建议先对照多视图约束能否降低最差损失，再评估加入 MipMap 后的收益。新策略需另做独立验证。
+## 当前能跑什么
+
+[交互对照](outputs/runs/ntc_2n_v1/index.html) 可对比参考、官方权重、固定权重、自适应和常规 BC，切换四个测试视角。橡木试跑的[标准压缩包](outputs/runs/ntc_2n_v1/custom_oak/weighted/material.ntc)为 546,940 B。页面展示预渲染图片。
+
+| 入口 | 用途 |
+|---|---|
+| [单套编码](scripts/encode_ntc.py) | `python -m scripts.encode_ntc --help`。输入 RGB、OpenGL 法线、ARM，默认只训练加权版，`--compare` 同时跑官方普通权重 |
+| [批量实验](scripts/ntc_fit.py) | 输入校验、GGX 有限差分、生成 Manifest、调用官方 CUDA 编码和 Vulkan 解码 |
+| [离线选择](src/ntc_select.py) · [预览与测试](viewer/ntc_panel.py) | 预览按文件字节选型并封存，再独立渲染和评分 |
+| [常规 BC](scripts/ntc_bc.py) · [GPU 计时](scripts/ntc_timing.py) · [长训练](scripts/ntc_long.py) | 现成传统对照、串行全量解压、三套 10 万步复核 |
+| [报告](scripts/report_ntc.py) · [回归测试](tests/test_ntc.py) | 从归档复算封存决策和统计，完整本机产物可生成 HTML |
+
+## 2N 的证据与限制
+
+实验代码与记录依次见 `21fc493`、`cdbd6be`、`640adde`。[研究方案和文献](research/2n/PROTOCOL.md) · [原始数据](research/2n/measurements) · [输入哈希](research/2n/fresh.json)
+
+1. 工程探索。用四个光向下的 GGX 颜色变化估计八个通道的重要性，传入官方 [lossFunctionScale](https://github.com/NVIDIA-RTX/RTXNTC/blob/main/docs/Manifest.md)。未修改 SDK，未主张首创。所有 18 套评估材质最终都选加权中档，四候选搜索未带来额外收益。
+2. 六套开发，十八套独立评估，含两套原生 4K。主实验种子 43，1K / 2K / 4K 分别训练 4000 / 8000 / 16000 步。相同 30,292,648 B，平均 PSNR 从 36.692 到 37.255 dB，18/18 改善，平均 FLIP 下降 4.22%。相对统一固定权重额外增加 0.105 dB，FLIP 仅 9/18 改善。三套 10 万步复核为事后探索。
+3. 两个主实验 FLIP 退步样本为 aerial_rocks_02 与 concrete_moss。AO、粗糙度和金属度的平均绝对误差上升。省空间策略少用 6.35% 文件字节，但 8 套 PSNR 退步。旧材质和机位可做回归，修改策略后应另留独立验证组。
+4. **2N 尚无常驻显存收益数据。** CLI 把文件解码为图，再做 512²、LOD0 的渲染评价。4K 加权版 3.7435 ms 为官方 Vulkan CoopVec 整套解压的组内中位时间，不能换算成游戏每帧耗时。官方 NTC 文件含完整 Mip，BC 对照只计基础层块数据。
+5. [2M-A](research/2m/README.md) 的 Bistro 进程显存减少 104.875 MiB，PSNR 同时下降 0.759 dB。这是历史自研结果，画质未达门槛。[4K 漫游](LatentTex-4K.cmd) 和 [Bistro 漫游](LatentTex-Bistro.cmd) 均未接入 RTXNTC，不能拿来演示 SDK 收益。
+
+## 2O 建议起点 · 尚未实施
+
+**首个问题**　在同一场景、相同 Mip 和可接受的 GPU 帧时间下，官方按需神经采样能否相对常规 BC 降低真实常驻显存，同时保住画质？
+
+1. 先查[官方运行模式及样例](https://github.com/NVIDIA-RTX/RTXNTC)与固定版本资源。用现成的一套 4K `.ntc` 验证官方 Inference on Sample，记录 API、驱动、过滤方式和通道映射。先检查样例接受的场景与材质格式，需要适配时优先做官方接口的输入转换。若只跑通 Inference on Load，则单列加载和转码成本，明确最终驻留格式。
+2. 先写实验协议并提交，预定画质、显存、GPU 时间门槛。保持相同输入、分辨率、Mip、机位、光照和输出，记录过滤与抗锯齿差异。对照常规 BC7 / BC5 / BC7、官方普通权重和 2N 加权，固定权重用于消融。沿用成熟 BC 工具，避免投入定制传统压缩策略。
+3. 各方案分进程单独运行，记录空场景基线、稳定驻留与加载峰值、GPU 帧时间中位数与尾部、PSNR、SSIM、FLIP、法线和参数误差。包大小单列。检查是否同时保留完整解压纹理，避免分屏双份资源污染测量。先出一套可复测的原始记录，再扩到 Bistro 和独立素材。
 
 ## 协作约定
 
-文献优先，明确工程实现、复现或探索。先列假设和强基线，再控制样本、预算、种子及测量口径，保存负面结果、版本和原始数据。大更新本地 Git 提交，不推送。新依赖先说明，大数据集下载先确认。保留原文件，避免覆盖已有结果。
+用中文沟通。先查文献和现有实现，再明确问题、假设、对照与评价指标。区分论文复现、工程实现和探索。保留负面结果、配置、种子、版本及原始测量。每个模块实际测试，大更新本地 Git 提交。未经授权不推送，不改系统或其他项目，不删除原文件。安装依赖前说明用途，下载大型数据集前先确认。
