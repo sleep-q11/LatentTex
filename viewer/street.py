@@ -52,6 +52,11 @@ def program(ctx,family,film=False):
     if family in ('fixed','original'):
         frag = '#define '+family.upper()+'\nin vec2 screen;out vec4 result;flat in int asset;\n'
         frag += 'struct Surface { vec3 base; vec3 n; vec3 arm; };\n'
+    elif family in ('native','neural','head'):
+        frag = '' if family=='native' else '#define NEURAL_TILE\n'
+        if family=='head':
+            frag += '#define NO_GRID\n'
+        frag += (HERE/'native.glsl').read_text()
     else:
         flags = {'bc':'TRADITIONAL','bcf':'BCF VECTOR NEURAL_TILE','qat4':'GATHER FOUR FUSED VECTOR NEURAL_TILE'}
         frag = '#define MULTI\n'+''.join('#define '+v+'\n' for v in flags[family].split())
@@ -179,7 +184,7 @@ class View:
             if family=='fixed':
                 s.fixed.use(9)
                 p['fixedTex'] = 9
-            elif self.originals:
+            elif family=='original':
                 self.originals.use(9)
                 p['originals'] = 9
             else:
