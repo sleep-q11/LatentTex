@@ -15,7 +15,7 @@ from viewer.dxgi import Memory
 WIDTHS = (120,128,136,184,192,200,216,224,232,248,256,264)
 
 
-def probe(width, array):
+def probe(width, array, fmt=0x8E8C):
     ctx = gl.create_standalone_context(require=450)
     meter = Memory(ctx.info['GL_RENDERER'])
     target = GL.GL_TEXTURE_2D_ARRAY if array else GL.GL_TEXTURE_2D
@@ -26,9 +26,9 @@ def probe(width, array):
         GL.glBindTexture(target,idx)
         GL.glTexParameteri(target,GL.GL_TEXTURE_MIN_FILTER,GL.GL_LINEAR)
         if array:
-            GL.glCompressedTexImage3D(target,0,0x8E8C,width,width,depth,0,data)
+            GL.glCompressedTexImage3D(target,0,fmt,width,width,depth,0,data)
         else:
-            GL.glCompressedTexImage2D(target,0,0x8E8C,width,width,0,data)
+            GL.glCompressedTexImage2D(target,0,fmt,width,width,0,data)
         if int(GL.glGetTexLevelParameteriv(target,0,GL.GL_TEXTURE_COMPRESSED_IMAGE_SIZE))!=len(data):
             raise ValueError('Size mismatch')
     def usage():
@@ -56,19 +56,23 @@ def probe(width, array):
 
 if __name__=='__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('--width',type=int,choices=WIDTHS)
+    p.add_argument('--width',type=int,choices=sorted(set(WIDTHS)|set(range(32,217,8))))
+    p.add_argument('--bc5',action='store_true')
+    p.add_argument('--calibrate',action='store_true')
     p.add_argument('--array',action='store_true')
     p.add_argument('--out',type=Path,default=Path('outputs/runs/layout36/sizes.csv'))
     args = p.parse_args()
     if args.width:
-        print(json.dumps(probe(args.width,args.array)))
+        print(json.dumps(probe(args.width,args.array,0x8DBD if args.bc5 else 0x8E8C)))
     else:
         with args.out.open('x',newline='') as f:
             writer = None
-            for width in WIDTHS:
-                for option in [[],['--array']]:
+            for width in (range(32,217,8) if args.calibrate else WIDTHS):
+                for option in [[],['--bc5'] if args.calibrate else ['--array']]:
                     cmd = [sys.executable,'-m','viewer.size_probe','--width',str(width),*option]
                     row = json.loads(subprocess.check_output(cmd,text=True))
+                    if args.calibrate:
+                        row['format'] = 'bc5' if option else 'bc7'
                     if writer is None:
                         writer = csv.DictWriter(f,fieldnames=list(row),lineterminator='\n')
                         writer.writeheader()
