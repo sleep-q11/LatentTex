@@ -1,6 +1,7 @@
 """Conventional full-size BC7, BC5, BC7 LOD0 baseline for 2N."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+import hashlib
 from pathlib import Path
 from time import perf_counter
 
@@ -24,7 +25,6 @@ def build(args):
         data = np.pad(a,((0,side-h),(0,side-w),(0,0)),mode='edge')
         if k=='nor_gl':
             data = data[...,:2]
-        import hashlib
         inputs[k] = hashlib.sha256(data.tobytes()).hexdigest()
         (d/(k+'.bc')).write_bytes(encode(data))
     paths = sorted(d.glob('*.bc'))

@@ -1,0 +1,108 @@
+{
+  "brick_moss_001": {
+    "stats": {
+      "bytes": 8411364,
+      "sha256": "6342c7b07ca080ba8e5c3aaaf7bcc7cd63cda05157423cb906b7238d1b0ee353",
+      "steps": 16000,
+      "seconds": 14.089753400003246,
+      "decode_process_s": 7.047111200001382,
+      "vk_ms": 8.705,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "9159b8192b9416250a27add0904a81a1da3cfc7dbd995b4336e9bd3bb3b5d640",
+        "Diffuse.png": "039fee827dd480aabc7cb86712431d964f075895c13249034b8ba742e9c5b307",
+        "nor_gl.png": "940475b3ad51abcebd13f8147881674d2cee375bc4904e8b0de38acf29c879d4"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "brick_floor_003": {
+    "stats": {
+      "bytes": 8411364,
+      "sha256": "d4466f46c462023582041bcd4bd09516ea5537ccaca1e42ad0639a117e1e69d3",
+      "steps": 16000,
+      "seconds": 18.90620040000067,
+      "decode_process_s": 5.662688600001275,
+      "vk_ms": 8.515,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "c027cac9301f93ffb9ef5547846f4b7980207db0fdf2ba4215dd9b4be756f127",
+        "Diffuse.png": "bfd8daab6105c7caf5182701b171367bcd12f798bfd178b801bc50d03ab6fdb1",
+        "nor_gl.png": "7ab3b23b0aaee74cb421d1a8e2b8c3f59c1bba6e92ebd4601f2b79f7ed040de9"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  }
+}

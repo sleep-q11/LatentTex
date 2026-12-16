@@ -1,0 +1,691 @@
+{
+  "aerial_rocks_02": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "85a6e98424ae9896ef3dafd446a6337f71db23bfcc2354ab011e0da971d49ae8",
+      "steps": 4000,
+      "seconds": 1.7321398999993107,
+      "decode_process_s": 0.8935159000029671,
+      "vk_ms": 0.234,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "17d18f39301665abe563b39b0be6be9935c4ca65ed49eb37898cdad3fde47c7e",
+        "Diffuse.png": "628e7f45199e9af2661f543ecc85d623ce5f0094232cf5038dc93e8737c35147",
+        "nor_gl.png": "240f813227dde2dccaafc0878dbf2fa6fd5839d8c4e548288afbadd3bcb46e52"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "asphalt_03": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "a9e26e3c283a0f6a7a27d6346639b21a0c12dd3badaec1dcf60ca15da9c0dfd1",
+      "steps": 4000,
+      "seconds": 4.588720899999316,
+      "decode_process_s": 0.710529799995129,
+      "vk_ms": 0.236,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "f014d9a16bdbb05b4c0c74af34f0907a5ec7d62cd5d85479146a68e107ea3153",
+        "Diffuse.png": "1bbce2d6b1b88dd7ceb292f42e2c23ce0a61bab769d351c3c40312cf0f1094be",
+        "nor_gl.png": "86c7e0e5f5b05a6ba2818adce072817a2e5ecc0607311054c601aaa681f56d7f"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "blue_floor_tiles_01": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "daa9b780a704975c86b4ffe3e915749b9df759439ce5dc5aef1286371eee88c3",
+      "steps": 4000,
+      "seconds": 4.021611399999529,
+      "decode_process_s": 0.7508537999965483,
+      "vk_ms": 0.234,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "3bc1e9bd40e9715851f41486526dedca2650371ea395d798360213a78bea60cf",
+        "Diffuse.png": "5b3c61ff1695cace3926322d604f322f4d723df979ba80a6f28387dc97226a84",
+        "nor_gl.png": "f0c0fd67964a62a7fc38515c71074ecf8465f63aee4423984b1424fcd9f35e44"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "box_profile_metal_sheet": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "62a01f124b49d599a84c2f6a6ce069f7288e70b6cbfbf7edb929ea148cf6ce7f",
+      "steps": 4000,
+      "seconds": 3.6772749000010663,
+      "decode_process_s": 0.7823535000061383,
+      "vk_ms": 0.235,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "78064cf5ca99b5be4c454716d0c4e34e61130b64737a819c7c8fe237df81ed48",
+        "Diffuse.png": "fb7461fdbf33743b35297521591adc88bbab6198edf2297d65608f14e364a645",
+        "nor_gl.png": "e34edbef988db7209e5123e2cba91be06edf6afe96b8e60c1f657b488645f6e0"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "clay_roof_tiles": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "22360af1bed6934dff02b5d23c0ab90697759a25b74e20e5ccd7c3f487772d0c",
+      "steps": 4000,
+      "seconds": 4.790457300005073,
+      "decode_process_s": 0.8383353000026545,
+      "vk_ms": 0.234,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "6d9f28b3ea275776105dfec21abcf9ee347e5ff348fd0a271b374948c81e2e0d",
+        "Diffuse.png": "82ba5a6bd1e85f26a983ea0449763433c03500ae4192a545e645dcded56b57b0",
+        "nor_gl.png": "c4431ba9edaf575fa8ab06fed9010cd27f6ee4264ef2af7450d9a9b7e1fa5b62"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "concrete_tiles_02": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "53941ceafece1f316506f907ff427876fef6a2572f6fe7cef5744f7e2f28eaa4",
+      "steps": 4000,
+      "seconds": 2.824485699995421,
+      "decode_process_s": 0.9211855999965337,
+      "vk_ms": 0.236,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "8ebf951780bf46dd9e9bdeb40a04230ee393b9574e4e0e653221e32278573e30",
+        "Diffuse.png": "316fe0600993f787996da97ca77d028d146322809508c005ce0e25c01796a7f9",
+        "nor_gl.png": "0da73b4dbf4e7b471bff5614d8898e7478f5f7eccaafaf580def3ea752f4d635"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "dark_paneled_wood": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "bb2d6834d8e50486fd82cd32bf991ec9cd71abf953e49707807eecc1caf3d49c",
+      "steps": 4000,
+      "seconds": 3.7944137000013143,
+      "decode_process_s": 0.7765010999937658,
+      "vk_ms": 0.234,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "2f30dc98cef8fa8423694d5d0838d17520cf406df196c625bac3b8c55c9cceb4",
+        "Diffuse.png": "f8ad0c5d9ee9ba6e528bab4e405728d7997645a834ab8ab2f890978730d10267",
+        "nor_gl.png": "4f32a74d2604b603e696046b028f5a248dcf2746dcbff5c1570b91e59363d2a3"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "denim_fabric_03": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "ad22640ab2d86b4718c7e244773df6629c2ae8aaaab935850e3d80b2c30a1d9c",
+      "steps": 4000,
+      "seconds": 3.784001799998805,
+      "decode_process_s": 0.7250595000004978,
+      "vk_ms": 0.236,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "0d3e75957896c0d4ce029058e1b4298423a349806fcdf4bf8b0d124f29e53756",
+        "Diffuse.png": "8937d12283c86751f779264571f08f78f0f65d188b7d806726ff9fd954eba355",
+        "nor_gl.png": "dc7e5531abdd73e37c95d15de9ce0b0167ced3da5348d85a1e66d4e77aba827e"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "dirty_tiles": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "5910390c37be70d6f576df5d6ec65eb3981f33d64e99697f46c8579f1c10ddb5",
+      "steps": 4000,
+      "seconds": 4.929040100003476,
+      "decode_process_s": 0.7664477999933297,
+      "vk_ms": 0.235,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "f2ab709e6aedc20ef2a4d038d7a04174b3d7eccbf302888b902bec27f01ca825",
+        "Diffuse.png": "7eaa49ad6b9d27a18967e4aac69d1475fcb3fe9034563631369a51ba2eccad0c",
+        "nor_gl.png": "98499d237d4be901bf8358bc67852caf208338b0bfc3236d428dc552311cdceb"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "granite_tile_02": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "bdd1355350211919b3cac18a149f765f90893dafe33a312af5f2c7694e2f70f8",
+      "steps": 4000,
+      "seconds": 1.7479721999989124,
+      "decode_process_s": 0.7191699000031804,
+      "vk_ms": 0.234,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "1cf2b60cea214fab914f9e85654ff4d691da47728342fde089e90c4733efb993",
+        "Diffuse.png": "453c29d412ba9c8291585b5242fe36c17f78d94ff8d6b6cd75aaedd79908eacd",
+        "nor_gl.png": "2a3f9d7b4629789ccfffe1b3bb37a751e2258de26c317b98a4924693ed9fd7e9"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "coast_land_rocks_01": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "58ba081dc91207a739521cdd9f21cb0f7628ae0f4166824fdff925e2392b28ef",
+      "steps": 4000,
+      "seconds": 3.696620900002017,
+      "decode_process_s": 0.8145240000012564,
+      "vk_ms": 0.236,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "de841b4926e7e133cf66ed0ce8ca72a8f3d6a5767e0850b5dd109505776d05a0",
+        "Diffuse.png": "2e29d47d2c05cb0598d746a131a104e012e01640f44a736409e6faa86f464838",
+        "nor_gl.png": "63a229023294e99bd1c27f57b51f9394149d0ee93d0612b84e102a6fcc2b412a"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "concrete_moss": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "07df4fa472465b7879610158178dc6fcfe68daa22116ee74d99381cd04fa7714",
+      "steps": 4000,
+      "seconds": 4.921639099993627,
+      "decode_process_s": 0.9011019000026863,
+      "vk_ms": 0.234,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "da0e2c074b74e61a432bd2ff5d603335ab6b7798542ec0728a2d6c65d20673c5",
+        "Diffuse.png": "dd14d1d5b3a027673d4d40e37f8ad6c29f504d98035fed2f4842c75644ee89f4",
+        "nor_gl.png": "6f48133be240b0341d154f6c62b9e0c5057e95cbb3773b5521bec73db24660ba"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "dark_rock_02": {
+    "stats": {
+      "bytes": 546940,
+      "sha256": "0702dabcd52dc7993098385d546f1619477975e1a06ac8517d3f19dcc1a159e4",
+      "steps": 4000,
+      "seconds": 3.066770400000678,
+      "decode_process_s": 0.8676603999992949,
+      "vk_ms": 0.235,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "5761bb04231c11d23e4c26c4433b2f438ed9552b746c288567ad734ee851b1fb",
+        "Diffuse.png": "87d64e0dbc0c2f886540a42c9bf151dcdcb2786d7abc6a4d7e13efc7fcb1e976",
+        "nor_gl.png": "db2a9579e1e086a71aefc7040aa3bb2fb541d2686a372ee4583889b321d8f369"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  }
+}

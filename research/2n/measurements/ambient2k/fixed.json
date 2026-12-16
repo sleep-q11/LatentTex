@@ -1,0 +1,161 @@
+{
+  "MetalPlates013": {
+    "stats": {
+      "bytes": 2119900,
+      "sha256": "d51f7cf2c81587e9434562886b8a5653c6efc3c18dee664c9a2cfae22d708e29",
+      "steps": 8000,
+      "seconds": 4.1885470999986865,
+      "decode_process_s": 2.0131337999991956,
+      "vk_ms": 0.923,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "fc509ec7158b221f1f71c9cfe75127654f1f93dd893e70f4cac7a5b118087b76",
+        "Diffuse.png": "bb9ba6fd735d189094de9df5f02d4aa2ea7adc16485e2005f50f8461f287a953",
+        "nor_gl.png": "6607a05ed7ab5167b333f18474b60b54b2c5bfdff50bd423396b1ce6fc2637b1"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "PavingStones070": {
+    "stats": {
+      "bytes": 2119900,
+      "sha256": "01e2f367c2a51c984d0e9298468261422d68dc9b53f8e13370f961049b117b08",
+      "steps": 8000,
+      "seconds": 11.411608000002161,
+      "decode_process_s": 1.6773329000061494,
+      "vk_ms": 2.043,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "ea49f683dabd5dc60a840b133f8629d8e78632b7978b177eedcc5534afda2e22",
+        "Diffuse.png": "10aed308f2eb784d2aa4411f0af5fe20eff68a80486d59a908d346a85dbb4811",
+        "nor_gl.png": "98644c6d7c1bbe068d87a1255ecfbe9023ab0323a975d7bf2d5f7db8a7334930"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  },
+  "Tiles135D": {
+    "stats": {
+      "bytes": 2119900,
+      "sha256": "0f927947238ffef7a2cd59f9c44554878dd37bccae9a4856b26ac653834fc828",
+      "steps": 8000,
+      "seconds": 5.407305399996403,
+      "decode_process_s": 1.6561651999945752,
+      "vk_ms": 1.127,
+      "rate": 3.75,
+      "decoded": {
+        "arm.png": "724757bb6258ed1ca15f64fdfa243981e58045b17c7df0f5831313530e9315fa",
+        "Diffuse.png": "be6f0fc915e0758871cf0c626a42e7d7a25f986a09060d5d910fa230c4fffabb",
+        "nor_gl.png": "3d002c41e8556dd8c0ca435f8b4c86d9079cab76be9ae37266d9aa74ceb95131"
+      }
+    },
+    "manifest": {
+      "textures": [
+        {
+          "name": "Diffuse",
+          "fileName": "Diffuse.png",
+          "isSRGB": true,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            1.37536,
+            1.47137,
+            1.38188
+          ]
+        },
+        {
+          "name": "nor_gl",
+          "fileName": "nor_gl.png",
+          "isSRGB": false,
+          "channelSwizzle": "RG",
+          "lossFunctionScale": [
+            1.53171,
+            1.40384,
+            1.0
+          ]
+        },
+        {
+          "name": "arm",
+          "fileName": "arm.png",
+          "isSRGB": false,
+          "channelSwizzle": "RGB",
+          "lossFunctionScale": [
+            0.24482,
+            0.26821,
+            0.32282
+          ]
+        }
+      ]
+    }
+  }
+}

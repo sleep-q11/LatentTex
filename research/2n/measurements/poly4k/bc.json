@@ -1,0 +1,30 @@
+{
+  "brick_moss_001": {
+    "bytes": 50331648,
+    "seconds": 111.50817309999547,
+    "inputs": {
+      "Diffuse": "9498527046748a404a8df1b2728b78b302f77e358d4cee10919dc83ff56176c9",
+      "nor_gl": "9ede083a22ba59dc94fb9a38d2b8be34effbb63c5cdaeabfbbb308984dccff27",
+      "arm": "ba0a96468eb1a3690d0f609d63072b40aa5b11f551f8b36a1f9ef9e3a22a0bbe"
+    },
+    "hashes": {
+      "arm.bc": "43f64d89f0b6f4c849a5f839f423040d004c56fce72b5b5986117be00a9c8dde",
+      "Diffuse.bc": "e2c877b9b2a55e96237586d83ced1e6d99eca8b090503fc92422d4818af561c8",
+      "nor_gl.bc": "0a172160ab03261fae519fa6d10f4f22f503b8c87442bf6a5f5223186d265555"
+    }
+  },
+  "brick_floor_003": {
+    "bytes": 50331648,
+    "seconds": 111.56248999999661,
+    "inputs": {
+      "Diffuse": "c5db40ac5f51c02f51f2abf595e3d34269f83e4d473eae53d5dfdea87f71697d",
+      "nor_gl": "89b96e3ac384ac8ec9028889f87b3f472a241890fc3c153e97f44fed53394367",
+      "arm": "0b604c23af5d16b13807d2421c9349b0e3af433c85b99b0c82a8b1fd11fc9803"
+    },
+    "hashes": {
+      "arm.bc": "1eb761b00850cdc92e6e014046803fdd29c45ae939d0b1e9897143272c3532a5",
+      "Diffuse.bc": "1bdd2fa525245d1d3abfc814665bb506165830ca360ea7fc6f5fcd5c9a63805a",
+      "nor_gl.bc": "4d08cfac2910a53928fc4c67df6c1ed9a33bbfa3da6191865a69008e1b526aa4"
+    }
+  }
+}

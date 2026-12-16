@@ -103,13 +103,13 @@ def weights(maps):
     return (scale/scale.mean()).round(5).tolist()
 
 
-def prepare(n,folder):
-    folder.mkdir(parents=True)
-    maps = source(n)
+def prepare(n,folder,maps=None):
+    maps = source(n) if maps is None else maps
     if len({a.shape for a in maps})!=1:
         raise ValueError(n)
     h,w,_ = maps[0].shape
     side = max(w,h)
+    folder.mkdir(parents=True)
     padded = [np.pad(a,((0,side-h),(0,side-w),(0,0)),mode='edge') for a in maps]
     scales = weights(padded)
     textures = []
@@ -136,16 +136,16 @@ def invoke(args,log):
     return proc.stdout,time.perf_counter()-start
 
 
-def run(folder,arm,steps):
+def run(folder,arm,steps,rate=None):
     d = folder/arm
+    rate = RATES.get(arm,RATES['mid']) if rate is None else rate
     if (d/'stats.json').exists():
         old = json.loads((d/'stats.json').read_text())
-        if old['steps']!=steps or digest(d/'material.ntc')!=old['sha256']:
+        if old['steps']!=steps or old['rate']!=rate or digest(d/'material.ntc')!=old['sha256']:
             raise ValueError(d)
         return
     d.mkdir(exist_ok=True)
     src = folder/(arm+'.json' if arm in ('weighted','fixed') else 'plain.json')
-    rate = RATES.get(arm,RATES['mid'])
     ntc = d/'material.ntc'
     args = [src,'-c','-g','-b',rate,'-S',steps,'--randomSeed',43,
             '--stepsPerIteration',steps,'--gdeflate','none','-o',ntc]

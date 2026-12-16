@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentTex · 2N 神经材质对照室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1216;color:#e9eef1;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(95%,1240px);margin:auto;padding:18px 0 40px}
+header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.line{justify-content:space-between}header{border-bottom:1px solid #323c43;padding-bottom:14px;color:#9be2cc;letter-spacing:.1em}
+small,p,footer{color:#a3b1bc}h1,h2{font-weight:540;margin:16px 0 12px}h1{font-size:24px}h2{font-size:18px}section{margin-top:22px;border-top:1px solid #384148}
+select,button{background:#1b242b;color:#dfe9ee;border:1px solid #394851;border-radius:6px;font:inherit;padding:6px 10px;cursor:pointer}
+button:hover,button.on,select:hover{border-color:#86d6c0;color:#a6edda}
+#roll{display:flex;overflow:auto;gap:6px;padding:6px 0 12px}#roll button{padding:0;flex:1;min-width:46px;overflow:hidden}#roll img{display:block;width:100%;aspect-ratio:1}
+#roll .on{outline:2px solid #97edd5;outline-offset:1px}
+#lab{display:grid;grid-template-columns:minmax(395px,1.02fr) minmax(390px,1fr);gap:26px}
+#hero{position:relative;aspect-ratio:1;overflow:hidden;border-radius:9px;user-select:none}
+#hero img,#hero input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#hero input{opacity:0;cursor:ew-resize;touch-action:none}#hero:focus-within{outline:1px solid #9be2cc}
+#hero span{position:absolute;top:12px;padding:5px 10px;border-radius:5px;background:#0d1219da}
+#bar{position:absolute;top:0;height:100%;width:1px;background:#f0d3a1;box-shadow:0 0 3px #151515}
+#bar:after{content:'‹ ›';position:absolute;top:48%;left:-16px;background:#f6deb9;color:#1b2226;font-size:20px;line-height:32px;width:32px;border-radius:50%;text-align:center}
+#l{left:12px}#r{right:12px;color:#9be2cc}#info{margin:auto 0}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}article{background:#1a222a;border-radius:6px;padding:10px 14px}
+b{font-size:21px;display:block;color:#97e5cd;font-weight:550}b.bad{color:#edb489}
+#zoom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#zoom div div{aspect-ratio:1;background-size:640%;image-rendering:pixelated;border-radius:6px;margin-top:4px}
+#weights{display:flex;gap:6px;margin-top:8px}#weights div{flex:1;font-size:12px;text-align:center;background:#192129;border-radius:5px;padding:5px 0}
+i{display:block;height:5px;background:#85cab7;margin:4px auto;max-width:100%}
+a{color:#97e5cd}table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%}th,td{padding:9px;border-bottom:1px solid #263038}th{color:#a7b7c1;font-weight:500}td:first-child,th:first-child{text-align:left}tr.active{color:#9be2cc;background:#182925}
+#chart{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}
+#chart button{display:grid;grid-template-columns:1fr 1fr 58px;align-items:center;text-align:left;background:#141c22;font-size:13px}
+#chart button span{position:relative;height:9px;border-left:1px solid #4c5c68}#chart i{position:absolute;margin:0;height:100%;border-radius:2px}
+#chart button:last-child{margin-bottom:0}footer{margin-top:24px}
+@media(max-width:880px){#lab,#chart{grid-template-columns:1fr}#lab{gap:10px}#roll button{min-width:52px}button,select{font-size:13px;padding:5px 7px}h1{font-size:19px}}
+</style>
+<main>
+<header><strong>LATENTTEX　/　2N</strong><small>RTXNTC　·　VULKAN COOPERATIVE VECTORS　·　18 套独立材质</small></header>
+<div class="line"><h1 id="title"></h1><nav id="nav"></nav></div>
+<div id="roll"></div>
+<div id="lab">
+<div>
+<div id="hero">
+<img id="right" alt="LatentTex"><img id="left" alt="左侧对照">
+<div id="bar"></div><span id="l"></span><span id="r"></span>
+<input type="range" min="0" max="1000" value="500" id="slide" aria-label="拖动分界">
+</div>
+<div class="line" style="margin-top:10px">
+<nav><select id="baseline" aria-label="左侧对照"></select><select id="method" aria-label="右侧方法"></select></nav>
+<button id="ref">左侧原图</button>
+</div>
+</div>
+<div id="info">
+<div class="line"><strong id="chosen"></strong><a id="pkg" download>下载当前 .ntc</a></div>
+<div id="stats"></div>
+<p>拖动分界线，双击主图定位同一处细节。上方数值比较下拉框中的两个方案，左侧原图按钮仅切换图像。</p>
+<div id="zoom"></div>
+<h2>训练时各通道的权重</h2>
+<div id="weights"></div>
+<p>同一材质在不同光照下，通道数值变化对最终画面的影响不同。用这种差异调整训练时的误差权重，推理时仍用官方解码器。省空间模式可能改用官方低档，此处显示该材质的加权候选。</p>
+</div>
+</div>
+<section>
+<div class="line"><h2>18 套材质的独立测试</h2><small>每套四种几何与光照等权 · 512² · LOD 0</small></div>
+<div style="overflow:auto"><table><thead><tr><th>方法</th><th>合计 MiB</th><th>PSNR ↑</th><th>SSIM ↑</th><th>FLIP ↓</th><th>法线角度 ↓</th><th>AO 误差 ↓</th><th>粗糙度 ↓</th><th>金属度 ↓</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p>NTC 文件包含完整 Mip 和权重。常规 BC 仅统计最高分辨率的 BC7 / BC5 / BC7 数据，作为画质参照。文件大小不等于显存。法线与参数误差按解压后的通道计算。</p>
+<div id="exceptions" class="line">加权后 FLIP 变差的材质　<small>点击名称查看主实验</small></div>
+</section>
+<section>
+<div class="line"><h2>逐材质变化　<small>点击任意行查看画面</small></h2><select id="metric"><option value="psnr">PSNR 变化 · dB</option><option value="flip">FLIP 变化</option></select></div>
+<div id="chart"></div><p id="note"></p>
+</section>
+<section id="longer" hidden>
+<h2>训练 10 万步后，还能改善吗？</h2>
+<p>主实验每套训练 4 千至 1.6 万步。事后按名称在各组取第一套，改用种子 2026 和官方默认步数。下表比较 4 个测试视角的均值，页面上方保留主实验画面。</p>
+<div style="overflow:auto"><table><thead><tr><th>材质</th><th>官方 PSNR ↑</th><th>加权 PSNR ↑</th><th>官方 FLIP ↓</th><th>加权 FLIP ↓</th></tr></thead><tbody id="long"></tbody></table></div>
+</section>
+<section>
+<h2>RTX 4060 Laptop · 独立串行复测</h2>
+<div style="overflow:auto"><table><thead><tr><th>评估组</th><th>官方中档</th><th>加权中档</th><th>加权中档关闭 CoopVec</th></tr></thead><tbody id="gpu"></tbody></table></div>
+<p>各材质 20 次 Vulkan 整套解压的中位数，再取组内中位数。它不代表游戏每帧耗时。结果来自短训练实验，默认步数复核见研究报告。</p>
+</section>
+<footer>材质来自 <a href="https://polyhaven.com/textures">Poly Haven</a> 与 <a href="https://ambientcg.com/">ambientCG</a>　·　<a href="https://github.com/NVIDIA-RTX/RTXNTC">NVIDIA RTXNTC</a>　·　<a href="timing.csv">原始 GPU 计时</a></footer>
+</main>
+<script>
+const R=/*RESULTS*/,D=R.data,$=id=>document.getElementById(id),fmt=(x,n=3)=>x.toFixed(n)
+const names={stock:'官方中档',low:'官方低档',high:'官方高档',fixed:'统一固定权重',rates:'只分配码率',combined:'LatentTex 加权',compact:'LatentTex 省空间',bc:'常规 BC'}
+const groups={poly1k:'Poly Haven · 1K',ambient2k:'ambientCG · 2K',poly4k:'Poly Haven · 4K'}
+const arms={mid:'中档',low:'低档',high:'高档',weighted:'加权中档',fixed:'固定权重'}
+let index=D.findIndex(d=>d.material==='MetalPlates013'),view=1,ref=false,x=256,y=256
+const url=(d,k,j)=>d.group+'/'+d.material+'/renders/'+k+'_'+j+'.png'
+for(const k of ['stock','fixed','high','low','rates','bc'])$('baseline').add(new Option(names[k],k))
+for(const k of ['combined','compact'])$('method').add(new Option(names[k],k))
+;['平面','球面','斜面','波面'].forEach((k,j)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{view=j;draw()};$('nav').append(b)})
+D.forEach((d,j)=>{const b=document.createElement('button');b.title=d.material;b.onclick=()=>select(j);b.innerHTML='<img alt="'+d.material+'" src="'+url(d,'ref',0)+'">';$('roll').append(b)})
+function select(j){index=j;draw();$('hero').scrollIntoView({block:'nearest'})}
+function slide(){
+ const p=$('slide').value/10
+ $('bar').style.left=p+'%';$('left').style.clipPath='inset(0 '+(100-p)+'% 0 0)'
+ $('l').hidden=p<22;$('r').hidden=p>73
+}
+function zoom(){document.querySelectorAll('#zoom div div').forEach(el=>el.style.backgroundPosition=(x-40)/4.32+'% '+(y-40)/4.32+'%')}
+function draw(){
+ const d=D[index],a=$('baseline').value,b=$('method').value,A=d.pick[a],B=d.pick[b],sa=d.stats[A],sb=d.stats[B]
+ const left=sa.views[view],right=sb.views[view]
+ $('title').textContent=d.material+'　·　'+groups[d.group]
+ for(const [key,num] of [['roll',index],['nav',view]])Array.from($(key).children).forEach((e,i)=>e.classList.toggle('on',i===num))
+ $('left').src=url(d,ref?'ref':A,view);$('right').src=url(d,B,view)
+ $('l').textContent=ref?'参考原图':names[a];$('r').textContent=names[b]
+ $('ref').classList.toggle('on',ref)
+ $('chosen').textContent='本次选择　'+arms[B]+'　·　'+sb.bytes.toLocaleString()+' B'
+ $('pkg').href=d.group+'/'+d.material+'/'+B+'/material.ntc';$('pkg').download=d.material+'_'+B+'.ntc'
+ function box(t,u,v,unit,sign,n){
+  return '<article><small>'+t+'</small><b class="'+((v-u)*sign<0?'bad':'')+'">'+(v>u?'+':'')+fmt(v-u,n)+' '+unit+'</b>'+fmt(u,n)+' → '+fmt(v,n)+'</article>'
+ }
+ $('stats').innerHTML=box('压缩文件',sa.bytes/1048576,sb.bytes/1048576,'MiB',-1,3)+box('当前视角 · PSNR',left.psnr,right.psnr,'dB',1,3)+box('当前视角 · FLIP',left.flip,right.flip,'',-1,5)+box('整张法线 · 角度误差',sa.angle_deg,sb.angle_deg,'°',-1,3)
+ $('zoom').innerHTML=['ref',A,B].map((k,j)=>'<div>'+['参考原图',names[a],names[b]][j]+'<div style="background-image:url('+url(d,k,view)+')"></div></div>').join('')
+ $('weights').innerHTML=d.weights.map((v,i)=>'<div>'+['R','G','B','法线 X','法线 Y','AO','粗糙度','金属度'][i]+'<i style="width:'+v*38+'%"></i>'+fmt(v,2)+'</div>').join('')
+ $('totals').innerHTML=Object.keys(names).map(k=>{
+  const s=R.summary[k]
+  return '<tr class="'+([a,b].includes(k)?'active':'')+'">'+[names[k],fmt(s.bytes/1048576,2),fmt(s.psnr),fmt(s.ssim,5),fmt(s.flip,5),fmt(s.angle_deg)+'°',fmt(s.ao_mae,5),fmt(s.rough_mae,5),fmt(s.metal_mae,5)].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('')
+ const m=$('metric').value,diffs=D.map(r=>r.stats[r.pick[b]][m]-r.stats[r.pick[a]][m]),scale=Math.max(...diffs.map(Math.abs),.000001)
+ const win=x=>m==='psnr'?x>0:x<0
+ $('chart').innerHTML=diffs.map((v,i)=>'<button class="'+(index===i?'on':'')+'" onclick="select('+i+')">'+D[i].material+'<span><i style="background:'+(win(v)?'#8ddac6':'#e3a985')+';width:'+Math.abs(v)*94/scale+'%"></i></span>'+(v>0?'+':'')+fmt(v,m==='psnr'?3:5)+'</button>').join('')
+ $('note').textContent=names[b]+' 相对 '+names[a]+' 有 '+diffs.filter(win).length+' / 18 套改善。绿色为改善，橙色为退步，长度为变化绝对值。'
+ slide();zoom()
+}
+$('gpu').innerHTML=Object.entries(R.timing||{}).map(([g,r])=>'<tr>'+[groups[g],...Object.values(r).map(x=>fmt(x,4)+' ms')].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+if(R.long){
+ $('longer').hidden=false
+ $('long').innerHTML=Object.entries(R.long).map(([n,{mid:a,weighted:b}])=>'<tr>'+[n,fmt(a.psnr),fmt(b.psnr),fmt(a.flip,5),fmt(b.flip,5)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+}
+D.forEach(({stats:s,material:n},j)=>{
+ if(s.weighted.flip<=s.mid.flip)return
+ const b=document.createElement('button')
+ b.textContent=n
+ b.onclick=()=>{
+  $('baseline').value='stock';$('method').value='combined';$('metric').value='flip';ref=false
+  const diffs=s.weighted.views.map((v,i)=>v.flip-s.mid.views[i].flip)
+  view=diffs.indexOf(Math.max(...diffs));select(j)
+ }
+ $('exceptions').append(b)
+})
+$('hero').ondblclick=e=>{const r=$('hero').getBoundingClientRect();x=Math.min(472,Math.max(40,(e.clientX-r.left)*512/r.width));y=Math.min(472,Math.max(40,(e.clientY-r.top)*512/r.height));zoom()}
+$('slide').oninput=slide;$('ref').onclick=()=>{ref=!ref;draw()}
+$('baseline').onchange=$('method').onchange=$('metric').onchange=draw
+draw()
+</script></html>

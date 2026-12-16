@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**2N · 按渲染敏感度训练神经材质**　[18 套材质交互对照](outputs/runs/ntc_2n_v1/index.html) · [研究结果与编码命令](research/2n/README.md) · [原始测量](research/2n/measurements)。与相同步数和文件大小的 RTXNTC 官方中档相比，平均渲染 PSNR 提高 0.563 dB，其中自适应相对固定权重多获 0.105 dB。两套材质 FLIP 退步，本轮未测显存。
+
 **2M-A · 原生 4K 神经材质**　[启动漫游](LatentTex-4K.cmd) · [交互对照](outputs/runs/bistro/native4k/scene/index.html) · [实验记录](research/2m/README.md)。六槽测试中进程显存节省 104.875 MiB，平均 PSNR 损失 0.759 dB，未达到画质目标。
 
 **2L Film · 日夜街景**　[打开同步对照页](outputs/runs/bistro/film_v2/index.html)，按 4 看日间桌椅，按 3 看门厅反例。双击 [LatentTex-Film.cmd](LatentTex-Film.cmd) 自由探索。查看[六镜头测量与显存口径](research/2l_film/README.md)。

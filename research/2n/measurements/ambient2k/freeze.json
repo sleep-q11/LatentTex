@@ -1,0 +1,310 @@
+{
+  "group": "ambient2k",
+  "shader": "b264a0188ecf343e7885fd2459b93a9395d82fe724c59a2d8a27ce6bf8b2aeef",
+  "views": "9bf7cd63a1f24ed7a4d575c42f67e590e5721357d7be8c9b1f249ff8ed6205ae",
+  "exe": "cb2353fc7e14a42d27399c700915d4cb303a2396ac90fdc800a5fd2d5cbfdb49",
+  "git": "cdbd6be39c852510b58deaf62bfe34924fc01df1",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "sources": {
+    "MetalPlates013": {
+      "meta": {
+        "source": "MetalPlates013",
+        "w": 2048,
+        "h": 2048,
+        "side": 2048,
+        "weights": [
+          1.08896,
+          1.1003,
+          1.09601,
+          1.56278,
+          2.05701,
+          0.24525,
+          0.60445,
+          0.24525
+        ],
+        "hashes": {
+          "arm.png": "07e01aad231fd6886639d76f0eead34fdaf623364316e78b06015640383251b8",
+          "Diffuse.png": "f78a51ee8a50b564ba2dcd5695022c0b58370d8c1bf8031b4eff185f1497f136",
+          "nor_gl.png": "15d4cf7c3bbb1b59d9a1227f4b5e791e74af5877df14323ff01e2a64b05325c0",
+          "plain.json": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+          "weighted.json": "d259755fbfe3b3fecee891f95a474fb185cd172c9ff8c5e1a82275f84bd1fa79"
+        }
+      },
+      "arms": {
+        "mid": {
+          "bytes": 2119900,
+          "sha256": "2c0bdff6139264916d85322418eeb612a57639bcceaad4e4067c73451f9154e5",
+          "steps": 8000,
+          "seconds": 3.9107452999960515,
+          "decode_process_s": 1.4948889999941457,
+          "vk_ms": 0.92,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "d22e620cfff7a5806ff4fd5ac4b8c91dd9eafcd06f230c7bb0370e0fe5fa2ec8",
+            "Diffuse.png": "4c29baed279d8129b1028a7fd15a15c2222f746dd690fc4cc7e4f1e5cb8774e3",
+            "nor_gl.png": "6cbcd89a28439e3202045718ea6139eae9e2b9ff7d4eef8f76a83204daa7b0b7"
+          }
+        },
+        "weighted": {
+          "bytes": 2119900,
+          "sha256": "0718a299a4c918b156e6722282224d689a270f43617f1fba9e81d4a48ab58935",
+          "steps": 8000,
+          "seconds": 3.9873225999981514,
+          "decode_process_s": 1.4776731000019936,
+          "vk_ms": 1.081,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "ee4fee0724876d9dce54a0d26760cc76eb21c2cbc31a152b6b5621250564c86e",
+            "Diffuse.png": "24cb7beefa44d0d0f00d7b96059f739a2730d7ace61f068ebd911c253de26a5a",
+            "nor_gl.png": "3d56f0f2a33d1f518822d9a3f77c86e35c38da28a632d78651c85e9012e4b838"
+          }
+        },
+        "low": {
+          "bytes": 1420540,
+          "sha256": "0c607e2c52e3328da2f6fff2bd9fb6f60679d705ab50dcd1a2696b106837d6b3",
+          "steps": 8000,
+          "seconds": 3.249422399996547,
+          "decode_process_s": 1.468786999997974,
+          "vk_ms": 0.92,
+          "rate": 2.5,
+          "decoded": {
+            "arm.png": "ccd9511eeb4bd8b6ee471d576b4709d24fe07b1e654e28e261468de27ec5f016",
+            "Diffuse.png": "10889a404a5d5ea45eb84c76b16a76bcbce0d77aec20438b965aac1b0a4f2f60",
+            "nor_gl.png": "38359e5921ff885bfbbed2893e95723aa7dc07db8ad01fe62d3b6acdf36a7650"
+          }
+        },
+        "high": {
+          "bytes": 2819260,
+          "sha256": "8d1af0bb4dbec6e890e67b438fe6a00ffe9b15ca417310bcfe375b455cf13406",
+          "steps": 8000,
+          "seconds": 4.736106800002744,
+          "decode_process_s": 1.47257659999741,
+          "vk_ms": 0.92,
+          "rate": 5.0,
+          "decoded": {
+            "arm.png": "757cdd4649eb2371a5938eefd14dadf8e8c1aa763a569407f1585ffe84e2c1e6",
+            "Diffuse.png": "540ab5bcf4ac0ec04128db29139ea9b87e5c1c23551fe2565767c260115e7936",
+            "nor_gl.png": "966f5143197c3b927771a09ff4cd282805ad89527d6576b1f5057cf9ce5708ad"
+          }
+        }
+      }
+    },
+    "PavingStones070": {
+      "meta": {
+        "source": "PavingStones070",
+        "w": 2048,
+        "h": 2048,
+        "side": 2048,
+        "weights": [
+          1.23426,
+          1.24255,
+          1.26177,
+          1.73142,
+          1.68565,
+          0.24649,
+          0.24649,
+          0.35136
+        ],
+        "hashes": {
+          "arm.png": "a4b3bb60442df6bc8926cf90c7d3cbcaf6e43a207585e68aaa3fc8748e79ff09",
+          "Diffuse.png": "783f15dcd5d691807002db84b82b19aee2738d9e6c8866276d6a8a903e9ce455",
+          "nor_gl.png": "1b476dbfbdc1c924162c384176d44b8308fa3f6f989bfa850a5e190ac591f581",
+          "plain.json": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+          "weighted.json": "3750b34ac4ebe71f295bcd61af8d6471ee56e4b476b5ea1aaa59ae19d553ce4f"
+        }
+      },
+      "arms": {
+        "mid": {
+          "bytes": 2119900,
+          "sha256": "fb3ccbcf2d453bb50d08dea37569249bfa0894cf93a5cfe0dcc57c04d6faed20",
+          "steps": 8000,
+          "seconds": 8.998581100000592,
+          "decode_process_s": 1.4723914999995031,
+          "vk_ms": 0.92,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "21af2f9eed1d3208af03ff0962d840c6f0da755da75d7f33d3a3b972051446fb",
+            "Diffuse.png": "557e96ff4f66fd319ff1ab5de8afa4b4ded46cb92509500d60fef6d4523779c8",
+            "nor_gl.png": "43a0e4591bbbdc0d37a4d085de89aee69c38d35e3f565f771c2f60a75c9cc6d7"
+          }
+        },
+        "weighted": {
+          "bytes": 2119900,
+          "sha256": "b31aa3c4109cf4a24dc5ebd9512278027183bbe8f58716d5f9527b39e8338e23",
+          "steps": 8000,
+          "seconds": 8.810730000004696,
+          "decode_process_s": 1.5301766999982647,
+          "vk_ms": 1.273,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "7a7701d38bf605d3cffdb5c318e3bc53dcbed25a01fc72fc139d4f1238834387",
+            "Diffuse.png": "bbcb215887507f48bb962a734fed80e1685a464ac02f41f07ea5b09f3a80d4ef",
+            "nor_gl.png": "f9c52990a3226c7a57d6191eef86872e081205799a274f5d318934ca02a3e06d"
+          }
+        },
+        "low": {
+          "bytes": 1420540,
+          "sha256": "9d4c7f941a009f148cfd1fc5beb0f948c017fcae72381482bfb6f4128ee30782",
+          "steps": 8000,
+          "seconds": 6.4095120999991195,
+          "decode_process_s": 1.6138867999979993,
+          "vk_ms": 1.141,
+          "rate": 2.5,
+          "decoded": {
+            "arm.png": "d1b7564c28492048b9cde4b480c3b06307602f4c890f453fff3bc114544c2463",
+            "Diffuse.png": "305a4eae55037eb19e1e50ceb6e3ad2075fd84477944a615182c708955cc481f",
+            "nor_gl.png": "8302897b226b92c4858e0a639daddc63ddfda85a4087c411ce97a3f22459349e"
+          }
+        },
+        "high": {
+          "bytes": 2819260,
+          "sha256": "1390ac268f377619bca4cea3ff2775bc65d7bea4976c7fd8eb01f31fad7d2af8",
+          "steps": 8000,
+          "seconds": 9.74156000000221,
+          "decode_process_s": 1.5987539999987348,
+          "vk_ms": 2.015,
+          "rate": 5.0,
+          "decoded": {
+            "arm.png": "656b9aef30c9ffa623013de719da7bb4e3e5e2c54069ad27d402363883d37ac9",
+            "Diffuse.png": "3fa646257fa634ea061c71957f8a8203bfba465369eeab9554f2a04083c55d20",
+            "nor_gl.png": "e680c33d2e292dc55b7ba269576939cd47021b2c3fa37514cb94e3426300dc69"
+          }
+        }
+      }
+    },
+    "Tiles135D": {
+      "meta": {
+        "source": "Tiles135D",
+        "w": 2048,
+        "h": 2048,
+        "side": 2048,
+        "weights": [
+          1.46821,
+          1.48567,
+          1.46753,
+          1.35634,
+          1.4019,
+          0.24574,
+          0.30658,
+          0.26803
+        ],
+        "hashes": {
+          "arm.png": "ccfea5fb3de29b888e2a24c8c4304ad5c9ca9dd86c9f1965faba38c60f68edd2",
+          "Diffuse.png": "be104021201bd0966bd2f07501bb0c7b4a3a470ae8e31680f85db0f5bff2f98d",
+          "nor_gl.png": "72baf7f53c74ca28cc95ae9ded6e1a7f4a5856d5fbe1a7f84d2d9a710041edd1",
+          "plain.json": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+          "weighted.json": "0f9bdf2aa844fbd3efb8e211862e14798cfdc4b682eb3b5834f4ddc563f67152"
+        }
+      },
+      "arms": {
+        "mid": {
+          "bytes": 2119900,
+          "sha256": "9978951173228df2ffa9643eec63bc6e8b40b33b386d12edffd72dc3426d8f56",
+          "steps": 8000,
+          "seconds": 9.07451669999864,
+          "decode_process_s": 1.6105558999988716,
+          "vk_ms": 0.92,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "33e6ecfca25cd46d1e271712cc5539dbd67ef5e7818d1490b28d4b2db5dedb29",
+            "Diffuse.png": "70952beb3cf93f83d95309996219d2103f4ffd21c2438b94169403c5b1093fe1",
+            "nor_gl.png": "c41c24b0e6f8b6e92c4c2b980048e9044739e3b689ac15bec72cbf9ddfd2d357"
+          }
+        },
+        "weighted": {
+          "bytes": 2119900,
+          "sha256": "662825b3e63aa9cbf03739a911d7d04a55ae631bc9bcb7376b7fd1fd9da92651",
+          "steps": 8000,
+          "seconds": 5.321220400001039,
+          "decode_process_s": 1.4470635000034235,
+          "vk_ms": 0.92,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "5e03bdb970903bdcb2dd3cfce9aca3d2258082227879cb824e05e405b43945b7",
+            "Diffuse.png": "e64a72442724f3c9b231ca941a8feb6429e149dcf3498cddea98c99da1a6bcfd",
+            "nor_gl.png": "3b85d924786c4501135fa399b5388c63c95b3d35c7fe2e172eb69e2447155d78"
+          }
+        },
+        "low": {
+          "bytes": 1420540,
+          "sha256": "f8d5ee5b0a41f2ed64cc8e6ee17d85933eb69bebe4efe478ce27dfb15d8f21d4",
+          "steps": 8000,
+          "seconds": 3.273658099999011,
+          "decode_process_s": 1.454629699997895,
+          "vk_ms": 0.92,
+          "rate": 2.5,
+          "decoded": {
+            "arm.png": "a6582dde952785de98255e261bdd7d804c9821159d90c22b012506dff4319132",
+            "Diffuse.png": "54b5f3215db16c68ddcf24e741dcae4e411890ebc7c6d7a737c87b1970d3f4a0",
+            "nor_gl.png": "4d69d5579f58e924d6a979ef0e1e605956f125bb4800b26783e24ef2f69b371d"
+          }
+        },
+        "high": {
+          "bytes": 2819260,
+          "sha256": "506299775b4c06aee5b7a9cfc1bda2e8903f50af341afa645e6f2e5fe26ecf45",
+          "steps": 8000,
+          "seconds": 4.809566500000074,
+          "decode_process_s": 1.545009100002062,
+          "vk_ms": 0.92,
+          "rate": 5.0,
+          "decoded": {
+            "arm.png": "0cbcd71b73bba5396c1fc224f338232992300cb3847be0f71325d224b8107d96",
+            "Diffuse.png": "a0bec33d6bd5927a3336110c8f01d68ab49ff43815e372cb2c7b510b83f5c7e0",
+            "nor_gl.png": "9c8e1dbda6854b4eaa1a3d049ef69d8cdb20813e000d68e5d9cde8250338d035"
+          }
+        }
+      }
+    }
+  },
+  "cap": 6359700,
+  "plans": {
+    "stock": {
+      "bytes": 6359700,
+      "choices": {
+        "MetalPlates013": "mid",
+        "PavingStones070": "mid",
+        "Tiles135D": "mid"
+      }
+    },
+    "sensitivity": {
+      "bytes": 6359700,
+      "choices": {
+        "MetalPlates013": "weighted",
+        "PavingStones070": "weighted",
+        "Tiles135D": "weighted"
+      }
+    },
+    "pair": {
+      "bytes": 6359700,
+      "choices": {
+        "MetalPlates013": "weighted",
+        "PavingStones070": "weighted",
+        "Tiles135D": "weighted"
+      }
+    },
+    "rates": {
+      "bytes": 6359700,
+      "choices": {
+        "MetalPlates013": "low",
+        "PavingStones070": "high",
+        "Tiles135D": "mid"
+      }
+    },
+    "combined": {
+      "bytes": 6359700,
+      "choices": {
+        "MetalPlates013": "weighted",
+        "PavingStones070": "weighted",
+        "Tiles135D": "weighted"
+      }
+    },
+    "compact": {
+      "bytes": 5660340,
+      "choices": {
+        "MetalPlates013": "low",
+        "PavingStones070": "weighted",
+        "Tiles135D": "weighted"
+      }
+    }
+  }
+}

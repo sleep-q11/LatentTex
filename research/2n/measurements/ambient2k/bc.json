@@ -1,0 +1,44 @@
+{
+  "MetalPlates013": {
+    "bytes": 12582912,
+    "seconds": 29.333953499997733,
+    "inputs": {
+      "Diffuse": "050fac1ee0e9c0df7a00a3296bd4d82dbdc4f27022c75ece808f8cfa82bc4cde",
+      "nor_gl": "1a89c53821b8c1fe20aaba34082d22a299a85af92e393699616af1910e045723",
+      "arm": "7bf032c519d5bfecc967906ac3f2e64b93c096abf24644862916fb4abfe2d05a"
+    },
+    "hashes": {
+      "arm.bc": "39eb4ed6aabb9e695ce763d559b3720275dcdd6c6677cd1d81802b3a199f1ecc",
+      "Diffuse.bc": "419f3ca039c63d1ba1161d30b3afe0f56eec8c7464850ede6c609eea8af4951e",
+      "nor_gl.bc": "6639696951c0bdc66342eaca0ee791d322554b7eef16b5c0b438d79b3a000fc1"
+    }
+  },
+  "PavingStones070": {
+    "bytes": 12582912,
+    "seconds": 32.339840699998604,
+    "inputs": {
+      "Diffuse": "d2bc395812b3b8611eecd9544abfc63a57f7294fcb5aece02defbf56d56e51b1",
+      "nor_gl": "5c04da0cb21bef093942e200099e3a75dcb548fe37b8a60eb0fc06dcae7c54e2",
+      "arm": "426534f81100be07cc80e88a8c37bd62e280d17256dbe43a3f4d0c320b6cf726"
+    },
+    "hashes": {
+      "arm.bc": "d84122737120d6fb2232f701ee22cf1de227455b319112d111ae481e5d5d794e",
+      "Diffuse.bc": "f49e5ef50464efb7979e2b526f597c6deb6afe0b5f82cc3bb2f76a33237666d7",
+      "nor_gl.bc": "6edffb289b1d1740eca54a6c8270d03ba470384b8582eafeb39ce0ab339a78b0"
+    }
+  },
+  "Tiles135D": {
+    "bytes": 12582912,
+    "seconds": 33.72107659999892,
+    "inputs": {
+      "Diffuse": "68f176506917aff21e7061b35212f083f7b409e6966f832dccf6203daa581994",
+      "nor_gl": "ec749f9269a830daa97e976ee0dab764a0040269292ec8afb8b8ca229fdde245",
+      "arm": "4d28a4c215ad5cea8e3a8e111e80175ff54d8f83d9c0d7569117ec4fe5cd4487"
+    },
+    "hashes": {
+      "arm.bc": "f99b04f392c6e7775e9a601ec2d662119db08420d267d7c64c3baa410614854f",
+      "Diffuse.bc": "fd2dec5cc6ca975faeb416f3ea9c7bb8244fdf9eb26861898bb9b32ce4665353",
+      "nor_gl.bc": "292d846aa5d7fa39b476e2b26dbf61c2d85819e56a5906a999ad9e35a8b19497"
+    }
+  }
+}

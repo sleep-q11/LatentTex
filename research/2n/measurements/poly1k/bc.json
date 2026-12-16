@@ -1,0 +1,184 @@
+{
+  "aerial_rocks_02": {
+    "bytes": 3145728,
+    "seconds": 7.067229499996756,
+    "inputs": {
+      "Diffuse": "8791e265c573c6d6214734cf58742e556a49df40b2271e6f794c0ac7f3ec9a86",
+      "nor_gl": "261f72435efd4b7c14004a65383bac63b59c619c0507fbd513ac49cfbbfaf99b",
+      "arm": "35273010583ce5ac6f157d44ee22b556343bcf2cdf4d9c878498ec9d072344f3"
+    },
+    "hashes": {
+      "arm.bc": "9021b2b257a1c18f3b63771cb249f2a5c4d59bed99775e7ffff01cb0916f6a09",
+      "Diffuse.bc": "575c0baa41f2908e1591d730bc88f30b6baf47f2123ef4eda1836aae1fcad2eb",
+      "nor_gl.bc": "02e6066ade819656ff6b42de40650fd03d75978b188c21a1bfb66ea43ba4bd02"
+    }
+  },
+  "asphalt_03": {
+    "bytes": 3145728,
+    "seconds": 7.056858800002374,
+    "inputs": {
+      "Diffuse": "a70cd7215fa40db99668b7afc95d8868c5eb2cbdb63fd2c3c0ff3625ea52df38",
+      "nor_gl": "4e1668af426a37d6593319fe0e22161409dd142609b984af33fcc247010c5370",
+      "arm": "d491ecc008d9b1014106876964a7a4ddac056ebb885a681059d47156ab3746a6"
+    },
+    "hashes": {
+      "arm.bc": "2dc276e88e8be7e570c8fa3ae01fd0786bfdf23cc48a3d48a55dd75dc54289c6",
+      "Diffuse.bc": "b85a33de2728a2721895d8dcc257dc33ccb1fc5a4649335e8ff808bbedc159ec",
+      "nor_gl.bc": "ad7050f1457973182180609a807c7586b6d6a5f06f08c5d2fdddf3b9faeb9bfa"
+    }
+  },
+  "blue_floor_tiles_01": {
+    "bytes": 3145728,
+    "seconds": 7.1212802000009106,
+    "inputs": {
+      "Diffuse": "a6a75406e7eea2d310b91fdb9ce6def3af74bda1e9d91cf25b6cc2f6344a5b89",
+      "nor_gl": "b4414a995de891811fe215c2af0399ab9eb2da09702050f2f8fd8b5b9cbe7499",
+      "arm": "a3eade6532b59ccdf883d99683c051705382d5e9ac6b5b3bd28eeb423a437919"
+    },
+    "hashes": {
+      "arm.bc": "8622bc2997423c831d74b585868c9dcfcfa093ea050636ace662a49b652156b0",
+      "Diffuse.bc": "88dc164e6f8da29f244e661b6d7b0f6d18f97a6ca09550951ca4faebb320ddbf",
+      "nor_gl.bc": "2a8e05df4bf56d616d6f39af07ec7118e0932e44d0b198f985bcef2a2af02bff"
+    }
+  },
+  "box_profile_metal_sheet": {
+    "bytes": 3145728,
+    "seconds": 7.650285600000643,
+    "inputs": {
+      "Diffuse": "ebe6e7b7987be9a6ebb5a17183074e01d3f9f854e858293e595f8432f07d80e1",
+      "nor_gl": "cf56b01a0b21e3c58feb9ea61610ad31211ad4f4ce98c0c2dc9520af014ce48c",
+      "arm": "053712fa5c825fcf0f7d2b124139872ff552609c544dd535b3d861fa6fad214f"
+    },
+    "hashes": {
+      "arm.bc": "523160ea6d1ff2c668a34f09d71e375f423b8d3b57a75668bba20764b1e683b1",
+      "Diffuse.bc": "c21a04f0e7c0b31249f9aa65d176ce7a58fd2c4135371271c508daf863eb4960",
+      "nor_gl.bc": "24530b60249a02593415e880fb7177bc11e82f6b91542c4766137e4ddb6f693e"
+    }
+  },
+  "clay_roof_tiles": {
+    "bytes": 3145728,
+    "seconds": 7.660917799999879,
+    "inputs": {
+      "Diffuse": "428822517e8df19d3f38f2dcffecf04de9400d5c214100657f0bf0c4a1f47699",
+      "nor_gl": "4ef03aec4b5a4d14357a0a07775aa2cdf5453fc24c5e3f367ec6ad0757cd34d6",
+      "arm": "a95bc42c941c9f2c9d6370a68d03778b724621ecbd7404c155e1bd6476f1d1d0"
+    },
+    "hashes": {
+      "arm.bc": "c06a4829a48c6ce9a0de3876288705f86c279f701fda22122da2febbe26c5153",
+      "Diffuse.bc": "aed82d35c966265254ea3d04d44fe24fed1dfc67bf4654ae98f47d0ab4496292",
+      "nor_gl.bc": "114a02370ed3d6ba9f2d053ab78c1381c8dc5d223e301ce2429a8ac6845bd38d"
+    }
+  },
+  "concrete_tiles_02": {
+    "bytes": 3145728,
+    "seconds": 7.657844199995452,
+    "inputs": {
+      "Diffuse": "fbd71674bede5e87c09f1893c8a094ef19915ec545fa3f1ff0647edea7e3f157",
+      "nor_gl": "ebd7da765348ce7d49a161db8109e48ab53d4b97229ee428316fc3c641ff7daa",
+      "arm": "b943c88d3a1a0d99506b439fb04ab99a57b4ca9eea209e2fa2b1d3b1ebd6b9f5"
+    },
+    "hashes": {
+      "arm.bc": "c94badf3d58572595c08580d595d09eba4d0b8ee2a9a4f9e20ded368ab68081f",
+      "Diffuse.bc": "0a2837951d99a7c23032602578531eb04a21797ddd936e579950cff5bee35073",
+      "nor_gl.bc": "626218d2b142e6d71bcbfc0a54ff0d5b637040bb0d9523c2a97f6f4b35850db5"
+    }
+  },
+  "dark_paneled_wood": {
+    "bytes": 3145728,
+    "seconds": 7.145875199996226,
+    "inputs": {
+      "Diffuse": "85b97d8e08cfd864a5d04002970515c000fdd50e671705afea937c7c6d2a8e8f",
+      "nor_gl": "7588352574bba90137c5cbf3e4c78011dafde0d4b38dbc2a549b0d78cd5dfd84",
+      "arm": "8545b84b7cc7a059f6c9a0c6f3138fef718aca53e17774bf0131a68e6b2b8250"
+    },
+    "hashes": {
+      "arm.bc": "27e28e1aaa650429c389ef31f091f4f403ac0bb5fb773791c8e4d7b58efb6f97",
+      "Diffuse.bc": "d0a83758f77b2abfd2107835237e8cbbdd6dffcf539ccf8933674e4c523ea8d3",
+      "nor_gl.bc": "dff13f3c94ddd2566f8e8e3a1eb60492752f3f675f2216cec10627f87ef52838"
+    }
+  },
+  "denim_fabric_03": {
+    "bytes": 3145728,
+    "seconds": 7.087924299994484,
+    "inputs": {
+      "Diffuse": "5a783954e867bb3c2833193e6bb6592de48e3f1c3bf3db03e57e2aa0af286f86",
+      "nor_gl": "d89fa6e78bdab24a64d8080c867a580d0649fd29b3ec968d48b7fe8325f65309",
+      "arm": "b21bc926fc60fdffcdfb5c125e2677432a1b3f377fc3bc5492b4b1d7b007b3b7"
+    },
+    "hashes": {
+      "arm.bc": "71b81e5dc30baa478aaedc54e0349db964458d80cc530a7e1be720427d9c5f2d",
+      "Diffuse.bc": "129896f792bcb72f0bda3d29cd027581bae48b7de5078e8398daa489bd639236",
+      "nor_gl.bc": "fae9d95db1880835a3e28a6f65679adc11976d5f61de52e6fc25d1c361697e24"
+    }
+  },
+  "dirty_tiles": {
+    "bytes": 3145728,
+    "seconds": 7.177767599998333,
+    "inputs": {
+      "Diffuse": "c30df037548999358ca9461b12058fc27643d0352a28ba8b431d173e7971487c",
+      "nor_gl": "fa000b5f8c785a1f3b05c378cb8100b31083931c51be5cbf1d0e9059980ce767",
+      "arm": "bca44215a64ef8c86175609492b3ecf325b350addf67b3ecd94d14a066932c20"
+    },
+    "hashes": {
+      "arm.bc": "fbf866ff9a6186f334d6c3b6e6ff79b74c75d5c5e835b57de8fd2055c02f9b8e",
+      "Diffuse.bc": "86c9719f60066c360889861e0713d1bff124a3c430332fe271ef1fb574883d62",
+      "nor_gl.bc": "b26da298e1cda09e0c99fc1875c143e730e3547191617ce100cc6a73279cb7ec"
+    }
+  },
+  "granite_tile_02": {
+    "bytes": 3145728,
+    "seconds": 7.23549980000098,
+    "inputs": {
+      "Diffuse": "7a1116d24677abaffda7478f23a3069b4262784f4b843acbfd0e0b8d6610359e",
+      "nor_gl": "ded4d1b8fd02a94c8be1327f0a4b8f1d85fa3254b7a1c69d8d2d767c70c445d2",
+      "arm": "447074c6b09c106a237609e089ac6c9acd15c85a58e978775fda6a8c173519aa"
+    },
+    "hashes": {
+      "arm.bc": "fcdd0f7799221f5f86a7bc2c51c8779398a4db0c1b4d3d36846662b8375cbfde",
+      "Diffuse.bc": "bcd9bd7b4d70cacf34bfcfd92cff7405172c74c67e7cf4391de6145836895c64",
+      "nor_gl.bc": "b10299e4b27fd8fb189fb10dffbbb8b876edfe3dc51a15b7c0d271e80cd7f4ad"
+    }
+  },
+  "coast_land_rocks_01": {
+    "bytes": 3145728,
+    "seconds": 7.273015899998427,
+    "inputs": {
+      "Diffuse": "8fa5f342fd827bf222ec5d7071c6ea43d41d48ce13e4c13adfc2d30d598113b4",
+      "nor_gl": "a9edaf2617912904addb99a99c667962e9dfb7f6b84b2c9e01ae249579e3efe8",
+      "arm": "9cb926942c8931374b0f0852c96df3feeb5c5160592b07c65a78c3224e3552f2"
+    },
+    "hashes": {
+      "arm.bc": "ddd2a2c49453b4913ab169972abe7e7462cfd4413e9ca9512f6058af10955961",
+      "Diffuse.bc": "fdebfe81a5ea485c5a5551413c18b4bbec7da7c76210aad45d3f3f7034ce458f",
+      "nor_gl.bc": "f04c634329e0a521ce0954f0255f98b935e2c038b9df86b8ac496605411c1670"
+    }
+  },
+  "concrete_moss": {
+    "bytes": 3145728,
+    "seconds": 7.24470690000453,
+    "inputs": {
+      "Diffuse": "08d8698aea71345b9362909e84b09bfb26de96111ab8756c84d429d76f1d9c08",
+      "nor_gl": "de2300b3c0c30625b57839efd1b1ef74402b2edc227e8fc432bdb8d542133599",
+      "arm": "4cfd8f04ea1129e2850766df69b55847397c33fc82b348460ff585b309cf69e3"
+    },
+    "hashes": {
+      "arm.bc": "381820a6881bef53d98b1eab093238d43f8adeaf8bbc7d868d903361e019739a",
+      "Diffuse.bc": "2dba6c152579b244b99cc0f28a301e78c541488c4ece1812651c7b7d4595fa47",
+      "nor_gl.bc": "a5e01df1f0dad45f12f85f058f08b308091ed26e5fa0475f5f5068cc2f28ca8d"
+    }
+  },
+  "dark_rock_02": {
+    "bytes": 3145728,
+    "seconds": 7.172892900001898,
+    "inputs": {
+      "Diffuse": "a63b10853bd7bcd701ad272365153d3fe8044f39163bfdcc5df553278f824385",
+      "nor_gl": "a2324ca2b22fdb5259ecfcb3b560fe01e1244ac6b9c5b5277744fa8ab963ee06",
+      "arm": "262116b51531f811c6318d7538f3783d3d2d1867fc5b8dff2aa008145172d15e"
+    },
+    "hashes": {
+      "arm.bc": "c02f2deee9defe6c630001d77c61799d70bfc44c89cb13168401b73e93a7de53",
+      "Diffuse.bc": "0b6068352ca8db701681528ecd0981b49325a832119cee35617c22445e4d81be",
+      "nor_gl.bc": "5974c5c9b395755348e706678a861a3c245fad6fb51645a0842b8d94ae62d87d"
+    }
+  }
+}

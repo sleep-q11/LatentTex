@@ -1,0 +1,221 @@
+{
+  "group": "poly4k",
+  "shader": "b264a0188ecf343e7885fd2459b93a9395d82fe724c59a2d8a27ce6bf8b2aeef",
+  "views": "9bf7cd63a1f24ed7a4d575c42f67e590e5721357d7be8c9b1f249ff8ed6205ae",
+  "exe": "cb2353fc7e14a42d27399c700915d4cb303a2396ac90fdc800a5fd2d5cbfdb49",
+  "git": "cdbd6be39c852510b58deaf62bfe34924fc01df1",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "sources": {
+    "brick_moss_001": {
+      "meta": {
+        "source": "brick_moss_001",
+        "w": 4096,
+        "h": 4096,
+        "side": 4096,
+        "weights": [
+          1.56739,
+          1.61086,
+          1.52957,
+          1.31904,
+          1.16948,
+          0.24619,
+          0.2721,
+          0.28537
+        ],
+        "hashes": {
+          "arm.png": "787ef03052785b2bc085945a355ed710f79a9a6ede69293b9d54c47b38d5c755",
+          "Diffuse.png": "293cd34216ddac75281e1612fdcec634490452fcf6b2d3292a8ec880c5ec136a",
+          "nor_gl.png": "4b8ecd4b564fea6c622e7052a4db5a515c7ecafadd78b3c2922560721360fa86",
+          "plain.json": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+          "weighted.json": "6c02b445f497993bec79a24a7ea99ddefc8c9aa10a36bb4f1b68cd9bd0e92404"
+        }
+      },
+      "arms": {
+        "mid": {
+          "bytes": 8411364,
+          "sha256": "2cb12e7689774194a108eeafaceb2841769dbe0cf9c630afbbc448765deb9a7e",
+          "steps": 16000,
+          "seconds": 9.993605600000592,
+          "decode_process_s": 5.224233599998115,
+          "vk_ms": 3.872,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "8873e0834d27ee3a7eebe6a0408ea26bf274f23d02644727f22d6985e899cdea",
+            "Diffuse.png": "603cac983f90bd17d9ae7bf388c0b94d6db8492560c9650475cec3f6531739a4",
+            "nor_gl.png": "bc0834485f4d477c46e16f6e185ef504b793602b052793a6c6024aa9b4e34326"
+          }
+        },
+        "weighted": {
+          "bytes": 8411364,
+          "sha256": "77234decf59f6292d0b46dc669cf9e0f2ebcea97f3bb4d4e8098538e7ac82662",
+          "steps": 16000,
+          "seconds": 10.256500099996629,
+          "decode_process_s": 5.780022699997062,
+          "vk_ms": 3.665,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "d6a71033f8c51477c89bfda9289f6f9889df5dd2105f3725863e01a6da06cf24",
+            "Diffuse.png": "6393072c428b8377fcf97488729ce2ba88bd79749c4a59c00c2f296468243dad",
+            "nor_gl.png": "f6dbece3a485b2f994c6dbfbd6244b93de9255187011035e2100761dcffd4b9d"
+          }
+        },
+        "low": {
+          "bytes": 5614876,
+          "sha256": "e791eb35905824b4700a38006cb82711a655666c25637bcf3419af5a4ebfa68f",
+          "steps": 16000,
+          "seconds": 16.46026620000339,
+          "decode_process_s": 5.893370899997535,
+          "vk_ms": 8.888,
+          "rate": 2.5,
+          "decoded": {
+            "arm.png": "0e46373b7cfb35e0cf8ca5ca55b158d0b2e0c1f1a2a728b4db3f7362947db9f8",
+            "Diffuse.png": "2196d9973c9ace6ba3187e8d6967ffa9a37d2f6226f4f9794eb9a960a40677fc",
+            "nor_gl.png": "2c7bee864456070a3797505206dccc714e9e4089547d33227b54faf252e2b7e2"
+          }
+        },
+        "high": {
+          "bytes": 11207876,
+          "sha256": "71e6ac60fdd9b86fa8b5c42ba8f3000cd11cd02e8a7f927f01127097cef7018e",
+          "steps": 16000,
+          "seconds": 11.769676600000821,
+          "decode_process_s": 5.173552100000961,
+          "vk_ms": 3.672,
+          "rate": 5.0,
+          "decoded": {
+            "arm.png": "71fd088426bbed75860ff44b293ada4c4dd9ec52671401748b47e48d25fe4cd9",
+            "Diffuse.png": "b957aac2c39dd29d641b165d94ebe14d0629f3c79f7405beef92e5e6e980eb37",
+            "nor_gl.png": "0cf415fc2f26ea0bce8cbac7871182132ad5994ddd1be86029dfad0cb06903af"
+          }
+        }
+      }
+    },
+    "brick_floor_003": {
+      "meta": {
+        "source": "brick_floor_003",
+        "w": 4096,
+        "h": 4096,
+        "side": 4096,
+        "weights": [
+          1.54558,
+          1.55603,
+          1.52661,
+          1.34816,
+          1.28163,
+          0.24611,
+          0.24851,
+          0.24737
+        ],
+        "hashes": {
+          "arm.png": "02375de6844f6eed2e1faf325480ad61c19c8ea14e1dfcd1302028c076cad53f",
+          "Diffuse.png": "ad754efaf0a875db1208617d042fcd9c0fe96a5d531a7d0bf6dc9c3d923be647",
+          "nor_gl.png": "f4b162af73f302e7c57c35275aa78c3271a8f6464b8e0dba6fb111c257e292cf",
+          "plain.json": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+          "weighted.json": "a6f9ef1fe76209128151ed59dd52f1e3f6c63b8000745053f2292d5ea0c69ea0"
+        }
+      },
+      "arms": {
+        "mid": {
+          "bytes": 8411364,
+          "sha256": "8f43d999122b51df7436df552424fb19760e1cb7de607ad2d3d1a7c3fd161a16",
+          "steps": 16000,
+          "seconds": 10.161235300001863,
+          "decode_process_s": 5.012665000002016,
+          "vk_ms": 3.665,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "4bcf71a97b1206c3ca19c043aee9b58a9a5a32b009e0ff6728b2869b12347c97",
+            "Diffuse.png": "0ef0592771dc8109086bee542fdaca18ebd94ee9203a6e9c796146043ea123de",
+            "nor_gl.png": "1911968856723186427d342abf387d66948f1eeb086bb80f1854995bd99ef550"
+          }
+        },
+        "weighted": {
+          "bytes": 8411364,
+          "sha256": "7bc52dffb473a016d402950a47c2176852a0f1b8b2ef6803afabd2c4bdbf5b28",
+          "steps": 16000,
+          "seconds": 11.560182900000655,
+          "decode_process_s": 6.041866499996104,
+          "vk_ms": 8.401,
+          "rate": 3.75,
+          "decoded": {
+            "arm.png": "2c8fd3f97becc855386ffb1a29ca1ed7c98ec8843ad54dfc57e935af983e7413",
+            "Diffuse.png": "25cdcce8257cb3055997aca01e44044c6816e5dca351a893bb73ec74c7dec9d4",
+            "nor_gl.png": "b2e6739ae77eeb7e80404c2c88ac665fd1ad5f4c57761b126ff0e832227a94ad"
+          }
+        },
+        "low": {
+          "bytes": 5614876,
+          "sha256": "171089dbce16de4baf8ea34c6fd15bf248cdc5905c58359ec1e9780fea8fa6c4",
+          "steps": 16000,
+          "seconds": 10.620119799998065,
+          "decode_process_s": 4.965165000001434,
+          "vk_ms": 3.665,
+          "rate": 2.5,
+          "decoded": {
+            "arm.png": "d01d16b2785d89fcf6498ea4e04d68316ef8d392184e9066776e5eebe5f941c8",
+            "Diffuse.png": "5ed165cc6668480ac9b5bed65e34c78a9f7494eda5e8e875d470f15fc5219d42",
+            "nor_gl.png": "d69019a4853009c9bc434bb2cd7591d653ef85918f40aeb5c7e719cbb540d831"
+          }
+        },
+        "high": {
+          "bytes": 11207876,
+          "sha256": "921106d3fe7f80240d1c3773b56183278ddfb3e84d2d6ecb4b16d8c15105461b",
+          "steps": 16000,
+          "seconds": 20.69205189999775,
+          "decode_process_s": 4.761758499997086,
+          "vk_ms": 3.872,
+          "rate": 5.0,
+          "decoded": {
+            "arm.png": "b5dffff8554d4d48404ca945688d01eeee953ab209257d8f4b72b159c979b9e9",
+            "Diffuse.png": "4e324a011404a91d96ef501a572a081efbe409962be394a95eb0ea9382fa7ec3",
+            "nor_gl.png": "58bd73f20d74dc8180ce247cd162f80d5d79f9166c4dff034a8562e8b225d5e2"
+          }
+        }
+      }
+    }
+  },
+  "cap": 16822728,
+  "plans": {
+    "stock": {
+      "bytes": 16822728,
+      "choices": {
+        "brick_moss_001": "mid",
+        "brick_floor_003": "mid"
+      }
+    },
+    "sensitivity": {
+      "bytes": 16822728,
+      "choices": {
+        "brick_moss_001": "weighted",
+        "brick_floor_003": "weighted"
+      }
+    },
+    "pair": {
+      "bytes": 16822728,
+      "choices": {
+        "brick_moss_001": "weighted",
+        "brick_floor_003": "weighted"
+      }
+    },
+    "rates": {
+      "bytes": 16822728,
+      "choices": {
+        "brick_moss_001": "mid",
+        "brick_floor_003": "mid"
+      }
+    },
+    "combined": {
+      "bytes": 16822728,
+      "choices": {
+        "brick_moss_001": "weighted",
+        "brick_floor_003": "weighted"
+      }
+    },
+    "compact": {
+      "bytes": 16822728,
+      "choices": {
+        "brick_moss_001": "weighted",
+        "brick_floor_003": "weighted"
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "group": "poly1k",
+    "material": "aerial_rocks_02",
+    "arm": "mid",
+    "seed": 2026,
+    "steps": 100000,
+    "bytes": 546940,
+    "sha256": "e5e58ae88685c4503b3a201016e83df599fdd313abe1c368a325c7bc88aa9ef3",
+    "seconds": 34.2164788999944,
+    "manifest": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+    "decoded": {
+      "arm.png": "507ee4fee07af28e3e2e35435ece2a35413bd6a121f1cc3906799e5ed5c3b0b3",
+      "Diffuse.png": "83a33b14b9088608b6be399c4c9c401dd1a9460a32c71a0839340a937cbe15ad",
+      "nor_gl.png": "9d9075ad927bc588d982e5414c8f6f408d41a83f05df1635f9f7f1dbc5ca69b7"
+    }
+  },
+  {
+    "group": "poly1k",
+    "material": "aerial_rocks_02",
+    "arm": "weighted",
+    "seed": 2026,
+    "steps": 100000,
+    "bytes": 546940,
+    "sha256": "f651a8b65386db04c98eae0c04b720a5711f879549d590b46257effa19a76404",
+    "seconds": 39.28822170000058,
+    "manifest": "b056e6690629eec9da961e57811e132c18bc695e2b18b121cd2577d205e0433f",
+    "decoded": {
+      "arm.png": "dbced37cd969e8a769231a324130e9b155e5870cba263ba3085c1f9816808254",
+      "Diffuse.png": "cae8bfb4134d54d27c247c975be66552de3c2a700f9dfb2c4ff43c94da4d11d3",
+      "nor_gl.png": "9edb78b9d22ecea22b355e29731a1a2665f4d7e4f6c25b5a04e397462137c6c6"
+    }
+  },
+  {
+    "group": "ambient2k",
+    "material": "MetalPlates013",
+    "arm": "mid",
+    "seed": 2026,
+    "steps": 100000,
+    "bytes": 2119900,
+    "sha256": "2ad1fcf2954af09b96c983b8d33eb2ea3b7c6c25b2e25f5d3bb0cd991093881c",
+    "seconds": 45.858997300005285,
+    "manifest": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+    "decoded": {
+      "arm.png": "4d5ec21c3f2b32ca21e7f0e71ee0fbe62ac829a8f0e8592d97037fd569416499",
+      "Diffuse.png": "eb8230da4aeb8c166e7bddce8825ae9350c21ce037ab7e4527e6c01d94335898",
+      "nor_gl.png": "645ee0649a014f50345d5d395e1b0c629ba262c9bc84f23821f8c914b8904537"
+    }
+  },
+  {
+    "group": "ambient2k",
+    "material": "MetalPlates013",
+    "arm": "weighted",
+    "seed": 2026,
+    "steps": 100000,
+    "bytes": 2119900,
+    "sha256": "d04df63176e9fa8f8caa29f95ce13787bedd823ce923b885ed3b52714df76a2b",
+    "seconds": 45.60312479999993,
+    "manifest": "d259755fbfe3b3fecee891f95a474fb185cd172c9ff8c5e1a82275f84bd1fa79",
+    "decoded": {
+      "arm.png": "2a9b4f001a1f1aa80c8cf8154e953e05c1d90e2fc5f245e394406e61166d37ad",
+      "Diffuse.png": "195bd62d3d1f6acc7ec1523abd165b9f2b4e26821d49a8af3f0a27bbdc80be8a",
+      "nor_gl.png": "76ab8f6026eec68047b590fda8bac9cd05423d68495e330e20a34327eceb6542"
+    }
+  },
+  {
+    "group": "poly4k",
+    "material": "brick_floor_003",
+    "arm": "mid",
+    "seed": 2026,
+    "steps": 100000,
+    "bytes": 8411364,
+    "sha256": "de69776875b5b668c6507479a45dccb9dbb24a9be95cbc4692cb073eeec29ad7",
+    "seconds": 55.51516309999715,
+    "manifest": "e9231506bdc4efc5ae1d19b56076c85801870f013371f94ecd55cffb0ba83e35",
+    "decoded": {
+      "arm.png": "71f846cd869e1c46f28d5e0da2a0ada1af520558f2ccbd344d805a3aff8b3365",
+      "Diffuse.png": "ec1ccacbef2d58668100e959b1ca196c844316103025ac83dfb188957e1cde04",
+      "nor_gl.png": "4c57bb63594ee3929145c25edd1d646cd1f31a3461bc71f2ec0c9f85eed3f8c7"
+    }
+  },
+  {
+    "group": "poly4k",
+    "material": "brick_floor_003",
+    "arm": "weighted",
+    "seed": 2026,
+    "steps": 100000,
+    "bytes": 8411364,
+    "sha256": "fd57c4855e9cbda6964e5b35397623f91bca698b7174e129200f1f7ad25a901e",
+    "seconds": 56.05069110000477,
+    "manifest": "a6f9ef1fe76209128151ed59dd52f1e3f6c63b8000745053f2292d5ea0c69ea0",
+    "decoded": {
+      "arm.png": "4c4cded175213a2963f01144f08bb941869942493f361c42ab7090be7be04349",
+      "Diffuse.png": "f30038315bde25fb738a51b1f532416b1b44421bf555e30e8eba6795f7dbdbdf",
+      "nor_gl.png": "6d4b2c4bd9c79932adbbd1b3735b97017b814355ef35717f95a88f54fe7d442c"
+    }
+  }
+]
