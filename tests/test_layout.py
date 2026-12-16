@@ -1,9 +1,31 @@
 import unittest
+from pathlib import Path
 
+from src.allocation import select_for_memory
+from scripts.report_layout import aggregate, choice_stats
 from viewer.wall import layout
 
 
 class LayoutTests(unittest.TestCase):
+    def test_memory_budget(self):
+        best = dict(color=128,xy=128,arm=128,bytes=49152,mse=.01)
+        alt = dict(color=192,xy=112,arm=32,bytes=50432,mse=.0105)
+        costs = {('bc7',128):4,('bc5',128):4,('bc7',192):6,('bc5',112):3,('bc7',32):1}
+        options = [alt,best,dict(alt,bytes=50464,mse=.009)]
+        self.assertEqual(select_for_memory(options,costs),(best,alt,12,10))
+        self.assertEqual(select_for_memory(options,costs,.20)[1],best)
+        with self.assertRaises(ValueError):
+            select_for_memory(options,costs,-1)
+
+    def test_archived_run(self):
+        folder = Path(__file__).resolve().parents[1]/'research/2j/measurements'
+        mem,gpu = aggregate(folder)
+        stats,picks = choice_stats(folder,mem)
+        self.assertEqual((len(mem),len(gpu),len(picks)),(8,24,36))
+        self.assertEqual(stats['changed'],23)
+        self.assertAlmostEqual(stats['savings'],.078175896)
+        self.assertEqual(stats['plane_over']+stats['sphere_over'],53)
+
     def test_interleaved_and_repeated(self):
         images = [(0x8E8C,8,bytes(64)),(0x8DBD,8,bytes(64)),(0x8E8C,4,bytes(16)),
                   (0x8E8C,8,bytes(64)),(0x83F0,8,bytes(32))]

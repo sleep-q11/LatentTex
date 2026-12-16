@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**2J · 纹理布局与显存**　[打开 36 套材质的交互报告](outputs/runs/layout36/index.html)，比较分组前后的显存和绘制耗时，查看按本机分配成本改选尺寸的画质损失。[研究记录与复跑步骤](research/2j/README.md) 包含原始数据和结论边界。
+
 **2I · 离线材质选型**　[打开 12 套新材质的交互对照](outputs/runs/views12_clean/index.html)，查看单张与八张预览的选择差异。[研究报告](research/2i/README.md) 记录了未见视图的画质、部署开销、实验异常和复跑方法。
 
 **36 套材质对照**　打开[离线交互报告](outputs/runs/allocation36/index.html)，逐套比较优化 BC、全神经 Auto 与混合解码。查看 [2H 研究记录](research/2h/README.md) 中的强基线、GPU 计时、Windows 进程显存和复跑步骤。

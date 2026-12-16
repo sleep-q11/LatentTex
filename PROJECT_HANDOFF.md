@@ -4,7 +4,7 @@
 
 ## 接手入口
 
-最新为 [2I · 离线材质选型](research/2i/README.md)。优先打开[交互页](outputs/runs/views12_clean/index.html)，需要同目录 test 文件夹。2I 新增 12 套验证材质，项目现有 48 套。当前共 45 项测试。上一轮 [2H · 36 套对照](research/2h/README.md) 的[单文件交互页](outputs/runs/allocation36/index.html)仍可用。
+最新为 [2J · 纹理布局与离线尺寸选择](research/2j/README.md)，打开[单文件交互页](outputs/runs/layout36/index.html)查看结果。2J 复用 2H 的 36 套，项目共 48 套、50 项测试。[2I 的 12 套验证](outputs/runs/views12_clean/index.html)需要同目录 test 文件夹。[2H · 36 套对照](research/2h/README.md) 的[交互页](outputs/runs/allocation36/index.html)仍可用。
 
 1. 先运行 `git status -sb`、`git log -5 --oneline`，核查 `nvidia-smi` 和本地 .venv。最近实测 Windows、RTX 4060 Laptop 8 GB、621.01、Python 3.11、PyTorch 2.11.0+cu128。使用 uv 项目环境和 uv.lock，不修改系统或其他项目。工作区有忽略文件，复跑另选新输出目录。
 2. [README](README.md) 汇总入口。[第一阶段](PHASE1.md) 与 [RGB 实验](RGB_STUDY.md) 研究通用编码器。[第二阶段](PHASE2.md) 针对单个 PBR 材质优化特征网格和小型 MLP。两者评测口径不同。
@@ -17,7 +17,7 @@
 - 2G 的 12 套已经用于验证。若据此修改选择器，下一轮需保留新验证数据。不要将同一材质的视角、种子或切块视为独立资产。
 - 2H 已完成传统分辨率分配、多材质 GPU 计时和 DXGI 显存测量。主方案 072fc1b，传统枚举 3577a0d，多材质 cf3604b，混合探索 77ecba3。优化 BC 将 Auto 平面领先幅度缩小到 0.014 dB。混合只给 3/36 套启用神经解码，1080p 材质绘制比 Auto 快，但球面质量下降。两个假设都未全面成立。
 - 2I 在 30b7454 冻结选择后测试。单张和八张命中 9/12、10/12，平均损失差 0.028 dB，区间跨零，未改默认。只使用 views12_clean 的有效结果，旧 views12 的传统搜索因灯光参数异常作废。选型应离线执行，运行时按既定格式解码。当前 48 套都已看过，新的选择策略需要新验证集。
-- 推荐 2J 先查文献，控制纹理资源的分配方式，检验按尺寸分组的 BC 数组能否消除显存差距。先固定字节、画质、显存、时间四项评价和相同着色条件，再考虑 MipMap。
+- 2J 在 468ba56 固定协议，1eba088 验证同尺寸纹理分组。优化 BC 与 Auto 显存差距缩小 31.20%，主要由 Auto 增大造成，保留独立布局。33cbb0a 按本机显存成本离线改选 BC 尺寸，节省 7.82%，最坏视图损失 1.96 dB。后续建议先对照多视图约束能否降低最差损失，再评估加入 MipMap 后的收益。新策略需另做独立验证。
 
 ## 协作约定
 

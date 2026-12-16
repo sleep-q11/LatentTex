@@ -1,0 +1,19 @@
+{
+  "git": "1eba088dc4050bd7e80b9bb443885d0a517632fb",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "driver": "4.5.0 NVIDIA 621.01",
+  "limit": 2048,
+  "time_seed": 2026,
+  "seed": 43,
+  "warm_s": 1.5,
+  "rounds": 60,
+  "repeats": 4,
+  "source": "b1dae3179bbbf4ccd9cab0afe8b7ddcaa80dc9c75b7ff1af3d6e596cc734eecc",
+  "scripts": {
+    "bench_layout.py": "c28bf84be95916136892168aec3761e453fb19ad0c6eb7738a12cc2c01cd9aba",
+    "bench_wall.py": "d705938798276659445c278ab9973ab2acd37376bc3d0ad74d4f54603c354117",
+    "wall.py": "ba4982ba5a9b71993e638a240c7bef56ad9136b5af64b551c6685e12d788f694",
+    "material.frag": "b264a0188ecf343e7885fd2459b93a9395d82fe724c59a2d8a27ce6bf8b2aeef",
+    "dxgi.py": "ed381c4a5f1cbbae1916361fc3eaeb9742482eb5ca91187b6019ae755fb22902"
+  }
+}

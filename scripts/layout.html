@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentTex 2J · 纹理如何占用显存</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:36px 5%;max-width:1250px;background:#f5f5f0;color:#182f34;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font:bold 13px monospace;letter-spacing:1px;color:#276366}
+h1{font-size:clamp(26px,4vw,42px);margin:20px 0 6px;letter-spacing:-1px}
+h2{margin:0;font-size:20px}p{margin:8px 0 16px;color:#465c60}
+section{background:white;border:1px solid #dde3df;border-radius:12px;padding:22px;margin:18px 0}
+select{padding:6px 12px;border-radius:6px;color:inherit;background:white;border:1px solid #bccbc8}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:7px 10px;border-bottom:1px solid #e9eeeb}th{font-size:13px;color:#526668}
+td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f7}
+.bar{width:26%;min-width:135px}i{display:block;height:8px;border-radius:3px;background:#197878;margin:4px 0}
+i+i{background:#7870ac}b{color:#197878}em{color:#675c9e;font-weight:bold;font-style:normal}
+.hot{color:#b04521;font-weight:bold}.chart{display:flex;gap:8px;min-width:620px}
+.item{flex:1;text-align:center;font:13px monospace}.item div{height:135px;display:flex;align-items:end;justify-content:center;gap:2px;margin:6px auto;border-bottom:1px solid #bbb}
+.item span{width:25%;display:block}small{color:#53696c}summary{cursor:pointer;font-weight:bold;margin-bottom:8px}
+</style>
+<header><span>LATENTTEX　 /　 2J</span><span>RTX 4060 LAPTOP　 ·　 621.01　 ·　 LOD 0</span></header>
+<h1>纹理合并后，显存省了多少？</h1>
+<p>36 套材质 · 6 × 6 满屏绘制 · 两轮独立进程采样 · 576 次画面核对，像素差异均为零</p>
+<section>
+<div class="line"><h2>01　相同纹理，改变布局</h2><select id="res" aria-label="绘制分辨率"><option>720</option><option selected>1080</option><option>1440</option></select></div>
+<p id="gap"></p>
+<div class="scroll"><table><thead><tr><th>编码方案</th><th>纹理对象</th><th class="bar">平均显存增量</th><th>MiB / 组</th><th>GPU 中位数 ms</th><th>P95 ms</th></tr></thead><tbody id="main"></tbody></table></div>
+<small>所有数对均为 <b>独立纹理</b> → <em>纹理数组</em>。显存取 DXGI 本地用量第 33 组与第 1 组的差除以 32。计时限于材质绘制。</small>
+</section>
+<section><h2>02　贴图边长与实际分配</h2>
+<p>每组 512 张 BC7 方图。上方数字为每张<b>独立纹理</b>的平均分配量（KiB），下方为边长（px）。灰色为块数据，<em>紫色为数组</em>。</p>
+<div class="scroll"><div class="chart" id="chart"></div></div></section>
+<section><div class="line"><h2>03　按本机显存成本改选 BC 尺寸</h2><select id="sort" aria-label="材质排序"><option value="max">最大损失优先</option><option value="saving">预测节省优先</option><option value="name">材质名称</option></select></div>
+<p id="result"></p>
+<div class="scroll"><table><thead><tr><th>材质</th><th>颜色 / 法线 / ARM 边长</th><th>预测省 KiB</th><th>预览 dB</th><th>平面均值</th><th>球面均值</th><th>最差视图</th></tr></thead><tbody id="assets"></tbody></table></div>
+<small>损失 = 原方案 PSNR − 改选后 PSNR。橙色表示超过 0.25 dB。预览参与选型，其余 7 个视图只做复核。单材质显存预测来自尺寸标定，整组节省比例采用实际测量。</small>
+</section>
+<script>
+const data=/*DATA*/, el=id=>document.getElementById(id), f=(x,n=3)=>Number(x).toFixed(n), pct=x=>f(x*100,2)+'%';
+const pair=(a,k,n)=>a.map(r=>f(r[k],n)).join(' → ');
+const labels={adaptive:'优化 BC',auto:'全神经 Auto',hybrid:'混合',bc128:'统一 BC 128'};
+el('gap').textContent='优化 BC 与 Auto 的差距从 '+f(data.old)+' 缩至 '+f(data.new)+' MiB，缩小 '+pct(data.reduction)+'。预设目标为 50%。';
+function draw(){
+ el('main').innerHTML=Object.entries(labels).map(([k,title])=>{
+ const a=data.mem.filter(r=>r.label.startsWith(k+'_')), t=data.gpu.filter(r=>r.label.startsWith(k+'_')&&r.height==el('res').value);
+ return '<tr><td>'+title+'</td><td>'+pair(a,'objects',0)+'</td><td class="bar">'+a.map(r=>'<i style="width:'+r.mib/2.5*100+'%"></i>').join('')+'</td><td>'+pair(a,'mib',4)+'</td><td>'+pair(t,'median',4)+'</td><td>'+pair(t,'p95',4)+'</td></tr>';
+ }).join('');
+}
+el('res').onchange=draw;draw();
+const c=data.choice;
+el('result').textContent='改选 '+c.changed+' / 36 套，整组显存下降 '+pct(c.savings)+'。平面与球面平均损失分别为 '+f(c.plane)+' 和 '+f(c.sphere)+' dB。额外视图中有 '+(c.plane_over+c.sphere_over)+' / 252 个超出预览容差。';
+const heights=data.sizes.map(r=>+r.per_map),scale=Math.max(...heights);
+el('chart').innerHTML=data.sizes.filter(r=>r.layout==='single').map(r=>{
+ const i=data.sizes.find(t=>t.width===r.width&&t.layout==='array');
+ return '<div class="item">'+r.per_map/1024+'<div>'+[r.raw,r.per_map,i.per_map].map((v,j)=>'<span title="'+f(v/1024,2)+' KiB" style="height:'+v/scale*100+'%;background:'+['#b9c6ca','#197878','#7870ac'][j]+'"></span>').join('')+'</div>'+r.width+'</div>';
+}).join('');
+const worst=r=>Math.max(r.plane_max,r.sphere_max), saving=r=>(r.predicted_old-r.predicted_new)/1024;
+function list(){
+ const mode=el('sort').value;
+ el('assets').innerHTML=data.picks.slice().sort((a,b)=>mode==='name'?a.material.localeCompare(b.material):mode==='max'?worst(b)-worst(a):saving(b)-saving(a)).map(r=>
+ '<tr><td>'+r.material+'</td><td>'+r.old+(+r.changed?' → '+[r.color,r.xy,r.arm].join('x'):'')+'</td><td>'+saving(r)+'</td>'+[r.loss_db,r.plane,r.sphere,worst(r)].map(x=>'<td class="'+(x>.25?'hot':'')+'">'+f(x)+'</td>').join('')+'</tr>').join('');
+}
+el('sort').onchange=list;list();
+</script></html>
