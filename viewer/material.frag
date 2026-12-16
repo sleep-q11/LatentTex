@@ -10,6 +10,12 @@ layout(std430,binding=1) readonly buffer Weights { Head heads[]; };
 #define tail heads[asset].b
 #define bias heads[asset].c
 #endif
+#ifdef LAYERED
+layout(std430,binding=0) readonly buffer Images { uvec4 entry[]; };
+#define arrayMap(i) sampler2DArray(entry[i].xy)
+#define arrayUV(i,uv) vec3(uv,float(entry[i].z))
+#define codes usampler2DArray(entry[asset].xy)
+#else
 layout(std430,binding=0) readonly buffer Images { uvec2 handles[]; };
 #ifdef BCF
 #define features0 sampler2D(handles[2*asset])
@@ -20,6 +26,7 @@ layout(std430,binding=0) readonly buffer Images { uvec2 handles[]; };
 #define bcColor sampler2D(handles[3*asset])
 #define bcXY sampler2D(handles[3*asset+1])
 #define bcArm sampler2D(handles[3*asset+2])
+#endif
 #endif
 uniform int channel;
 uniform float lightAngle, exposure;
@@ -67,8 +74,13 @@ float bilinear(uvec4 a,vec2 t) {
 }
 Surface neural(vec2 uv) {
 #ifdef BCF
+#ifdef LAYERED
+    vec3 a=textureLod(arrayMap(2*asset),arrayUV(2*asset,uv),0.).rgb;
+    vec3 b=textureLod(arrayMap(2*asset+1),arrayUV(2*asset+1,uv),0.).rgb;
+#else
     vec3 a=textureLod(features0,uv,0.).rgb;
     vec3 b=textureLod(features1,uv,0.).rgb;
+#endif
     float z[6]=float[6](a.x,a.y,a.z,b.x,b.y,b.z);
 #else
     int side=textureSize(codes,0).x;
@@ -80,7 +92,11 @@ Surface neural(vec2 uv) {
     for(int i=0;i<3;++i) {
 #ifdef GATHER
         // Gather at the footprint center to avoid rounding across texel boundaries.
-        uvec4 b=textureGather(codes,vec3((vec2(q)+1.)/float(side),float(i))).wzxy;
+        float slice=float(i);
+#ifdef LAYERED
+        slice+=float(entry[asset].z);
+#endif
+        uvec4 b=textureGather(codes,vec3((vec2(q)+1.)/float(side),slice)).wzxy;
 #else
         uvec4 b=uvec4(fetch(q,i,side),fetch(q+ivec2(1,0),i,side),
                        fetch(q+ivec2(0,1),i,side),fetch(q+ivec2(1),i,side));
@@ -149,9 +165,16 @@ Surface candidate(vec2 uv) {
 #ifndef MULTI
     if(!useBC) return neural(uv);
 #endif
+#ifdef LAYERED
+    vec2 xy=2.*texture(arrayMap(3*asset+1),arrayUV(3*asset+1,uv)).rg-1.;
+    vec3 color=texture(arrayMap(3*asset),arrayUV(3*asset,uv)).rgb;
+    vec3 arm=texture(arrayMap(3*asset+2),arrayUV(3*asset+2,uv)).rgb;
+#else
     vec2 xy=2.*texture(bcXY,uv).rg-1.;
+    vec3 color=texture(bcColor,uv).rgb, arm=texture(bcArm,uv).rgb;
+#endif
     float z=sqrt(max(0.,1.-dot(xy,xy)));
-    return Surface(texture(bcColor,uv).rgb,safeNormal(vec3(xy,z)),texture(bcArm,uv).rgb);
+    return Surface(color,safeNormal(vec3(xy,z)),arm);
 #endif
 }
 

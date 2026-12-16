@@ -84,12 +84,34 @@ def prepare_packages(items):
     return groups
 
 
+def layout(images, layered, limit):
+    """Return ordered buckets and a (bucket, first layer) entry per original map."""
+    buckets, lookup, slots = [], {}, []
+    for fmt,w,data in images:
+        layers = 1 if fmt else 3
+        size = w*w*layers//(2 if fmt==0x83F0 else 1)
+        if w<=0 or w%4 or len(data)!=size or layers>limit:
+            raise ValueError('Invalid texture payload or layer limit')
+        key = (fmt,w)
+        index = lookup.get(key)
+        if not layered or index is None or (len(buckets[index][2])+1)*layers>limit:
+            index = len(buckets)
+            lookup[key] = index
+            buckets.append((fmt,w,[]))
+        parts = buckets[index][2]
+        slots.append((index,len(parts)*layers))
+        parts.append(data)
+    return buckets,slots
+
+
 class Batch:
-    def __init__(self,ctx,family,items,program=None):
+    def __init__(self,ctx,family,items,program=None,layered=False):
         variants = {'bc':'#define TRADITIONAL','bcf':'#define BCF\n#define VECTOR',
                     'qat4':'#define GATHER\n#define FOUR\n#define FUSED\n#define VECTOR'}
         frag = Path(__file__).with_name('material.frag').read_text().split('\n',1)[1]
         header = '#version 450\n#extension GL_ARB_bindless_texture : require\n#define MULTI\n'
+        if layered:
+            header += '#define LAYERED\n'
         self.owner = program is None
         self.p = program or ctx.program(vertex_shader=VERTEX,fragment_shader=header+variants[family]+'\n'+frag)
         self.p['lightAngle'] = .45
@@ -104,31 +126,38 @@ class Batch:
         handle = extension('glGetTextureHandleARB',ct.c_uint64,ct.c_uint)
         resident = extension('glMakeTextureHandleResidentARB',None,ct.c_uint64)
         self.evict = extension('glMakeTextureHandleNonResidentARB',None,ct.c_uint64)
-        for _,images,_ in items:
-            for fmt,w,data in images:
-                if fmt:
-                    if w%4 or len(data)!=(w*w//2 if fmt==0x83F0 else w*w):
-                        raise ValueError('Malformed compressed material')
-                    idx = int(GL.glGenTextures(1))
-                    self.textures.append(idx)
-                    target = GL.GL_TEXTURE_2D
-                    GL.glBindTexture(target,idx)
-                    GL.glTexParameteri(target,GL.GL_TEXTURE_MIN_FILTER,GL.GL_LINEAR)
-                    GL.glCompressedTexImage2D(target,0,fmt,w,w,0,data)
-                    if int(GL.glGetTexLevelParameteriv(target,0,GL.GL_TEXTURE_COMPRESSED_IMAGE_SIZE))!=len(data):
-                        raise ValueError('BCn upload length')
+        maps = (img for _,images,_ in items for img in images)
+        buckets,slots = layout(maps,layered,ctx.info['GL_MAX_ARRAY_TEXTURE_LAYERS'])
+        self.buckets = []
+        for fmt,w,parts in buckets:
+            data = b''.join(parts)
+            self.buckets.append((fmt,w,len(parts),len(data)))
+            if fmt:
+                idx = int(GL.glGenTextures(1))
+                self.textures.append(idx)
+                target = GL.GL_TEXTURE_2D_ARRAY if layered else GL.GL_TEXTURE_2D
+                GL.glBindTexture(target,idx)
+                GL.glTexParameteri(target,GL.GL_TEXTURE_MIN_FILTER,GL.GL_LINEAR)
+                if layered:
+                    GL.glCompressedTexImage3D(target,0,fmt,w,w,len(parts),0,data)
                 else:
-                    arr = ctx.texture_array((w,w,3),1,data,dtype='u1')
-                    arr.filter = (gl.NEAREST,gl.NEAREST)
-                    self.arrays.append(arr)
-                    idx = arr.glo
-                h = handle(idx)
-                if not h:
-                    raise RuntimeError('Invalid texture handle')
-                resident(h)
-                self.handles.append(h)
-                self.bytes += len(data)
-        self.table = ctx.buffer(np.array(self.handles,dtype='u8'))
+                    GL.glCompressedTexImage2D(target,0,fmt,w,w,0,data)
+                if int(GL.glGetTexLevelParameteriv(target,0,GL.GL_TEXTURE_COMPRESSED_IMAGE_SIZE))!=len(data):
+                    raise ValueError('BCn upload length')
+            else:
+                arr = ctx.texture_array((w,w,3*len(parts)),1,data,dtype='u1')
+                arr.filter = (gl.NEAREST,gl.NEAREST)
+                self.arrays.append(arr)
+                idx = arr.glo
+            h = handle(idx)
+            if not h:
+                raise RuntimeError('Invalid texture handle')
+            resident(h)
+            self.handles.append(h)
+            self.bytes += len(data)
+        # Each std430 uvec4 holds a bindless handle, a base layer and one padding word.
+        entries = [(self.handles[i],z) for i,z in slots] if layered else self.handles
+        self.table = ctx.buffer(np.array(entries,dtype='<u8'))
         self.heads = None if family=='bc' else ctx.buffer(np.stack([x[2] for x in items]))
         self.bytes += self.table.size + self.commands.size + (self.heads.size if self.heads else 0)
         if ctx.error!='GL_NO_ERROR':
@@ -153,8 +182,11 @@ class Batch:
 
 
 class Wall:
-    def __init__(self, ctx, groups, share=None):
-        self.batches = [Batch(ctx,k,v,share.batches[i].p if share else None)
+    def __init__(self, ctx, groups, share=None, *, layered=False):
+        if share and (share.layered!=layered or share.families!=tuple(groups)):
+            raise ValueError('Cannot share incompatible programs')
+        self.layered, self.families = layered, tuple(groups)
+        self.batches = [Batch(ctx,k,v,share.batches[i].p if share else None,layered)
                         for i,(k,v) in enumerate(groups.items())]
         self.bytes = sum(b.bytes for b in self.batches)
 

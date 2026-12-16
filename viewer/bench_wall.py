@@ -83,7 +83,7 @@ def measure(ctx, scenes, size):
     return rows
 
 
-def memory(out,method,groups=None):
+def memory(out,method,groups=None,*,layered=False):
     ctx = gl.create_standalone_context(require=450)
     meter = Memory(ctx.info['GL_RENDERER'])
     if groups is None:
@@ -93,7 +93,7 @@ def memory(out,method,groups=None):
     walls,rows = [],[]
     for count in range(34):
         if count:
-            s = Wall(ctx,groups,walls[0] if walls else None)
+            s = Wall(ctx,groups,walls[0] if walls else None,layered=layered)
             walls.append(s)
             s.draw()
         ctx.finish()
