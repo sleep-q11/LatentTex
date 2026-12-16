@@ -47,13 +47,15 @@ def mat(m):
     return np.ascontiguousarray(m.T,'f4').tobytes()
 
 
-def program(ctx,family,film=False):
+def program(ctx,family,film=False,audit_lod=False):
     header = '#version 450\n#extension GL_ARB_bindless_texture : require\n'
     if family in ('fixed','original'):
         frag = '#define '+family.upper()+'\nin vec2 screen;out vec4 result;flat in int asset;\n'
         frag += 'struct Surface { vec3 base; vec3 n; vec3 arm; };\n'
     elif family in ('native','neural','head'):
         frag = '' if family=='native' else '#define NEURAL_TILE\n'
+        if audit_lod:
+            frag += '#define NATIVE_MIPS\n'
         if family=='head':
             frag += '#define NO_GRID\n'
         frag += (HERE/'native.glsl').read_text()

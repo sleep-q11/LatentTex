@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**2M-A · 原生 4K 神经材质**　[启动漫游](LatentTex-4K.cmd) · [交互对照](outputs/runs/bistro/native4k/scene/index.html) · [实验记录](research/2m/README.md)。六槽测试中进程显存节省 104.875 MiB，平均 PSNR 损失 0.759 dB，未达到画质目标。
+
 **2L Film · 日夜街景**　[打开同步对照页](outputs/runs/bistro/film_v2/index.html)，按 4 看日间桌椅，按 3 看门厅反例。双击 [LatentTex-Film.cmd](LatentTex-Film.cmd) 自由探索。查看[六镜头测量与显存口径](research/2l_film/README.md)。
 
 **2L · Bistro 街角咖啡馆**　双击 [LatentTex-Bistro.cmd](LatentTex-Bistro.cmd) 自由漫游。WASD 移动，右键拖动转向，数字键 1–6 切换机位。在[街景对照页](outputs/runs/bistro/street.html)拖动分界线，或查看[新材质测试](outputs/runs/bistro/materials.html)和[实验记录、来源与复跑步骤](research/2l/README.md)。

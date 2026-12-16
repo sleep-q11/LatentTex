@@ -51,10 +51,16 @@ class Camera:
 
 
 class Lab:
-    def __init__(self,ctx,folder,film=False):
+    def __init__(self,ctx,folder,film=False,native=False):
         self.ctx,self.street = ctx,Street(ctx,folder,film)
         self.film = None
         self.labels = ('original','bc_2048','mix_1792','mix_2048','open_1792','open_2048') if film else LABELS
+        self.native = native
+        if native:
+            from viewer.native import LABELS as plans, TITLES as titles, NativeView
+            self.labels,self.titles,self.build = plans,titles,NativeView
+        else:
+            self.build = View
         self.views,self.buffers = {},[]
         self.c = Camera(FILM_CAMERAS if film else CAMERAS)
         self.night = True
@@ -95,14 +101,15 @@ void main(){
         ui.begin('LatentTex',flags=ui.WindowFlags_.no_title_bar|ui.WindowFlags_.no_move|
                  ui.WindowFlags_.no_resize)
         ui.push_font(None,24.)
-        ui.text_colored(MINT,'Bistro   /   Film' if self.street.film else 'Bistro   /   2L')
+        ui.text_colored(MINT,'Bistro   /   4K' if self.native else
+                        ('Bistro   /   Film' if self.street.film else 'Bistro   /   2L'))
         ui.pop_font()
-        ui.text_colored(MUTED,'LATENTTEX     36 MATERIALS')
+        ui.text_colored(MUTED,'LATENTTEX     6 NATIVE 4K' if self.native else 'LATENTTEX     36 MATERIALS')
         ui.spacing()
         ui.push_item_width(-1)
         titles = ['Reference','Optimized BC  2048','Hybrid  1792','Hybrid  2048',
                   'Uncapped  1792','Uncapped  2048'] if self.street.film else TITLES
-        _,self.method = ui.combo('##model',self.method,titles)
+        _,self.method = ui.combo('##model',self.method,list(self.titles) if self.native else titles)
         _,self.mode = ui.combo('##mode',self.mode,MODES)
         if self.mode in (1,2):
             _,self.split = ui.slider_float('##split',self.split,0.,1.,'Split   %.2f')
@@ -116,7 +123,12 @@ void main(){
         ui.pop_item_width()
         ui.separator()
         row = self.rows.get(self.labels[self.method])
-        if row:
+        if self.native:
+            v = self.views.get(self.labels[self.method])
+            if v:
+                ui.text_colored(MINT,f'6 slots    {v.bytes/2**20:.2f} MiB')
+            ui.text_colored(MUTED,'Payload only, not DXGI usage')
+        elif row:
             ui.text_colored(MINT,f"{int(row['neural'])} neural   /   {float(row['repeat']):g} KiB")
             ui.text_colored(MUTED,'Steady material group only')
         else:
@@ -148,14 +160,14 @@ void main(){
             if self.street.film:
                 self.film = Film(self.ctx,size)
         right = self.labels[self.method]
-        left = 'bc_2048' if self.mode==1 else ('original' if self.mode in (2,3) else right)
+        left = self.labels[1] if self.mode==1 else (self.labels[0] if self.mode in (2,3) else right)
         keys = list(dict.fromkeys([right,left]))
         for k in list(self.views):
             if k not in keys:
                 self.views.pop(k).release()
         for k in keys:
             if k not in self.views:
-                self.views[k] = View(self.street,k)
+                self.views[k] = self.build(self.street,k)
         q = self.ctx.query(time=True) if timed else None
         if q:
             q.__enter__()
@@ -191,7 +203,7 @@ void main(){
         self.street.release()
 
 
-def run(folder,smoke,capture,film=False):
+def run(folder,smoke,capture,film=False,native=False):
     if not glfw.init():
         raise RuntimeError('GLFW unavailable')
     try:
@@ -210,7 +222,7 @@ def run(folder,smoke,capture,film=False):
         ui.get_io().set_ini_filename(None)
         style()
         impl = GlfwRenderer(win)
-        lab = Lab(ctx,folder,film)
+        lab = Lab(ctx,folder,film,native)
         last,previous,pressed,frame = glfw.get_time(),None,set(),0
         def key(k):
             return glfw.get_key(win,k)==glfw.PRESS
@@ -284,5 +296,6 @@ if __name__=='__main__':
     p.add_argument('--capture',type=Path)
     p.add_argument('--smoke',action='store_true')
     p.add_argument('--film',action='store_true')
+    p.add_argument('--native',action='store_true')
     args = p.parse_args()
-    run(args.out,args.smoke,args.capture,args.film)
+    run(args.out,args.smoke,args.capture,args.film or args.native,args.native)

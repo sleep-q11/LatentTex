@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentTex · 4K 材质实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#111518;color:#f4efe6;margin:auto;width:min(95%,1320px);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #404847;padding:18px 0;color:#ffcb92;letter-spacing:.12em}
+small,p,footer{color:#afbbbb}h1{font-size:26px;font-weight:500}button,select{background:#232b30;color:inherit;font:inherit;padding:6px 12px;border:1px solid #48504e;border-radius:6px;cursor:pointer}
+button.on{background:#ffcb92;color:#141818}button:hover{border-color:#ffcb92}
+#hero{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:9px;user-select:none}
+img,input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+input{opacity:0;cursor:ew-resize;touch-action:none}#bar{position:absolute;height:100%;width:2px;background:#ffe5b9;box-shadow:0 0 4px black}
+#bar:after{content:"‹ ›";position:absolute;top:48%;left:-17px;border-radius:50%;background:#ffe5b9;color:#111518;width:36px;line-height:36px;text-align:center;font-size:22px}
+#hero span{position:absolute;top:14px;background:#101419e0;border-radius:5px;padding:6px 12px}#l{left:14px}#r{right:14px;color:#98ead5}
+.line{margin:14px 0}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}article{padding:12px;background:#1b2226;border-radius:6px}b{display:block;font-weight:500;font-size:22px;color:#98ead5}b.bad{color:#ffb08b}
+section{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #354146}td:first-child,th:first-child{text-align:left}th{font-weight:400;color:#afbbbb}tr.active{color:#98ead5;background:#192525}
+h2{font-weight:500;font-size:19px}a{color:#ffcb92}footer{padding:12px 0 32px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.zoom{aspect-ratio:1.6;background-size:1200% 1080%;image-rendering:pixelated;border-radius:7px}
+@media(max-width:780px){#stats{grid-template-columns:repeat(2,1fr)}button,select,#hero span{font-size:12px;padding:4px}b{font-size:18px}body{font-size:13px}}
+</style>
+<header><strong>LATENTTEX　/　2M</strong><small>BISTRO　·　6 套原生 4K　·　RTX 4060 Laptop</small></header>
+<div class="line"><h1 id="title"></h1><nav id="shots"></nav></div>
+<div id="hero"><img id="right" alt="神经"><img id="left" alt="常规 BC"><div id="bar"></div><span id="l"></span><span id="r"></span><input type="range" id="slide" aria-label="对照分界" min="0" max="1000" value="500"></div>
+<div class="line"><nav><select id="bc" aria-label="传统方案"></select><select id="method" aria-label="神经方案"></select><button id="ref">左侧看参考</button></nav><small>拖动分界线，双击定位局部，按 1–6 切换机位</small></div>
+<div id="stats"></div><p id="lod"></p>
+<div id="grid"></div><p>局部显示同一块 160 × 100 像素，切换机位后回到中心。参考按钮只改变主图左侧，指标始终比较下拉框选中的两种方案。</p>
+<h2>六镜头均值　<small>画质只计可见测试材质，GPU 为 90 次计时中位数</small></h2>
+<section><table><thead><tr><th>方案</th><th>部署 MiB</th><th>进程 MiB</th><th>PSNR ↑</th><th>SSIM ↑</th><th>FLIP ↓</th><th>GPU ms</th></tr></thead><tbody id="summary"></tbody></table></section>
+<p>部署量包含六套贴图、全部 Mip、权重与绘制表。进程显存是每种方案独立加载、绘制六镜头后的 DXGI 本地用量，两轮反序。漫游分屏会同时装入两套资源。神经方案保留 BC 颜色和法线，五套材质用小网络重建粗糙度与金属度，遮阳棚保持常规 BC。</p>
+<footer>Amazon Lumberyard Bistro · ORCA · CC BY 4.0　<a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">原始场景</a>　<a href="memory.csv">显存</a>　<a href="scores.csv">画质</a>　<a href="gpu.csv">计时</a>　<a href="lod.csv">Mip 采样</a></footer>
+<script>
+const D=/*DATA*/, P=D.plans, $=s=>document.getElementById(s), fmt=(x,n=2)=>x.toFixed(n)
+const names={ref:'参考',bc4k:'常规 BC 4K',bc2k:'常规 BC 2K',bc1k:'常规 BC 1K',neural:'神经 4K + 特征图',head:'神经 4K 无特征图'}
+const titles=['街角','露台','门厅','桌椅','车身','侧街']
+let i=4,ref=false,x=960,y=540
+for(const k of Object.keys(P))$(k.startsWith('bc')?'bc':'method').add(new Option(names[k],k))
+titles.forEach((t,j)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{i=j;x=960;y=540;draw()};$('shots').append(b)})
+function slide(){
+ const v=$('slide').value/10
+ $('bar').style.left=v+'%';$('left').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+ $('l').hidden=v<17;$('r').hidden=v>83
+}
+function zoom(){
+ document.querySelectorAll('.zoom').forEach(e=>e.style.backgroundPosition=(x-80)/17.6+'% '+(y-50)/9.8+'%')
+}
+function draw(){
+ const a=$('bc').value,b=$('method').value,A=P[a],B=P[b],url=k=>i+'_'+k+'.png'
+ $('title').textContent='0'+(i+1)+'　'+titles[i]+' · '+(i%2?'日光':'夜色')
+ Array.from($('shots').children).forEach((e,j)=>e.classList.toggle('on',j===i))
+ $('ref').classList.toggle('on',ref)
+ $('left').src=url(ref?'ref':a);$('right').src=url(b)
+ $('l').textContent=ref?'参考':names[a];$('r').textContent=names[b]
+ function card(t,u,v,unit,s,n=2){
+  return '<article><small>'+t+'</small><b class="'+((v-u)*s<0?'bad':'')+'">'+(v>u?'+':'')+fmt(v-u,n)+' '+unit+'</b>'+fmt(u,n)+' → '+fmt(v,n)+'</article>'
+ }
+ $('stats').innerHTML=card('整场景进程显存',A.total,B.total,'MiB',-1,3)+card('当前镜头 · PSNR',A.views[i].psnr,B.views[i].psnr,'dB',1,3)+card('当前镜头 · FLIP',A.views[i].flip,B.views[i].flip,'',-1,5)+card('当前镜头 · GPU',A.views[i].ms,B.views[i].ms,'ms',-1,3)
+ $('lod').textContent='4K 采样检查　主视图可见测试片元中有 '+fmt(D.top[i])+'% 在常规 BC 4K 下读到最高一级颜色纹理（含三线性混合）。'
+ $('grid').innerHTML=['ref',a,b].map(k=>'<div>'+names[k]+'<div class="zoom" style="background-image:url('+url(k)+')"></div></div>').join('')
+ $('summary').innerHTML=Object.keys(P).map(k=>{const t=P[k],v=t.avg;return '<tr class="'+([a,b].includes(k)?'active':'')+'">'+[names[k],fmt(t.payload),fmt(t.total),fmt(v.psnr,3),fmt(v.ssim,5),fmt(v.flip,5),fmt(v.ms,3)].map(q=>'<td>'+q+'</td>').join('')+'</tr>'}).join('')
+ slide();zoom()
+}
+$('slide').oninput=slide;$('ref').onclick=()=>{ref=!ref;draw()}
+$('bc').onchange=$('method').onchange=draw
+$('hero').ondblclick=e=>{const r=$('hero').getBoundingClientRect();x=Math.max(80,Math.min(1840,Math.round((e.clientX-r.left)*1920/r.width)));y=Math.max(50,Math.min(1030,Math.round((e.clientY-r.top)*1080/r.height)));zoom()}
+document.onkeydown=e=>{if(/^[1-6]$/.test(e.key))$('shots').children[+e.key-1].click()}
+draw()
+</script></html>

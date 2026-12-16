@@ -51,4 +51,10 @@ float side=dot(plane,vec4(world,1.));
 #endif
     }
     result=vec4(rgb*exp2(ev),id);
+#ifdef NATIVE_MIPS
+    if(highlight==2){
+        float lod=textureQueryLod(sampler2D(handles[3*asset]),screen).x;
+        result=vec4(lod,0.,0.,id);
+    }
+#endif
 }
