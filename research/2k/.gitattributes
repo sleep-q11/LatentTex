@@ -1,0 +1,2 @@
+measurements/**/*.csv text eol=lf
+measurements/**/*.json text eol=crlf
