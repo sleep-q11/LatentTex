@@ -24,6 +24,21 @@ def widths(row):
     return tuple(int(row[k]) for k in ('color','xy','arm'))
 
 
+def select_for_memory(rows, costs, tolerance=.25):
+    """Minimize calibrated allocation within a preview PSNR margin."""
+    if not isfinite(tolerance) or tolerance<0:
+        raise ValueError('Expected a nonnegative dB margin')
+    best = select(rows,CAP)
+    if best['mse']<=0:
+        raise ValueError('Degenerate search')
+    limit = best['mse'] * 10**(tolerance/10)
+    def estimate(row):
+        return sum(costs[k,w] for k,w in zip(('bc7','bc5','bc7'),widths(row)))
+    eligible = (r for r in rows if FLOOR<=r['bytes']<=CAP and 0<r['mse']<=limit)
+    choice = min(eligible,key=lambda r:(estimate(r),r['mse'],r['bytes'],widths(r)))
+    return best,choice,estimate(best),estimate(choice)
+
+
 def save_selected(cache, row, folder):
     folder.mkdir(parents=True,exist_ok=False)
     for name,w in zip(MAPS,widths(row)):
