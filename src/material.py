@@ -20,8 +20,9 @@ HEADER = struct.Struct("<4sBHH")
 
 def load_maps(folder, size):
     arrays = []
+    suffix = ".png" if (folder/"Diffuse.png").is_file() else ".jpg"
     for name in ("Diffuse", "nor_gl", "arm"):
-        with Image.open(folder / (name + ".jpg")) as im:
+        with Image.open(folder / (name + suffix)) as im:
             im = im.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
             arrays.append(torch.tensor(np.array(im), dtype=torch.float32) / 255)
     color, normal, arm = arrays
