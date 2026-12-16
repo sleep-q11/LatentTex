@@ -60,21 +60,23 @@ def inputs():
             raise ValueError(file)
 
 
-def pool(folder,root,n):
+def pool(folder,root,n,*,extra=None):
     # Each BC width is compressed once. Reuse the three maps in every triplet.
     target = folder/'pool'/n
     cache = folder/'cache'/n
-    tex = load_maps(DATA/n,256)
-    for w in SIDES:
-        if w==128:
-            shutil.copytree(package(root,n,'bc128'),cache/str(w))
-        else:
-            encode(tex,w,cache/str(w))
+    if extra is None:
+        tex = load_maps(DATA/n,256)
+        for w in SIDES:
+            if w==128:
+                shutil.copytree(package(root,n,'bc128'),cache/str(w))
+            else:
+                encode(tex,w,cache/str(w))
+        extra = (OUT/n/'adaptive',LAYOUT/'selected'/n)
     options = {dims:[cache/str(w)/k for w,k in zip(dims,MAPS)]
                for dims in product(SIDES,repeat=3) if 32768<=sum(w*w for w in dims)<=CAP}
     if len(options)!=70:
         raise ValueError('Unexpected grid')
-    for path in (OUT/n/'adaptive',LAYOUT/'selected'/n):
+    for path in extra:
         parts = [path/k for k in MAPS]
         dims = tuple(isqrt(f.stat().st_size) for f in parts)
         if dims in options and any(digest(a)!=digest(b) for a,b in zip(parts,options[dims])):
@@ -104,9 +106,11 @@ def scene(ctx,path,reference=None):
     return r
 
 
-def preview(folder):
-    inputs()
-    folder.mkdir(parents=True,exist_ok=False)
+def preview(folder,*,panel=None,prepare=None):
+    if panel is None:
+        inputs()
+        folder.mkdir(parents=True,exist_ok=False)
+        panel = list(assets())
     torch.set_num_threads(2)
     ctx = gl.create_standalone_context(require=450)
     masks = [mask_for(v,SIDE) for v in PREVIEW]
@@ -114,11 +118,16 @@ def preview(folder):
     saved = {r['material']:float(r['mse']) for r in read(J/'choice.csv')}
     rows,files = [],{}
     start = perf_counter()
-    for _,root,n,auto in assets():
+    for _,root,n,auto in panel:
         r = scene(ctx,package(root,n,'qat4'),n)
         refs = [np.asarray(render(r,v,ref=True),dtype=np.int16) for v in PREVIEW]
-        selected = 'x'.join(str(isqrt((LAYOUT/'selected'/n/k).stat().st_size)) for k in MAPS)
-        for path,dims in pool(folder,root,n):
+        extra = None
+        local = LAYOUT/'selected'/n
+        if prepare is not None:
+            extra,saved[n] = prepare(folder,r,n,refs[0],bc)
+            local = extra[-1]
+        selected = 'x'.join(str(isqrt((local/k).stat().st_size)) for k in MAPS)
+        for path,dims in pool(folder,root,n,extra=extra):
             key = path.name
             size = sum(f.stat().st_size for f in path.iterdir())
             if not 32768<=size<=CAP:
@@ -145,6 +154,10 @@ def preview(folder):
                              j=int(key==selected),**scores))
             if not dims:
                 s.release()
+        if auto is None:
+            best = max(rows[-2:],key=lambda x:x['p0'])
+            assert best['key'] in NEURAL
+            best['auto'] = 1
         r.release()
         if ctx.error!='GL_NO_ERROR':
             raise RuntimeError(n)

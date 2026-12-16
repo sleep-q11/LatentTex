@@ -16,8 +16,10 @@ from viewer.plan_budget import packages, verify_files, read, csv_out, PLANS
 from viewer.wall import Wall, prepare_packages
 
 
-def evaluate(folder):
-    inputs()
+def evaluate(folder,*,panel=None):
+    if panel is None:
+        inputs()
+        panel = list(assets())
     torch.set_num_threads(2)
     freeze = json.loads((folder/'freeze.json').read_text())
     verify_files(folder,freeze['files'])
@@ -33,7 +35,7 @@ def evaluate(folder):
     dst.mkdir()
     walls,unique,checks = {},defaultdict(dict),[]
     expected = {}
-    names = [n for _,_,n,_ in assets()]
+    names = [n for _,_,n,_ in panel]
     for label,path in plans.items():
         items = list(packages(path))
         if [p.parent.name for _,_,p in items]!=names:
@@ -63,7 +65,7 @@ def evaluate(folder):
         w.release()
     rows = []
     masks = [mask_for(v,SIDE) for v in TEST]
-    for _,root,n,_ in assets():
+    for _,root,n,_ in panel:
         (dst/n).mkdir()
         r = scene(ctx,package(root,n,'qat4'),n)
         refs = [render(r,v,ref=True) for v in TEST]
