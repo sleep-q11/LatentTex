@@ -6,9 +6,22 @@ from PIL import Image
 
 from scripts.studio_job import ARMS, inputs, save, scores, validate
 from viewer.studio_preview import Preview
+from viewer.studio_channels import decompose
 
 
 class StudioTest(unittest.TestCase):
+    def test_channel_order_and_weights(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            colors = [(1, 2, 3), (4, 5, 250), (6, 7, 8)]
+            for path, color in zip(inputs(d), colors):
+                Image.new("RGB", (16, 16), color).save(path)
+            rows = decompose(d, [i / 4 for i in range(1, 9)])
+            self.assertEqual([im.getpixel((0, 0)) for im, _ in rows], colors)
+            self.assertEqual([(im.mode, im.getpixel((0, 0)), value)
+                              for _, channels in rows for im, value in channels],
+                             [("L", i, i / 4) for i in range(1, 9)])
+
     def test_shapes_and_scores(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)

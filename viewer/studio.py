@@ -12,6 +12,7 @@ from PIL import Image, ImageTk
 
 from scripts.studio_job import ARMS, JOBS, NAMES, OUT, SAMPLES, inputs, report, validate
 from viewer.studio_preview import Preview
+from viewer.studio_channels import board, decompose
 
 BG, PANEL, BUTTON = "#11151c", "#1b212b", "#2a3341"
 WHITE, GRAY, GREEN = "#edf2fa", "#abb8ca", "#57e2bd"
@@ -56,6 +57,9 @@ class Studio:
         header = row(root, padx=18, pady=11)
         label(header, "LatentTex", 24, GREEN, True, side="left")
         label(header, " Studio", 24, WHITE, True, side="left")
+        self.board_button = button(header, "通道分解", self.toggle_board, True, side="left", padx=18)
+        self.board_export = button(header, "导出分解图 PNG", self.export_board, side="left")
+        self.board_export.pack_forget()
         label(header, "RTXNTC  /  " + self.gl.ctx.info["GL_RENDERER"].split("/")[0],
               13, GRAY, side="right")
         self.status = label(root, "", 13, GREEN, side="bottom", fill="x", padx=18, pady=8)
@@ -84,7 +88,9 @@ class Studio:
         self.run = button(left, "开始 AI 压缩", lambda: self.start(inputs(self.folder)),
                           True, fill="x", pady=8)
 
-        right = tk.Frame(root, bg=PANEL, padx=14, pady=10)
+        body = tk.Frame(root, bg=BG)
+        body.pack(fill="both", expand=True)
+        right = tk.Frame(body, bg=PANEL, padx=14, pady=10)
         right.pack(side="right", fill="y", padx=(0, 12))
         label(right, "渲染质量", 17, WHITE, True, anchor="w")
         label(right, "四视角均值   /   512²   ·   LOD 0", 12, GRAY, anchor="w", pady=3)
@@ -100,7 +106,7 @@ class Studio:
         button(exports, "导出报告", self.export_report, side="left", expand=True, fill="x")
         label(right, "预览使用 SDK 解码贴图", 12, GRAY, anchor="w", pady=4)
 
-        center = tk.Frame(root, bg=BG)
+        center = tk.Frame(body, bg=BG)
         center.pack(fill="both", expand=True, padx=12)
         self.title = label(center, "", 17, WHITE, True, anchor="w", pady=(0, 7))
         top = row(center, pady=(0, 8))
@@ -130,6 +136,10 @@ class Studio:
         self.canvas.bind("<Button-1>", self.press)
         self.canvas.bind("<B1-Motion>", self.drag)
         self.canvas.bind("<MouseWheel>", self.wheel)
+        self.sheet = tk.Label(body, bg=BG, bd=0)
+        self.sheet.bind("<Configure>", self.queue_board)
+        self.board_rows = self.board_timer = None
+        root.bind("6", lambda _: self.toggle_board())
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.bind("<F11>", lambda _: root.attributes("-fullscreen", not root.attributes("-fullscreen")))
         root.bind("<Escape>", lambda _: root.attributes("-fullscreen", False))
@@ -141,6 +151,48 @@ class Studio:
         else:
             self.run.configure(state="disabled")
             self.status.configure(text="没有本地样例，请导入三张贴图")
+
+    def toggle_board(self):
+        if self.board_rows is not None:
+            self.sheet.place_forget()
+            self.board_rows = None
+            self.board_export.pack_forget()
+            self.board_button.configure(text="通道分解")
+            if self.resume_spin:
+                self.toggle()
+        elif hasattr(self, "folder"):
+            self.load_board()
+            self.resume_spin = self.play
+            if self.play:
+                self.toggle()
+            self.board_button.configure(text="返回 3D")
+            self.board_export.pack(side="left")
+            self.sheet.place(x=0, y=0, relwidth=1, relheight=1)
+            self.sheet.lift()
+
+    def load_board(self):
+        self.board_rows = decompose(self.folder, self.data["weights"])
+        self.queue_board()
+
+    def queue_board(self, event=None):
+        if self.board_timer is not None:
+            self.root.after_cancel(self.board_timer)
+        self.board_timer = self.root.after(50, self.draw_board)
+
+    def draw_board(self):
+        self.board_timer = None
+        w, h = self.sheet.winfo_width(), self.sheet.winfo_height()
+        if self.board_rows is None or min(w,h) < 10:
+            return
+        ratio = min(2.1, max(1.2, w/h))
+        image = board(self.board_rows, self.name, self.data["side"], (round(1080*ratio),1080))
+        image.thumbnail((w,h), Image.Resampling.LANCZOS)
+        self.sheet.photo = ImageTk.PhotoImage(image)
+        self.sheet.configure(image=self.sheet.photo)
+
+    def export_board(self):
+        self.save_as(".png", lambda p: board(self.board_rows, self.name,
+                     self.data["side"]).save(p), "channels")
 
     def group(self, parent, key, values, side="left"):
         box = tk.Frame(parent, bg=BG)
@@ -155,6 +207,8 @@ class Studio:
                         fg=BG if getattr(self, key) == i else WHITE)
 
     def change(self, key, value):
+        if self.board_rows is not None:
+            self.toggle_board()
         if key == "mode" and value == 4 and self.arm != 1:
             self.change("arm", 1)
         if key == "arm":
@@ -175,6 +229,8 @@ class Studio:
         data = report(folder)
         self.gl.load(folder, ARMS[self.arm])
         self.folder, self.name, self.data = folder, name, data
+        if self.board_rows is not None:
+            self.load_board()
         for path, b in self.entries.items():
             b.configure(bg="#215349" if folder == path else BUTTON)
         if not self.busy:
@@ -341,11 +397,11 @@ class Studio:
             except Exception as exc:
                 messagebox.showerror("请选择完整的 Studio 结果目录",str(exc))
 
-    def save_as(self, suffix, write):
+    def save_as(self, suffix, write, tag=None):
         if not hasattr(self,"folder"):
             return
         path = filedialog.asksaveasfilename(defaultextension=suffix,
-            initialfile=f"{self.folder.name}_{ARMS[self.arm]}{suffix}",
+            initialfile=f"{self.folder.name}_{tag or ARMS[self.arm]}{suffix}",
             filetypes=[(suffix[1:].upper(),"*"+suffix)])
         if path:
             try:
