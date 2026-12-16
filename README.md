@@ -2,6 +2,8 @@
 
 Latent Texture Representation & Compression
 
+**2L Film · 日夜街景**　[打开同步对照页](outputs/runs/bistro/film_v2/index.html)，按 4 看日间桌椅，按 3 看门厅反例。双击 [LatentTex-Film.cmd](LatentTex-Film.cmd) 自由探索。查看[六镜头测量与显存口径](research/2l_film/README.md)。
+
 **2L · Bistro 街角咖啡馆**　双击 [LatentTex-Bistro.cmd](LatentTex-Bistro.cmd) 自由漫游。WASD 移动，右键拖动转向，数字键 1–6 切换机位。在[街景对照页](outputs/runs/bistro/street.html)拖动分界线，或查看[新材质测试](outputs/runs/bistro/materials.html)和[实验记录、来源与复跑步骤](research/2l/README.md)。
 
 **2K · 按显存预算挑选解码方案**　双击 [LatentTex-2K.cmd](LatentTex-2K.cmd) 试用 36 套实时材质墙，切换显存预算与神经解码数量上限。打开[逐材质交互对照](outputs/runs/budget36/index.html)同步放大原材质、纯 BC 和混合重建。查看[研究记录与自定义预算](research/2k/README.md)。

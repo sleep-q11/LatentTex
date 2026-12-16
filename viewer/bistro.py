@@ -13,6 +13,7 @@ from imgui_bundle.python_backends.glfw_backend import GlfwRenderer
 
 from viewer.__main__ import style, MINT, MUTED
 from viewer.street import CAMERAS, OUT, Street, View, read, norm
+from viewer.film import Film, SHOTS as FILM_CAMERAS
 
 LABELS = ('original','bc_2048','mix_2048','open_2048')
 TITLES = ['Reference  /  RGB + N + ARM','Optimized BC','Hybrid  /  max 9','Hybrid  /  uncapped']
@@ -21,11 +22,12 @@ SHOTS = ['Corner','Terrace','Table','Entrance','Scooter','Side street']
 
 
 class Camera:
-    def __init__(self):
+    def __init__(self,cameras=CAMERAS):
+        self.cameras = cameras
         self.reset(0)
 
     def reset(self,index):
-        pos,target = CAMERAS[index]
+        pos,target = self.cameras[index]
         self.pos = np.array(pos,dtype=float)
         dx,dy,dz = norm(np.subtract(target,pos))
         self.yaw = math.atan2(dx,-dz)
@@ -49,10 +51,13 @@ class Camera:
 
 
 class Lab:
-    def __init__(self,ctx,folder):
-        self.ctx,self.street = ctx,Street(ctx,folder)
+    def __init__(self,ctx,folder,film=False):
+        self.ctx,self.street = ctx,Street(ctx,folder,film)
+        self.film = None
+        self.labels = ('original','bc_2048','mix_1792','mix_2048','open_1792','open_2048') if film else LABELS
         self.views,self.buffers = {},[]
-        self.c = Camera()
+        self.c = Camera(FILM_CAMERAS if film else CAMERAS)
+        self.night = True
         self.method,self.mode = 2,0
         self.split,self.ev = .5,.16
         self.rows = {r['label']:r for r in read(folder/'plans.csv')}
@@ -78,6 +83,10 @@ void main(){
         self.vao = ctx.vertex_array(self.p,[])
         self.p['leftImage'],self.p['rightImage'] = 10,11
 
+    def reset(self,i):
+        self.c.reset(i)
+        self.night = i%2==0
+
     def panel(self):
         if self.hide:
             return
@@ -86,22 +95,27 @@ void main(){
         ui.begin('LatentTex',flags=ui.WindowFlags_.no_title_bar|ui.WindowFlags_.no_move|
                  ui.WindowFlags_.no_resize)
         ui.push_font(None,24.)
-        ui.text_colored(MINT,'Bistro   /   2L')
+        ui.text_colored(MINT,'Bistro   /   Film' if self.street.film else 'Bistro   /   2L')
         ui.pop_font()
         ui.text_colored(MUTED,'LATENTTEX     36 MATERIALS')
         ui.spacing()
         ui.push_item_width(-1)
-        _,self.method = ui.combo('##model',self.method,TITLES)
+        titles = ['Reference','Optimized BC  2048','Hybrid  1792','Hybrid  2048',
+                  'Uncapped  1792','Uncapped  2048'] if self.street.film else TITLES
+        _,self.method = ui.combo('##model',self.method,titles)
         _,self.mode = ui.combo('##mode',self.mode,MODES)
         if self.mode in (1,2):
             _,self.split = ui.slider_float('##split',self.split,0.,1.,'Split   %.2f')
         _,self.ev = ui.slider_float('##ev',self.ev,-1.5,1.5,'Exposure   %.2f')
-        changed,i = ui.combo('##view',self.c.index+1,['Free camera']+SHOTS)
+        shots = ['Corner','Terrace','Entrance','Table','Scooter','Side street'] if self.street.film else SHOTS
+        changed,i = ui.combo('##view',self.c.index+1,['Free camera']+shots)
         if changed and i:
-            self.c.reset(i-1)
+            self.reset(i-1)
+        if self.street.film:
+            _,self.night = ui.checkbox('Night lighting',self.night)
         ui.pop_item_width()
         ui.separator()
-        row = self.rows.get(LABELS[self.method])
+        row = self.rows.get(self.labels[self.method])
         if row:
             ui.text_colored(MINT,f"{int(row['neural'])} neural   /   {float(row['repeat']):g} KiB")
             ui.text_colored(MUTED,'Steady material group only')
@@ -117,6 +131,9 @@ void main(){
         ui.end()
 
     def clear_buffers(self):
+        if self.film:
+            self.film.release()
+            self.film = None
         for fb in self.buffers:
             for obj in (*fb.color_attachments,fb.depth_attachment):
                 obj.release()
@@ -128,7 +145,9 @@ void main(){
             self.clear_buffers()
             self.buffers = [self.ctx.framebuffer(self.ctx.texture(size,4),self.ctx.depth_renderbuffer(size))
                             for _ in range(2)]
-        right = LABELS[self.method]
+            if self.street.film:
+                self.film = Film(self.ctx,size)
+        right = self.labels[self.method]
         left = 'bc_2048' if self.mode==1 else ('original' if self.mode in (2,3) else right)
         keys = list(dict.fromkeys([right,left]))
         for k in list(self.views):
@@ -146,7 +165,11 @@ void main(){
                 fb.clear()
                 view = self.views[k]
                 view.cam,view.ev,view.highlight = self.c.pose(),self.ev,int(self.mode==4)
-                view.draw()
+                if self.film:
+                    self.film.night = self.night
+                    self.film.draw(view,fb)
+                else:
+                    view.draw()
             self.ctx.screen.use()
             self.ctx.viewport = (0,0,*size)
             self.ctx.disable(gl.DEPTH_TEST)
@@ -168,7 +191,7 @@ void main(){
         self.street.release()
 
 
-def run(folder,smoke,capture):
+def run(folder,smoke,capture,film=False):
     if not glfw.init():
         raise RuntimeError('GLFW unavailable')
     try:
@@ -187,7 +210,7 @@ def run(folder,smoke,capture):
         ui.get_io().set_ini_filename(None)
         style()
         impl = GlfwRenderer(win)
-        lab = Lab(ctx,folder)
+        lab = Lab(ctx,folder,film)
         last,previous,pressed,frame = glfw.get_time(),None,set(),0
         def key(k):
             return glfw.get_key(win,k)==glfw.PRESS
@@ -208,10 +231,10 @@ def run(folder,smoke,capture):
                 if k==glfw.KEY_H:
                     lab.hide = not lab.hide
                 elif k==glfw.KEY_R:
-                    lab.c.reset(0)
+                    lab.reset(0)
                     lab.ev,lab.split = .16,.5
                 else:
-                    lab.c.reset(k-49)
+                    lab.reset(k-49)
             pressed = keys
             pos = np.array(glfw.get_cursor_pos(win))
             drag = glfw.get_mouse_button(win,1) and not ui.get_io().want_capture_mouse
@@ -220,11 +243,13 @@ def run(folder,smoke,capture):
             lab.c.move(*delta,key(87)-key(83),key(68)-key(65),key(69)-key(81),
                        dt*(6. if key(glfw.KEY_LEFT_SHIFT) else 2.35))
             if smoke:
-                lab.c.reset(frame%6)
+                lab.reset(frame%6)
                 lab.method = [2,1,3,0][frame%4]
+                if film:
+                    lab.method = frame%len(lab.labels)
                 lab.mode = frame%5
                 if frame==20:
-                    lab.c.reset(0)
+                    lab.reset(0)
                     lab.method,lab.mode = 2,0
                 if 5<frame<20:
                     lab.c.move(9,-3,1,1,0,.15)
@@ -244,7 +269,7 @@ def run(folder,smoke,capture):
             glfw.swap_buffers(win)
             frame += 1
             if smoke and frame==21:
-                print('21 frames across 4 plans and 5 modes, GL_NO_ERROR')
+                print(f'21 frames across {len(lab.labels)} plans and 5 modes, GL_NO_ERROR')
                 break
         lab.release()
         impl.shutdown()
@@ -258,5 +283,6 @@ if __name__=='__main__':
     p.add_argument('--out',type=Path,default=OUT)
     p.add_argument('--capture',type=Path)
     p.add_argument('--smoke',action='store_true')
+    p.add_argument('--film',action='store_true')
     args = p.parse_args()
-    run(args.out,args.smoke,args.capture)
+    run(args.out,args.smoke,args.capture,args.film)

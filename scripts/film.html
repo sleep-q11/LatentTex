@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LatentTex · Bistro 光影实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#eeeae2;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1460px,95%);margin:auto;padding:20px 0 50px}
+header,nav,.row,.actions,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.title{justify-content:space-between}header{border-bottom:1px solid #454445;padding-bottom:12px}
+strong{color:#f8c28a;letter-spacing:.14em;font-size:13px}
+small,p,footer{color:#b5b8bb}h1{font-size:clamp(20px,2.1vw,32px);font-weight:600;letter-spacing:.02em;margin:16px 0}h2{font-size:19px;font-weight:500;margin:15px 0}
+button,select{font:inherit;color:#e3dfd8;background:#21262a;border:1px solid #3b4043;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#ecc18c}button[aria-pressed=true]{background:#f3c18b;color:#221c15;border-color:transparent}
+#hero{position:relative;aspect-ratio:16/9;width:100%;touch-action:none;cursor:ew-resize;overflow:hidden;border-radius:8px;background:#050709;user-select:none}
+#hero img,#hero input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#hero input{opacity:0;cursor:ew-resize}#hero:focus-within{outline:1px solid #ffdfb7}
+#bar{position:absolute;top:0;height:100%;border-left:2px solid #ffe2b8;pointer-events:none;box-shadow:0 0 4px #000}
+#bar:after{content:"‹ ›";display:grid;place-items:center;position:absolute;top:49%;left:-19px;border-radius:50%;width:36px;height:36px;color:#291c10;background:#ffe2b8;font:bold 22px sans-serif}
+.badge{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:5px;background:#101315db;pointer-events:none}
+#right{left:auto;right:14px;color:#a9edd7}
+#box{position:absolute;border:1px solid #fbd095;box-shadow:0 0 0 1px #16131099;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#363939;margin:14px 0;border-radius:7px;overflow:hidden}
+.stats div{background:#1c2023;padding:12px 16px}.stats b{display:block;font-size:clamp(16px,1.6vw,24px);font-weight:500}
+em{font-style:normal;color:#9ce3cb}em.loss{color:#ffae91}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+figure{margin:0}figcaption{padding:7px 0}
+.crop{aspect-ratio:1;background-repeat:no-repeat;image-rendering:pixelated;border-radius:5px}
+section{margin-top:15px;border-top:1px solid #3b3b3a;padding-top:5px}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap}td,th{padding:8px 12px;border-bottom:1px solid #33383a}td:first-child,th:first-child{text-align:left}th{color:#c9c9c7;font-weight:500}tr:last-child{color:#a9edd7}
+footer{margin-top:26px;line-height:1.9}a{color:#edc899}#point{font:13px monospace}
+@media(max-width:810px){.stats{grid-template-columns:repeat(2,1fr)}nav{gap:4px}button,select,.badge{padding:5px;font-size:12px}.row,.title{margin:10px 0}#grid{gap:4px}figcaption{font-size:11px}h2{margin:7px 0}}
+</style>
+<main>
+<header><strong>LATENTTEX　/　BISTRO</strong><small>2L FILM　　RTX 4060 Laptop　 ·　 3840 × 2160 → 1080p</small></header>
+<div class="title"><h1 id="heading"></h1><nav id="shots"></nav></div>
+<div id="hero">
+<img id="after" alt="神经混合"><img id="before" alt="优化 BC"><div id="box"></div><div id="bar"></div>
+<span class="badge" id="left"></span><span class="badge" id="right"></span>
+<input type="range" id="split" aria-label="左右分界" min="0" max="1000" value="500">
+</div>
+<div class="row" style="margin-top:12px">
+<div class="actions"><select aria-label="优化 BC 上限" id="bc"></select><select aria-label="混合上限" id="mix"></select>
+<button id="ref" aria-pressed="false">对照原图</button></div>
+<small>拖动分界线 · 双击画面定位细节 · 数字 1–6 换镜头</small></div>
+<div class="stats" id="stats"></div>
+<div id="audit"></div>
+<section>
+<div class="row"><h2>同一位置，三种还原　<small id="point"></small></h2>
+<div class="actions"><button id="best">混合最占优处</button><button id="worst">BC 最占优处</button>
+<button id="mid">画面中心</button></div></div>
+<div id="grid"></div>
+<p>每格显示原图的 120 × 120 像素，按整数像素取样。全画面划成 16 × 9 格，按两方案相对参考的 RGB 均方误差之差定位极值。极值用于查找细节，不能代表整幅画面。</p>
+</section>
+<section>
+<h2>六镜头汇总　<small>各视角等权 · GPU 为全部 90 次绘制中位数</small></h2>
+<div style="overflow:auto"><table><thead><tr><th>方案</th><th>神经材质</th><th>稳态 KiB ↓</th><th>材质 PSNR ↑</th><th>全图 PSNR ↑</th><th>SSIM ↑</th><th>FLIP ↓</th><th>GPU ms ↓</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p id="wins"></p>
+<p id="memory"></p>
+<p>主检验为 BC 2048 与混合 1792。其余组合为探索性对照，数字代表预算上限（KiB）。上方指标随镜头切换，除全图 PSNR 外，画质均在参考图可见的测试材质上统计。FLIP 为 67 ppd。画面用同一套光照与后处理，参考为转换后的 256² 材质。勾选原图只改变主图左侧，数值仍比较两种压缩方案。</p>
+</section>
+<footer>Amazon Lumberyard Bistro · Amazon / ORCA · CC BY 4.0　<a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">场景来源</a>　<a href="scores.csv">逐镜头数据</a>　<a href="gpu.csv">GPU 计时</a>　<a href="resident.csv">整进程读数</a></footer>
+</main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), P=data.plans
+const titles=['街角 · 入夜','露台 · 日光','门厅 · 入夜','桌椅 · 日光','车身 · 入夜','侧街 · 日光']
+let shot=/^#[1-6]$/.test(location.hash)?Number(location.hash.slice(1))-1:0, original=false
+window.onhashchange=()=>{if(/^#[1-6]$/.test(location.hash)){shot=Number(location.hash.slice(1))-1;render()}}
+const fmt=(x,n=2)=>x.toFixed(n), src=k=>shot+'_'+k+'.png'
+const name=k=>({bc:'优化 BC',mix:'神经混合',open:'不限数量'})[k.split('_')[0]]+' '+k.split('_')[1]
+const pressed=(id,on)=>$(id).setAttribute('aria-pressed',on)
+for(const k of Object.keys(P)) $(k.startsWith('bc')?'bc':'mix').add(new Option(name(k),k))
+$('bc').value='bc_2048'
+titles.forEach((t,i)=>{const el=document.createElement('button');el.textContent=t.slice(0,2);el.id='shot'+i;el.onclick=()=>{shot=i;render()};$('shots').append(el)})
+function slide(){
+ const x=$('split').value/10
+ $('before').style.clipPath='inset(0 '+(100-x)+'% 0 0)'
+ $('bar').style.left=x+'%'
+ $('left').hidden=x<12
+ $('right').hidden=x>88
+}
+function focusAt(x,y,which){
+ x=Math.min(1860,Math.max(60,Math.round(x)))
+ y=Math.min(1020,Math.max(60,Math.round(y)))
+ for(const k of ['best','worst','mid'])pressed(k,k===which)
+ $('point').textContent='('+x+', '+y+')'
+ Object.assign($('box').style,{left:(x-60)/19.2+'%',top:(y-60)/10.8+'%',width:'6.25%',height:100/9+'%'})
+ Array.from(document.querySelectorAll('.crop')).forEach(el=>{
+  el.style.backgroundPosition=(x-60)/18+'% '+(y-60)/9.6+'%'
+ })
+}
+function render(){
+ const b=$('bc').value,m=$('mix').value,B=P[b],M=P[m],a=B.views[shot],c=M.views[shot]
+ $('heading').textContent='0'+(shot+1)+'　'+titles[shot]
+ titles.forEach((_,i)=>pressed('shot'+i,i===shot))
+ $('before').src=src(original?'original':b);$('after').src=src(m)
+ $('left').textContent=original?'参考原图':'BC · '+B.memory+' KiB'
+ $('right').textContent='混合 · '+M.memory+' KiB'
+ pressed('ref',original)
+ const metric=(title,u,v,sign,unit,n,percent=false)=>{
+  const d=percent?(v/u-1)*100:v-u
+  return '<div><small>'+title+'</small><b><em class="'+(sign*d<0?'loss':'')+'">'+(d>0?'+':'')+fmt(d,percent?2:n)+unit+'</em></b>'+fmt(u,n)+' → '+fmt(v,n)+'</div>'
+ }
+ $('stats').innerHTML=metric('36 个材质 · 稳态 KiB',B.memory,M.memory,-1,'%',1,true)+metric('可见材质 · PSNR',a.visible,c.visible,1,' dB',3)+metric('感知误差 · FLIP',a.flip,c.flip,-1,'',5)+metric('GPU · 单帧中位数',a.ms,c.ms,-1,' ms',2)
+ $('grid').innerHTML=['original',b,m].map(k=>'<figure><figcaption>'+(k==='original'?'参考原图':name(k))+'</figcaption><div class="crop" style="background-image:url('+src(k)+');background-size:1600% 900%"></div></figure>').join('')
+ const [gain,loss]=data.regions[shot+'_'+b+'_'+m]
+ $('best').onclick=()=>focusAt(gain[0],gain[1],'best')
+ $('worst').onclick=()=>focusAt(loss[0],loss[1],'worst')
+ $('best').disabled=gain[2]<=0;$('worst').disabled=loss[2]>=0
+ $('mid').onclick=()=>focusAt(960,540,'mid')
+ if(Math.abs(gain[2])>=Math.abs(loss[2])) $('best').click();else $('worst').click()
+ $('summary').innerHTML=[b,m].map(k=>{
+  const r=P[k],v=r.avg
+  return '<tr>'+[name(k),r.count,r.memory,fmt(v.visible,3),fmt(v.full,3),fmt(v.ssim,5),fmt(v.flip,5),fmt(v.ms)].map(t=>'<td>'+t+'</td>').join('')+'</tr>'
+ }).join('')
+ const wins=(field,s)=>M.views.filter((v,i)=>(v[field]-B.views[i][field])*s>0).length
+ $('wins').textContent='混合在 '+wins('visible',1)+' / 6 个镜头的材质 PSNR 更高，在 '+wins('flip',-1)+' / 6 个镜头的 FLIP 更低。'
+ $('audit').textContent=''
+ if(b==='bc_2048' && m==='mix_1792'){
+  const values=data.audit.filter(v=>Number(v.view)===shot)
+  const diff=r=>(Number(r.delta_db)>0?'+':'')+fmt(Number(r.delta_db))+' dB'
+  $('audit').textContent='当前镜头 · 混合方案中交给神经解码的区域占测试像素 '+fmt(c.neural/c.pixels*100,1)+'%，相对纯 BC 的 PSNR 变化为 '+diff(values[0])+'，其余 BC 区域为 '+diff(values[1])+'。'
+ }
+ slide()
+}
+$('split').oninput=slide
+$('hero').ondblclick=e=>{const r=$('hero').getBoundingClientRect();focusAt((e.clientX-r.left)*1920/r.width,(e.clientY-r.top)*1080/r.height)}
+$('ref').onclick=()=>{original=!original;render()}
+$('bc').onchange=$('mix').onchange=render
+document.onkeydown=e=>{if(/^[1-6]$/.test(e.key))$('shot'+(Number(e.key)-1)).click()}
+$('memory').textContent='显存口径　稳态值沿用 2L 批量分配实测，只计 36 个测试材质。主检验单独进程渲染后的 DXGI 本地用量为 '+['bc_2048','mix_1792'].map(k=>name(k)+' '+data.resident.filter(r=>r.label===k).map(r=>fmt(r.rendered/1048576)).join(' / ')+' MiB').join('，')+'。这组测量包含几何、背景和渲染缓冲，不能把材质节省比例套到整场景。'
+render()
+</script>
+</html>
