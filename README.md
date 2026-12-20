@@ -2,6 +2,12 @@
 
 我们研究如何把烘焙或采集的多组反射参数交付为小型资产，让使用者调节变化进度并重新打光。PCA 提取同一像素跨时间和通道的变化规律，NVIDIA RTXNTC 压缩空间系数图。
 
+## 动态材质的时空自适应压缩
+
+**[打开八种材质的局部变化对照页](outputs/runs/time_gates_v1/gallery/index.html)** · [实验报告与复跑](research/time_gates/README.md) · [分块单峰的反例](research/local_time/README.md) · [解码器](scripts/time_gates.py)
+
+从神经纹理的八维系数计算每个像素的权重，混合学习到的时间曲线。在 8 套材质、66 个留出时刻上，共用原档 NTC 文件时，平均渲染 PSNR 提高 0.108 dB，8 套的变化误差均下降。木材干燥可降档节省 38.08% 交付字节，同时提高 0.247 dB。全体一起降档会损失 0.938 dB。页面可查看选区变化和八组空间权重图，使用离线渲染结果。
+
 ## Godot 4.6.2 · 生产管线验证
 
 **[本机启动六方案对照](engine/godot/Run-weather.cmd)** · [独立混合工程](outputs/runs/godot_weather_v1/standalone/project.godot) · [实机界面](outputs/runs/godot_weather_v1/ui_test/preview.png) · [数据、限制与复跑](research/godot/README.md)

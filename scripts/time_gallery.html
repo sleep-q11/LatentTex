@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动态材质 · 时空压缩实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101618;color:#eaf2ef;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,96%);margin:auto;padding:20px 0}header,.row,nav,aside,.slide{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;letter-spacing:1px;margin:0}small,footer,p,.meta{color:#a1b3b4}small{font-size:12px;letter-spacing:1px}header small{color:#75ddd0}p{margin:4px 0}
+nav{justify-content:start;gap:6px;margin:16px 0 10px}button,select{background:#1b2427;border:1px solid #344247;color:#d8e6e6;padding:8px 13px;border-radius:6px;cursor:pointer;font:inherit}button:hover,select:hover{border-color:#7cd9c5}button[aria-pressed=true]{background:#a6ecda;color:#102824;border-color:#a6ecda;font-weight:bold}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}article{min-width:0}strong{font-size:15px}article .row{min-height:34px}.meta{font-size:13px;margin-top:6px}canvas{width:100%;display:block;border-radius:5px;background:#20282a}article canvas{aspect-ratio:1;cursor:crosshair}
+aside,.slide{background:#192124;border:1px solid #2a3537;border-radius:7px;padding:9px 15px;margin:12px 0}.slide input{flex:1;accent-color:#77e1c6;min-width:100px}output{min-width:152px;color:#a6ecda}
+aside>div{flex:1;min-width:225px}aside canvas{width:64%;cursor:pointer;background:transparent}aside b{font-size:17px}#benefit{color:#8de0c9}footer{font-size:12px}.a{color:#f4bb71}.b{color:#73ddcc}#mode{max-width:90vw}
+@media(max-width:850px){aside canvas{width:100%}section{gap:6px}.meta{font-size:11px}button,select{padding:6px}h1{font-size:21px}}
+details{margin:12px 0;border-top:1px solid #38484b;padding:9px 0}summary{cursor:pointer;color:#a6ecda;font-weight:bold}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin:10px 0}
+#cards div{border-radius:5px;background:#192124;padding:6px;text-align:center;font-size:12px}
+#cards img,#cards svg{width:100%;display:block;margin-top:6px}#cards img{border-radius:2px}
+</style>
+<main>
+<header><div><small>LATENTTEX　 /　08 MATERIALS</small><h1>动态材质的局部变化</h1></div>
+<div class="row"><select id="mode" aria-label="对照方案">
+<option value="cross">原档基线　对比　低码率自适应</option>
+<option value="high">同一原档 NTC　对比两种解码</option>
+<option value="low">同一低码率 NTC　对比两种解码</option>
+<option value="peak">原档基线　对比　分块单峰</option>
+</select><button id="err" aria-pressed="false">显示误差 ×6</button></div></header>
+<nav id="nav" aria-label="材质"></nav>
+<div class="row"><span id="benefit"></span><small id="hint"></small></div>
+<section>
+<article><div class="row"><strong>参考材质</strong><small id="kind"></small></div><canvas></canvas><div class="meta" id="refinfo"></div></article>
+<article><div class="row a"><strong id="nameA"></strong><span id="sizeA"></span></div><canvas></canvas><div class="meta" id="scoreA"></div></article>
+<article><div class="row b"><strong id="nameB"></strong><span id="sizeB"></span></div><canvas></canvas><div class="meta" id="scoreB"></div></article>
+</section>
+<div class="slide"><button id="back" aria-label="上一帧">←</button><input id="time" type="range" min="0" step="1" aria-label="查看时刻"><button id="next" aria-label="下一帧">→</button><output></output></div>
+<aside><div><b>选区的明暗变化</b><p id="region"></p><p>点击材质选择 16 × 16 像素区域。<br>点击曲线图跳转到采样时刻。</p><div>● 参考　<span class="a">● 左侧方案</span>　<span class="b">● 右侧方案</span></div></div><canvas width="1400" height="290" id="plot"></canvas></aside>
+<details><summary id="caption"></summary>
+<p>每一路把一张空间权重图乘上一条时间曲线。白色表示权重较大，百分比表示权重大于零的像素占比。下方选取该路随时间波动最大的参数，展示它在拟合时刻的系数。虚线为零，各图独立缩放。</p>
+<div id="cards"></div>
+<p>这些空间权重由解码后的八维系数算出，交付包无需另存八张图。各路贡献与线性项相加后才得到完整材质。Ks 和 Sigma 展示编码空间中的系数。</p></details>
+<footer>预渲染对照使用中间灯位。指标按整套材质的三个灯位统计，PSNR 越高越好，变化 RMSE 越低越好。误差显示每个颜色通道绝对差的六倍。曲线横轴按真实时间间隔排列，纵轴是区域 RGB 码值均值，按当前选区缩放。体积包含神经纹理和解码表，不计本地预览图。CAVE 数据仅限学术研究。</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), panels=[...document.querySelectorAll("article canvas")];
+const data=@@DATA@@;
+const pairs={cross:['hi','loG'],high:['hi','hiG'],low:['lo','loG'],peak:['hi','peak']};
+const names={hi:'原档基线',lo:'低码率基线',loG:'低码率自适应',hiG:'原档自适应',peak:'分块单峰'};
+let id,d,idx,cell,selected,sequence=0,images,showErr=false;
+function text(sel,msg){$(sel).textContent=msg}
+function select(k){
+ id=k;d=data[k];cell=Math.floor(d.size/32);cell+=cell*Math.ceil(d.size/16);
+ for(const b of $('#nav').children)b.setAttribute('aria-pressed',b.dataset.id===id);
+ $('#mode option[value=peak]').disabled=!d.metrics.peak;
+ if(!d.metrics.peak && $('#mode').value==='peak')$('#mode').value='high';
+ $('#time').max=d.times.length-1;
+ text('#kind',d.unit==='seconds'?'CAVE 实测拟合':'UCL 程序化烘焙');
+ text('#refinfo',d.size+' × '+d.size+' 像素　·　'+(d.times.length-2)+' 个留出时刻');
+ update();jump(Math.floor(d.times.length/2));
+}
+function update(){
+ const [a,b]=pairs[$('#mode').value];selected=['ref',a,b];
+ $('#cards').replaceChildren();$('details').hidden=b==='peak';
+ if(b!=='peak'){
+  const g=d.gates[b.slice(0,2)];
+  text('#caption','查看'+names[b]+'学到的八组空间权重与时间曲线');
+  g.items.forEach((v,i)=>{
+   const el=document.createElement('div'),ts=g.times;
+   const y=k=>24-21*k/Math.max(.00001,...v.curve.map(Math.abs));
+   const line=v.curve.map((k,j)=>(2+116*(ts[j]-ts[0])/(ts.at(-1)-ts[0]))+','+y(k)).join(' ');
+   el.innerHTML='第 '+(i+1)+' 路　'+v.active+'%<img alt="空间权重图" src="data:image/png;base64,'+v.image+'">'+
+    '<svg viewBox="0 0 120 48"><path d="M2 24 H118" stroke="#779593" stroke-dasharray="2 3"/><polyline points="'+line+'" fill="none" stroke="#78ebcc" stroke-width="2"/></svg>'+v.channel;
+   $('#cards').append(el)
+  })
+ }
+ const m=d.metrics[a],n=d.metrics[b],delta=n.psnr-m.psnr;
+ for(const [tag,k] of [['A',a],['B',b]]){
+  const s=d.metrics[k];text('#name'+tag,names[k]);text('#size'+tag,s.bytes.toLocaleString('en-US')+' B');
+  text('#score'+tag,'PSNR  '+s.psnr.toFixed(3)+' dB　·　变化 RMSE  '+s.change_rmse.toFixed(3))
+ }
+ text('#benefit','右侧方案节省 '+(100-100*n.bytes/m.bytes).toFixed(2)+'%　 /　PSNR '+(delta>=0?'+':'')+delta.toFixed(3)+' dB');
+}
+function jump(i){
+ idx=Math.max(0,Math.min(i,d.times.length-1));$('#time').value=idx;
+ const t=d.times[idx],key=id+'_'+t;
+ text('output',(d.unit==='seconds'?t+' 秒':'第 '+t+' 帧')+'　·　'+(idx===0||idx===d.times.length-1?'拟合端点':'留出时刻'));
+ text('#hint','正在载入');images=null;sequence++;
+ for(const c of panels)c.style.opacity=.38;
+ const s=document.createElement('script');s.src='frames/'+key+'.js';s.onload=()=>s.remove();
+ s.onerror=()=>{if(id+'_'+d.times[idx]===key)text('#hint','帧文件加载失败')};
+ document.head.appendChild(s);plot();
+}
+async function install(key,raw){
+ if(key!==id+'_'+d.times[idx])return;
+ const stamp=sequence,result={};
+ await Promise.all(Object.entries(raw).map(async ([k,png])=>{
+  const image=new Image();image.src='data:image/png;base64,'+png;await image.decode();result[k]=image;
+ }));
+ if(stamp!==sequence)return;
+ images=result;text('#hint','已载入　·　左右方向键切换时刻');draw();
+}
+function draw(){
+ plot();if(!images)return;
+ let reference; const w=Math.ceil(d.size/16);
+ panels.forEach((c,i)=>{
+  c.style.opacity=1;c.width=c.height=d.size;
+  const ctx=c.getContext('2d');ctx.drawImage(images[selected[i]],0,0);
+  if(showErr){
+   const im=ctx.getImageData(0,0,c.width,c.height);
+   if(!i)reference=im.data;
+   else{
+    for(let j=0;j<im.data.length;j++)if(j%4!==3)im.data[j]=6*Math.abs(im.data[j]-reference[j]);
+    ctx.putImageData(im,0,0);
+   }
+  }
+  for(const [size,color] of [[3,'#121819'],[1.5,'#94ffdc']]){
+   ctx.strokeStyle=color;ctx.lineWidth=size;ctx.strokeRect(cell%w*16,Math.floor(cell/w)*16,16,16);
+  }
+ });
+}
+function plot(){
+ const c=$('#plot'),p=c.getContext('2d'),ts=d.times,w=Math.ceil(d.size/16);
+ const series=selected.map(k=>d.series[k].map(v=>v[cell]));
+ const lo=Math.floor(Math.min(...series.flat())-1),hi=Math.ceil(Math.max(...series.flat())+1);
+ const X=t=>85+1270*(t-ts[0])/(ts.at(-1)-ts[0]),Y=v=>238-200*(v-lo)/(hi-lo);
+ p.clearRect(0,0,c.width,c.height);p.font='24px system-ui';p.fillStyle='#bccbcf';
+ for(const v of [lo,(hi+lo)/2,hi]){p.fillText(v.toFixed(0),15,Y(v)+8);p.fillStyle='#334245';p.fillRect(85,Y(v),1270,2);p.fillStyle='#bccbcf'}
+ p.fillText(ts[0],85,278);p.textAlign='right';p.fillText(ts.at(-1),1355,278);p.textAlign='left';
+ p.fillRect(X(ts[idx])-1,17,2,229);
+ series.forEach((s,i)=>{
+  p.strokeStyle=p.fillStyle=['#f1f7f7','#f4bb71','#73ddcc'][i];
+  p.lineWidth=[7,5,4][i];p.setLineDash([[],[14,8],[6,5]][i]);p.beginPath();
+  ts.forEach((t,j)=>p.lineTo(X(t),Y(s[j])));p.stroke();
+  p.beginPath();p.arc(X(ts[idx]),Y(s[idx]),10-i*3,0,2*Math.PI);p.fill();
+ });
+ text('#region','左上角 ('+cell%w*16+', '+Math.floor(cell/w)*16+')　·　当前均值 '+series.map(x=>x[idx].toFixed(1)).join(' / '));
+}
+for(const [k,item] of Object.entries(data)){
+ const b=document.createElement('button');b.textContent=item.label;b.dataset.id=k;b.onclick=()=>select(k);$('#nav').append(b);
+}
+for(const c of panels)c.onclick=e=>{
+ const get=(pos,side)=>Math.floor(Math.min(d.size-1,pos*d.size/side)/16);
+ cell=get(e.offsetX,c.clientWidth)+Math.ceil(d.size/16)*get(e.offsetY,c.clientHeight);draw()
+};
+$('#mode').onchange=()=>{update();draw()};
+$('#err').onclick=()=>{showErr=!showErr;$('#err').setAttribute('aria-pressed',showErr);draw()};
+$('#time').oninput=e=>jump(+e.target.value);
+$('#back').onclick=()=>jump(idx-1);$('#next').onclick=()=>jump(idx+1);
+$('#plot').onclick=e=>{
+ const t=d.times[0]+(e.offsetX*1400/e.target.clientWidth-85)/1270*(d.times.at(-1)-d.times[0]);
+ const diff=d.times.map(v=>Math.abs(v-t));jump(diff.indexOf(Math.min(...diff)))
+};
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();jump(idx+(e.key==='ArrowLeft'?-1:1))
+});
+select('wood')
+</script></html>

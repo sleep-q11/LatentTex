@@ -115,11 +115,18 @@ def evaluate(renderer, source, run):
     anchors = split['anchors']
     training = {t:refs[t] for t in anchors['full']}
     methods,sizes,timings = predictors(run,training,anchors,info['model'])
+    rows,summary = compare(renderer,info,refs,split['test'],source.name,methods)
+    return rows, dict(split=split, bytes=sizes, encode_seconds=timings, scores=summary)
+
+
+def compare(renderer, info, refs, test_times, material, methods, diagnostic=None):
+    """Share the exact same held-out frames, lighting and differences across codecs."""
+    times = info['times']
     renderer.setup(info)
     rows = []
     previous = {}
     n = 5 if info['model']=='TS' else 6
-    for f in [times[0], *split['test'], times[-1]]:
+    for f in [times[0], *test_times, times[-1]]:
         ref = refs[f]
         actual = renderer.render(ref)
         for name, fn in methods.items():
@@ -130,10 +137,12 @@ def evaluate(renderer, source, run):
             psnr = 10*np.log10(255**2/np.maximum(mse,1e-12))
             diff = np.abs(x.astype('f4')-ref)
             delta = np.mean((error-previous[name])**2,dtype='f8') if name in previous else None
-            rows.append(dict(material=source.name,time=f,group='test' if f in split['test'] else 'end',
+            rows.append(dict(material=material,time=f,group='test' if f in test_times else 'end',
                              method=name,psnr=psnr.mean(),front=psnr[0],middle=psnr[1],side=psnr[2],
                              color_mae=diff[:,:,:3].mean(dtype='f8'),aux_mae=diff[:,:,3:n].mean(dtype='f8'),
                              change_mse=delta,display_mean=views[1].mean(),reference_mean=actual[1].mean()))
+            if diagnostic is not None:
+                rows[-1].update(diagnostic(error))
             previous[name] = error
     renderer.release()
     summary = {}
@@ -143,8 +152,8 @@ def evaluate(renderer, source, run):
         scores['change_rmse'] = np.sqrt(mean(r['change_mse'] for r in rows
                                               if r['method']==key and r['change_mse'] is not None))
         summary[key] = scores
-    print(source.name,{k:round(float(v['psnr']),2) for k,v in summary.items()},flush=True)
-    return rows, dict(split=split, bytes=sizes, encode_seconds=timings, scores=summary)
+    print(material,{k:round(float(v['psnr']),2) for k,v in summary.items()},flush=True)
+    return rows, summary
 
 
 def report(source, run, names, dest):

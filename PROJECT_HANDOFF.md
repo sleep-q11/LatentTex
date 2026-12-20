@@ -1,11 +1,12 @@
 # LatentTex · 动态材质研究交接
 
-当前主线为动态天气下可调节、可重新打光的材质。先读 [Godot 管线验证](research/godot/README.md)、[天气实验报告](research/weather/README.md) 与 [实验约定](research/weather/PROTOCOL.md)。本机可打开 [Godot 六组对照](engine/godot/Run-weather.cmd) 和[天气实验台](outputs/runs/weather_v1/index.html)。生锈的[阶段报告](research/rust_weights/README.md)与[演示](outputs/runs/rust_weights/demo.html)用于回溯。旧项目仅在明确需要复现或比较时查阅。
+当前主线是动态 PBR 材质自身的时空变化与自适应压缩。先读[逐像素响应实验](research/time_gates/README.md)与[分块单峰实验](research/local_time/README.md)，本机可打开[八材质对照页](outputs/runs/time_gates_v1/gallery/index.html)。[Godot 管线验证](research/godot/README.md)、[天气实验报告](research/weather/README.md)与[生锈报告](research/rust_weights/README.md)用于回溯。旧项目仅在明确需要复现或比较时查阅。
 
 ## 工作入口
 
 | 环节 | 文件与数据 |
 |---|---|
+| 时空压缩 | [分块及完整表基线](scripts/local_time.py) · [逐像素响应](scripts/time_gates.py) · [评分](scripts/eval_time_gates.py) · [对照页](scripts/time_gallery.py) · `outputs/runs/{local_time,time_gates}_{v1,low}/` |
 | Godot | [打包](scripts/godot_pack.py) · [场景](engine/godot/main.gd) · [统计](scripts/godot_report.py) · `outputs/runs/godot_weather_v1/` 的 run6、images6 和 report6 |
 | 天气数据 | [UCL 湿沙](scripts/bake_weather_sand.py) · [CAVE 三种地表](scripts/read_weather_staf.py) · `outputs/runs/weather_sources/` |
 | 天气实验 | [拟合](scripts/weather_fit.py) · [评分](scripts/weather_eval.py) · [演示](scripts/weather_demo.py) · `outputs/runs/weather_v1/` |
@@ -19,6 +20,8 @@
 基线运行目录为 `outputs/runs/rust_pca_v2/`，只采用其中 `verified/` 的评分。质量档目录 `k8_7.5` 中的 7.5 是请求值，SDK 实际选择 6.667 bpp。不要覆盖已有数据和原始场景，复跑指定新目录。
 
 ## 下一轮需要分清的问题
+
+逐像素解码保留完整采样池，利用空间系数混合非线性时间响应。原档平均提高 0.108 dB，其中按时间变化选择响应相对按完整参数值选择只提高 0.020 dB。干燥木材适合降码率，老化木材与皮革损失约 2 dB。不要把降码率的字节节省归给解码器。两轮合计 8 套材质、142 个状态、66 个留出时刻均已使用。低档是追加实验。两种新解码表需用各自的 restore 子命令。新表尚未接入 Godot，BC7 二次转码后的质量和片元开销未测。
 
 Godot 4.6.2 已验证 Vulkan 载入时 NTC 转 BC7、缓存复用和四材质视口。混合方案是观测四组质量后确定的本机预设，后续自动选型请另设未用素材。NTC 转 BC7 与离线直接存系数的显存开销相同，不能据此推断在 GPU 逐采样运行神经网络的性能。正式基准使用新输出目录与空转码缓存。
 

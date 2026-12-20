@@ -1,4 +1,4 @@
-"""Bake the UCL drying sand surface with Blender in background mode."""
+"""Bake single-Principled UCL dielectric surfaces in background mode."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,7 +10,8 @@ import numpy as np
 
 def bake(out, size=512):
     source = Path(bpy.data.filepath)
-    if source.name != 'sand_drying.blend':
+    if source.name not in ('sand_drying.blend', 'paintedmetal_rusting.blend',
+                           'cement_leveling.blend', 'wood_aging.blend', 'leather_aging.blend'):
         raise ValueError(source)
     out.mkdir(parents=True)
     scene = bpy.context.scene
@@ -24,6 +25,15 @@ def bake(out, size=512):
     output = tree.get_output_node('CYCLES')
     surface = output.inputs['Surface']
     bsdf = surface.links[0].from_node
+    graph = tree
+    if bsdf.type == 'GROUP':
+        active_socket = surface.links[0].from_socket.identifier
+        graph = bsdf.node_tree
+        group_out = next(n for n in graph.nodes if n.type=='GROUP_OUTPUT' and n.is_active_output)
+        surface = next(s for s in group_out.inputs if s.identifier==active_socket)
+        bsdf = surface.links[0].from_node
+    if bsdf.type != 'BSDF_PRINCIPLED':
+        raise ValueError('Expected a single Principled surface')
     # Sample the BSDF itself without converting geometric displacement into normals.
     for link in list(output.inputs['Displacement'].links):
         tree.links.remove(link)
@@ -36,15 +46,15 @@ def bake(out, size=512):
     target = tree.nodes.new('ShaderNodeTexImage')
     img = bpy.data.images.new('Weather', size, size, alpha=False, float_buffer=True, is_data=True)
     target.image = img
-    emit = tree.nodes.new('ShaderNodeEmission')
+    emit = graph.nodes.new('ShaderNodeEmission')
 
     def channel(key):
         if key == 'Normal':
-            tree.links.new(bsdf.outputs[0], surface)
+            graph.links.new(bsdf.outputs[0], surface)
             kind = 'NORMAL'
         else:
-            tree.links.new(bsdf.inputs[key].links[0].from_socket, emit.inputs['Color'])
-            tree.links.new(emit.outputs[0], surface)
+            graph.links.new(bsdf.inputs[key].links[0].from_socket, emit.inputs['Color'])
+            graph.links.new(emit.outputs[0], surface)
             kind = 'EMIT'
         tree.nodes.active = target
         status = bpy.ops.object.bake(type=kind, uv_layer='UVMap', use_selected_to_active=False,
@@ -67,13 +77,15 @@ def bake(out, size=512):
         base = channel('Base Color')
         rough = channel('Roughness')[:,:,0]
         normal = channel('Normal')
-        if normal[:,:,2].min()<.5 or (f in (0,99) and channel('Metallic').max()>0):
+        socket = bsdf.inputs['Metallic']
+        metallic = channel('Metallic').max() if socket.is_linked else socket.default_value
+        if normal[:,:,2].min()<.5 or metallic!=0:
             raise ValueError('Check normal and metallic assumptions')
         srgb = np.where(base<=.0031308,12.92*base,1.055*base**(1/2.4)-.055)
         frames.append(np.rint(255*np.dstack([srgb,normal[:,:,:2],rough])).astype('u1'))
         rec = dict(frame=f, linear_rgb=float(base.mean()), roughness=float(rough.mean()))
         records.append(rec)
-        print('SAND',rec,flush=True)
+        print(source.stem,rec,flush=True)
     np.save(out/'maps.npy', np.array(frames))
     info = dict(source=source.name, sha256=sha256(source.read_bytes()).hexdigest(), times=times,
                 channels=['R','G','B','Nx','Ny','roughness'], model='ggx', size=size,

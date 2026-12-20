@@ -1,0 +1,841 @@
+{
+  "angles": [
+    0.08,
+    0.55,
+    1.15
+  ],
+  "shader": "6851137402c6500dbcb0796a21095551e48cb70e418841a5a29bf245aaa20f38",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+  "materials": {
+    "sand": {
+      "source": "sand_drying.blend",
+      "sha256": "5db0680b242da43813e37a55ac5903c9d5b74d86173704a357597347ecd20c45",
+      "size": 512,
+      "pool": [
+        0,
+        12,
+        25,
+        37,
+        50,
+        62,
+        74,
+        87,
+        99
+      ],
+      "test": [
+        6,
+        19,
+        31,
+        43,
+        56,
+        68,
+        80,
+        93
+      ],
+      "packages": {
+        "full": {
+          "bytes": 257114,
+          "seconds": 6.784741700001177,
+          "sha256": {
+            "curves.npz": "7c21f83aac017eb967aaf7e08bf62e1fe06e33715b60ce4abac130c06c740e6e",
+            "material.ntc": "aaf2feab4b6bfe6ff45eb01aee18045e4b99411cba714a728284993cb6c48595"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 255876,
+          "fit_seconds": 0.26537440000174684,
+          "sha256": {
+            "curves.npz": "d2a47fe3c1a25896d29389e8f2778eda15ca1cf701b785aec4c76fee0fd8620b",
+            "material.ntc": "aaf2feab4b6bfe6ff45eb01aee18045e4b99411cba714a728284993cb6c48595"
+          }
+        },
+        "fixed": {
+          "bytes": 256884,
+          "fit_seconds": 0.24039629999970202,
+          "sha256": {
+            "curves.npz": "e79d439224555aef676225d2ef1721e0ca217bcc2d6e0fbae9ea910e68a57c12",
+            "material.ntc": "aaf2feab4b6bfe6ff45eb01aee18045e4b99411cba714a728284993cb6c48595"
+          }
+        },
+        "absolute": {
+          "bytes": 256884,
+          "fit_seconds": 0.3657481000009284,
+          "sha256": {
+            "curves.npz": "228282915623cf666c74160f77c821bde228a3751053670a83177151bd65bae9",
+            "material.ntc": "aaf2feab4b6bfe6ff45eb01aee18045e4b99411cba714a728284993cb6c48595"
+          }
+        },
+        "motion": {
+          "bytes": 256884,
+          "fit_seconds": 0.31223250000039116,
+          "sha256": {
+            "curves.npz": "e29b1f546b8e01d8fe3f18e583d21f7e042913e366c452bcd8cb063134fc7276",
+            "material.ntc": "aaf2feab4b6bfe6ff45eb01aee18045e4b99411cba714a728284993cb6c48595"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 28.954220660385474,
+          "color_mae": 4.524141311645508,
+          "aux_mae": 7.901483376820883,
+          "change_rmse": 3.983654368345063
+        },
+        "linear": {
+          "psnr": 28.95532453978517,
+          "color_mae": 4.522366682688395,
+          "aux_mae": 7.900274753570557,
+          "change_rmse": 3.983790568048125
+        },
+        "fixed": {
+          "psnr": 28.957589481109068,
+          "color_mae": 4.523078600565593,
+          "aux_mae": 7.896788120269775,
+          "change_rmse": 3.979925539309542
+        },
+        "absolute": {
+          "psnr": 28.968885300289497,
+          "color_mae": 4.511288960774739,
+          "aux_mae": 7.895899136861165,
+          "change_rmse": 3.980674400309442
+        },
+        "motion": {
+          "psnr": 28.96078342309136,
+          "color_mae": 4.511399269104004,
+          "aux_mae": 7.8951748212178545,
+          "change_rmse": 3.9827779908015444
+        }
+      }
+    },
+    "rock": {
+      "source": "tvBTF20.tar.gz",
+      "sha256": "84fbd8c6a041b7861b73628546ae6d66de6cad5e010423855f3279ade83dff5d",
+      "size": 360,
+      "pool": [
+        0,
+        236,
+        475,
+        713,
+        1032,
+        1272
+      ],
+      "test": [
+        115,
+        354,
+        596,
+        907,
+        1152
+      ],
+      "packages": {
+        "full": {
+          "bytes": 140518,
+          "seconds": 6.841923799998767,
+          "sha256": {
+            "curves.npz": "27e4df7a8d57cef84108fd4ca987ee2c093178ca023763df2555b436b768804d",
+            "material.ntc": "dd288485828d667c61ff5e559331d0c9eaee810060ccf4a85d7da9d11a91efab"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 139604,
+          "fit_seconds": 0.07160170000133803,
+          "sha256": {
+            "curves.npz": "a5218603cc01e8d57adad6a23cea0f3252185e901d8861556de592989b1980d4",
+            "material.ntc": "dd288485828d667c61ff5e559331d0c9eaee810060ccf4a85d7da9d11a91efab"
+          }
+        },
+        "fixed": {
+          "bytes": 140324,
+          "fit_seconds": 0.1303803999981028,
+          "sha256": {
+            "curves.npz": "510c3765ff0dd37a7aff2e29f0d7b03d18627587c871a3b966f6651cbb4847c2",
+            "material.ntc": "dd288485828d667c61ff5e559331d0c9eaee810060ccf4a85d7da9d11a91efab"
+          }
+        },
+        "absolute": {
+          "bytes": 140324,
+          "fit_seconds": 0.23559359999853768,
+          "sha256": {
+            "curves.npz": "40c103cb44d5941ebd83b2a5c4727fa79be79d72d90e862ac1be3440efe865fe",
+            "material.ntc": "dd288485828d667c61ff5e559331d0c9eaee810060ccf4a85d7da9d11a91efab"
+          }
+        },
+        "motion": {
+          "bytes": 140324,
+          "fit_seconds": 0.26223380000010366,
+          "sha256": {
+            "curves.npz": "633d1f5afa161374c036cc0b8c43ccbc7274d4de4b84f201ccd007b04403275f",
+            "material.ntc": "dd288485828d667c61ff5e559331d0c9eaee810060ccf4a85d7da9d11a91efab"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 32.720826526829526,
+          "color_mae": 6.569963477366255,
+          "aux_mae": 13.298131172839506,
+          "change_rmse": 6.4394015297263865
+        },
+        "linear": {
+          "psnr": 32.812536180557395,
+          "color_mae": 6.477550411522634,
+          "aux_mae": 13.276047067901235,
+          "change_rmse": 6.3455092307173695
+        },
+        "fixed": {
+          "psnr": 32.86587638296494,
+          "color_mae": 6.432171810699589,
+          "aux_mae": 13.242255401234567,
+          "change_rmse": 6.322815069081589
+        },
+        "absolute": {
+          "psnr": 32.889049850277466,
+          "color_mae": 6.409068930041152,
+          "aux_mae": 13.229224537037037,
+          "change_rmse": 6.300757837400207
+        },
+        "motion": {
+          "psnr": 32.88995948363005,
+          "color_mae": 6.407463991769547,
+          "aux_mae": 13.226572530864198,
+          "change_rmse": 6.287539526092943
+        }
+      }
+    },
+    "wood": {
+      "source": "tvBTF29.tar.gz",
+      "sha256": "dbbf82f7455c848e0d2e235a567aea0e01e5c85be8ef87d15e0f41f76e1ad775",
+      "size": 420,
+      "pool": [
+        0,
+        309,
+        709,
+        1020,
+        1362,
+        1819,
+        2239,
+        2401
+      ],
+      "test": [
+        178,
+        541,
+        859,
+        1209,
+        1663,
+        2003
+      ],
+      "packages": {
+        "full": {
+          "bytes": 182750,
+          "seconds": 6.872614700001577,
+          "sha256": {
+            "curves.npz": "e3794dbbe03d6c8f47c9ff7df67b39553b89e9f931bc169586e105666bbf3fdc",
+            "material.ntc": "142e32177933629234abee76b2b5fb8a4e4ef2582ebd9b7802243f1810978e28"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 181620,
+          "fit_seconds": 0.1999513000009756,
+          "sha256": {
+            "curves.npz": "139929a42767b8cdf7b90c12ade6099e3482bc7c8d10103abb31bf601c603ec6",
+            "material.ntc": "142e32177933629234abee76b2b5fb8a4e4ef2582ebd9b7802243f1810978e28"
+          }
+        },
+        "fixed": {
+          "bytes": 182532,
+          "fit_seconds": 0.1764885000011418,
+          "sha256": {
+            "curves.npz": "43b9633a6d0bde0362c3b4738d094f26e69224910ade980446cf0d8cc84b23c2",
+            "material.ntc": "142e32177933629234abee76b2b5fb8a4e4ef2582ebd9b7802243f1810978e28"
+          }
+        },
+        "absolute": {
+          "bytes": 182532,
+          "fit_seconds": 0.3649996000021929,
+          "sha256": {
+            "curves.npz": "9ea4ce872f7d6a55590324a558d2377d9c884988251098fce0b1b918f5034893",
+            "material.ntc": "142e32177933629234abee76b2b5fb8a4e4ef2582ebd9b7802243f1810978e28"
+          }
+        },
+        "motion": {
+          "bytes": 182532,
+          "fit_seconds": 0.3006005000024743,
+          "sha256": {
+            "curves.npz": "e1be8e0a723e1753a260cf06675466ea50cd475a31d979c275507c34e2509923",
+            "material.ntc": "142e32177933629234abee76b2b5fb8a4e4ef2582ebd9b7802243f1810978e28"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 40.044806058197665,
+          "color_mae": 2.452519211388259,
+          "aux_mae": 6.096753117913832,
+          "change_rmse": 3.263262140956115
+        },
+        "linear": {
+          "psnr": 40.05037163449043,
+          "color_mae": 2.4517072940287226,
+          "aux_mae": 6.061584939531368,
+          "change_rmse": 3.252489570556617
+        },
+        "fixed": {
+          "psnr": 40.25430174738524,
+          "color_mae": 2.3765973796926176,
+          "aux_mae": 6.029002267573696,
+          "change_rmse": 3.2003163592585224
+        },
+        "absolute": {
+          "psnr": 40.332122447530914,
+          "color_mae": 2.3454122574955907,
+          "aux_mae": 5.994548374905518,
+          "change_rmse": 3.1929099848344933
+        },
+        "motion": {
+          "psnr": 40.44851365298325,
+          "color_mae": 2.3068779919375157,
+          "aux_mae": 5.991384164777022,
+          "change_rmse": 3.170892133658668
+        }
+      }
+    },
+    "brick": {
+      "source": "tvBTF27.tar.gz",
+      "sha256": "d77d226c995ec501baff6b02966d93a1e337498a4726daea5609ec24d2fa6450",
+      "size": 260,
+      "pool": [
+        0,
+        546,
+        1494,
+        2031,
+        2548,
+        3084,
+        4279,
+        5508,
+        7058,
+        8116,
+        9340,
+        11104,
+        13841,
+        17723,
+        27117,
+        34207,
+        41170
+      ],
+      "test": [
+        191,
+        1394,
+        1644,
+        2394,
+        2783,
+        3713,
+        4951,
+        6087,
+        7472,
+        8721,
+        10230,
+        12168,
+        15660,
+        23606,
+        30591
+      ],
+      "packages": {
+        "full": {
+          "bytes": 86658,
+          "seconds": 6.942708099999436,
+          "sha256": {
+            "curves.npz": "74a0c50d0160b98b696732e7bc0d3d44c689bb0707b7a658688f208c2d692a3f",
+            "material.ntc": "a475d19e5e8ceccef09d9fc445ee1262bcbded1a782a3e2fd239ebc621e337dd"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 84556,
+          "fit_seconds": 0.8596109999998589,
+          "sha256": {
+            "curves.npz": "44d174d5cd6f0f370a8a3cde9a6720290433a2602b4fadb96bd5bbd3102db478",
+            "material.ntc": "a475d19e5e8ceccef09d9fc445ee1262bcbded1a782a3e2fd239ebc621e337dd"
+          }
+        },
+        "fixed": {
+          "bytes": 86332,
+          "fit_seconds": 0.8871016999983112,
+          "sha256": {
+            "curves.npz": "e707fb1d4221e465e48d8b7e19709f7569d77f9bf51da851c1e3b77b2b6745bf",
+            "material.ntc": "a475d19e5e8ceccef09d9fc445ee1262bcbded1a782a3e2fd239ebc621e337dd"
+          }
+        },
+        "absolute": {
+          "bytes": 86332,
+          "fit_seconds": 1.1239557000008062,
+          "sha256": {
+            "curves.npz": "68c34be19add651b61d6aaafa0aab67dab71b863ab1ca662bbbacf73a59bb88e",
+            "material.ntc": "a475d19e5e8ceccef09d9fc445ee1262bcbded1a782a3e2fd239ebc621e337dd"
+          }
+        },
+        "motion": {
+          "bytes": 86332,
+          "fit_seconds": 1.136769100001402,
+          "sha256": {
+            "curves.npz": "0dcdc17c0684fe8293e8c9abca10fe8c969a27fc0a7bde3e8c4cfd1c9dae3301",
+            "material.ntc": "a475d19e5e8ceccef09d9fc445ee1262bcbded1a782a3e2fd239ebc621e337dd"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 34.2982161693687,
+          "color_mae": 4.198623931623931,
+          "aux_mae": 8.449858481262327,
+          "change_rmse": 3.879628990048836
+        },
+        "linear": {
+          "psnr": 34.30127722662082,
+          "color_mae": 4.197679815910585,
+          "aux_mae": 8.455536982248521,
+          "change_rmse": 3.8783576734143903
+        },
+        "fixed": {
+          "psnr": 34.3106683285691,
+          "color_mae": 4.193542077580539,
+          "aux_mae": 8.44448717948718,
+          "change_rmse": 3.8766521180623514
+        },
+        "absolute": {
+          "psnr": 34.31445399461281,
+          "color_mae": 4.192373438527285,
+          "aux_mae": 8.409281065088758,
+          "change_rmse": 3.876005879392786
+        },
+        "motion": {
+          "psnr": 34.3144895774166,
+          "color_mae": 4.192405982905983,
+          "aux_mae": 8.413411735700198,
+          "change_rmse": 3.8762520643745613
+        }
+      }
+    },
+    "paint": {
+      "source": "paintedmetal_rusting.blend",
+      "sha256": "1ea371b9dd46d00a536960d935e8c07688fcda741dcc1c844ab7eccf4dbb5dfd",
+      "size": 512,
+      "pool": [
+        0,
+        12,
+        25,
+        37,
+        50,
+        62,
+        74,
+        87,
+        99
+      ],
+      "test": [
+        6,
+        19,
+        31,
+        43,
+        56,
+        68,
+        80,
+        93
+      ],
+      "packages": {
+        "full": {
+          "bytes": 257114,
+          "seconds": 6.91468309999982,
+          "sha256": {
+            "curves.npz": "0b77844205a62091f56ec1243256e18e217dd90e7921f73be9dc494219f29d2a",
+            "material.ntc": "2a92445d2660592343f7a5f202776227b11cc6bd2ef317473877bacebe28b7c2"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 255876,
+          "fit_seconds": 0.22181309999723453,
+          "sha256": {
+            "curves.npz": "cb01dd711f22fea5c26be442288f7d02190f95ab739ac190e836034904c09f41",
+            "material.ntc": "2a92445d2660592343f7a5f202776227b11cc6bd2ef317473877bacebe28b7c2"
+          }
+        },
+        "fixed": {
+          "bytes": 256884,
+          "fit_seconds": 0.33801110000058543,
+          "sha256": {
+            "curves.npz": "caa870208728d6e73f400b42107de22f03d3e6220873de0228dde4f659e410d3",
+            "material.ntc": "2a92445d2660592343f7a5f202776227b11cc6bd2ef317473877bacebe28b7c2"
+          }
+        },
+        "absolute": {
+          "bytes": 256884,
+          "fit_seconds": 0.30700900000010733,
+          "sha256": {
+            "curves.npz": "9bddacda84d5453f81087ec4215d3ff2eb6c6b05287186c7e3186a9b4813a287",
+            "material.ntc": "2a92445d2660592343f7a5f202776227b11cc6bd2ef317473877bacebe28b7c2"
+          }
+        },
+        "motion": {
+          "bytes": 256884,
+          "fit_seconds": 0.4987396999968041,
+          "sha256": {
+            "curves.npz": "f55d1cbf78a1a038b375328e032f3378f7646d3aa95d469d183e5b2beab6460e",
+            "material.ntc": "2a92445d2660592343f7a5f202776227b11cc6bd2ef317473877bacebe28b7c2"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 25.2365451801939,
+          "color_mae": 7.75512170791626,
+          "aux_mae": 14.522686004638672,
+          "change_rmse": 27.143010705729303
+        },
+        "linear": {
+          "psnr": 25.19021665437377,
+          "color_mae": 7.8055416742960615,
+          "aux_mae": 14.579452832539877,
+          "change_rmse": 27.159841289848288
+        },
+        "fixed": {
+          "psnr": 25.146834930961557,
+          "color_mae": 7.7968705495198565,
+          "aux_mae": 14.51647424697876,
+          "change_rmse": 27.182072852630572
+        },
+        "absolute": {
+          "psnr": 25.133150783967043,
+          "color_mae": 7.521597385406494,
+          "aux_mae": 14.38711150487264,
+          "change_rmse": 27.1373378623239
+        },
+        "motion": {
+          "psnr": 25.14941796678612,
+          "color_mae": 7.549069722493489,
+          "aux_mae": 14.404632568359375,
+          "change_rmse": 27.124474278967902
+        }
+      }
+    },
+    "cement": {
+      "source": "cement_leveling.blend",
+      "sha256": "23e56662a794daa1ad2baa7f40f886553b896890fb2a59fbfab2fc6ddae9a29d",
+      "size": 512,
+      "pool": [
+        0,
+        12,
+        25,
+        37,
+        50,
+        62,
+        74,
+        87,
+        99
+      ],
+      "test": [
+        6,
+        19,
+        31,
+        43,
+        56,
+        68,
+        80,
+        93
+      ],
+      "packages": {
+        "full": {
+          "bytes": 257114,
+          "seconds": 6.900627600000007,
+          "sha256": {
+            "curves.npz": "01978870c66f35979d0e0206748c368c64c48cc52711ac0970fd0951c75fc084",
+            "material.ntc": "d81f0153b0a5bcf640c024cb778a93e8a88c2fc6f46b8b7114f23e273687c4d1"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 255876,
+          "fit_seconds": 0.274575300001743,
+          "sha256": {
+            "curves.npz": "ed7ac8b9a4c301ccf250af672c6b890280886a9943dad25b9c7943e2fad3dce2",
+            "material.ntc": "d81f0153b0a5bcf640c024cb778a93e8a88c2fc6f46b8b7114f23e273687c4d1"
+          }
+        },
+        "fixed": {
+          "bytes": 256884,
+          "fit_seconds": 0.26838990000032936,
+          "sha256": {
+            "curves.npz": "fd3751a87c4d1870f733e3452a3254078139d0f93a2ba55650efb6b72c203839",
+            "material.ntc": "d81f0153b0a5bcf640c024cb778a93e8a88c2fc6f46b8b7114f23e273687c4d1"
+          }
+        },
+        "absolute": {
+          "bytes": 256884,
+          "fit_seconds": 0.33001789999980247,
+          "sha256": {
+            "curves.npz": "6207b13ff86b7eaed0c7fb0c091da97c6937f282ce933bfe89330271d8b176f1",
+            "material.ntc": "d81f0153b0a5bcf640c024cb778a93e8a88c2fc6f46b8b7114f23e273687c4d1"
+          }
+        },
+        "motion": {
+          "bytes": 256884,
+          "fit_seconds": 0.5098570000009204,
+          "sha256": {
+            "curves.npz": "a33e90f71b0cfe291dff033579532866c8671367f9383fc888acaa40d6cd84b6",
+            "material.ntc": "d81f0153b0a5bcf640c024cb778a93e8a88c2fc6f46b8b7114f23e273687c4d1"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 27.911242822671323,
+          "color_mae": 3.2899703979492188,
+          "aux_mae": 5.747235933939616,
+          "change_rmse": 11.25965142078338
+        },
+        "linear": {
+          "psnr": 27.918771124515942,
+          "color_mae": 3.285724957784017,
+          "aux_mae": 5.738022009531657,
+          "change_rmse": 11.246204295800686
+        },
+        "fixed": {
+          "psnr": 27.924776404334647,
+          "color_mae": 3.2437613805135093,
+          "aux_mae": 5.627947012583415,
+          "change_rmse": 11.267435214088465
+        },
+        "absolute": {
+          "psnr": 28.009746320238623,
+          "color_mae": 3.2441329956054688,
+          "aux_mae": 5.550050576527913,
+          "change_rmse": 11.154450733024165
+        },
+        "motion": {
+          "psnr": 28.032568999977055,
+          "color_mae": 3.249763329823812,
+          "aux_mae": 5.57057507832845,
+          "change_rmse": 11.11414922716377
+        }
+      }
+    },
+    "agedwood": {
+      "source": "wood_aging.blend",
+      "sha256": "aed74ae04c861edf3360aca4250236a02b7c6bf2dc9658e1e2924ed32f10ddaa",
+      "size": 512,
+      "pool": [
+        0,
+        12,
+        25,
+        37,
+        50,
+        62,
+        74,
+        87,
+        99
+      ],
+      "test": [
+        6,
+        19,
+        31,
+        43,
+        56,
+        68,
+        80,
+        93
+      ],
+      "packages": {
+        "full": {
+          "bytes": 257114,
+          "seconds": 6.8357676999985415,
+          "sha256": {
+            "curves.npz": "28c2a7a8f94d2b7700f3a3029a5ab896bac1862b963472ac394fa4bbddddf5a5",
+            "material.ntc": "ad5e3b4d7e2b4a91f0cb172b3a4b2165b100398a39ef458ab561a68eea5c8e4f"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 255876,
+          "fit_seconds": 0.12350379999770666,
+          "sha256": {
+            "curves.npz": "10113b9629709ab729e9110eb7e69ea235758e2237e82db2927a7ba9843e253a",
+            "material.ntc": "ad5e3b4d7e2b4a91f0cb172b3a4b2165b100398a39ef458ab561a68eea5c8e4f"
+          }
+        },
+        "fixed": {
+          "bytes": 256884,
+          "fit_seconds": 0.23297159999856376,
+          "sha256": {
+            "curves.npz": "ef706efbb34880e2d895398ea76bc79c24b5eb63ec493486866323a4e7392580",
+            "material.ntc": "ad5e3b4d7e2b4a91f0cb172b3a4b2165b100398a39ef458ab561a68eea5c8e4f"
+          }
+        },
+        "absolute": {
+          "bytes": 256884,
+          "fit_seconds": 0.3271574000027613,
+          "sha256": {
+            "curves.npz": "970fd2b9e17fa45615cbf97ab95371ab5617877b69d991236b98162c0b124fda",
+            "material.ntc": "ad5e3b4d7e2b4a91f0cb172b3a4b2165b100398a39ef458ab561a68eea5c8e4f"
+          }
+        },
+        "motion": {
+          "bytes": 256884,
+          "fit_seconds": 0.3318626000000222,
+          "sha256": {
+            "curves.npz": "1100b288cf67cdd646715bb20ce7745eb84260734feed65b111b950dbea2a877",
+            "material.ntc": "ad5e3b4d7e2b4a91f0cb172b3a4b2165b100398a39ef458ab561a68eea5c8e4f"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 40.33200730340774,
+          "color_mae": 1.559138298034668,
+          "aux_mae": 2.836190859476725,
+          "change_rmse": 1.2026172157816752
+        },
+        "linear": {
+          "psnr": 40.33468325311836,
+          "color_mae": 1.557535966237386,
+          "aux_mae": 2.8342021306355796,
+          "change_rmse": 1.201972128944011
+        },
+        "fixed": {
+          "psnr": 40.35362950008074,
+          "color_mae": 1.5536988576253254,
+          "aux_mae": 2.826210339864095,
+          "change_rmse": 1.1946682781872149
+        },
+        "absolute": {
+          "psnr": 40.37116049520616,
+          "color_mae": 1.5494715372721355,
+          "aux_mae": 2.8135302861531577,
+          "change_rmse": 1.1919036179125746
+        },
+        "motion": {
+          "psnr": 40.3748202301176,
+          "color_mae": 1.5490558942159016,
+          "aux_mae": 2.819655259450277,
+          "change_rmse": 1.195880391465951
+        }
+      }
+    },
+    "leather": {
+      "source": "leather_aging.blend",
+      "sha256": "49df8e4109e1f66462d94a9273330278c71b71337e8e033fcb0a4503d7b8ef30",
+      "size": 512,
+      "pool": [
+        0,
+        12,
+        25,
+        37,
+        50,
+        62,
+        74,
+        87,
+        99
+      ],
+      "test": [
+        6,
+        19,
+        31,
+        43,
+        56,
+        68,
+        80,
+        93
+      ],
+      "packages": {
+        "full": {
+          "bytes": 257114,
+          "seconds": 6.894228299999668,
+          "sha256": {
+            "curves.npz": "b726fba0fe27262b55db3af3ae36cb48bb7f71e6c98525f892a609a9d00a7daf",
+            "material.ntc": "043264985e3d16d523a2ecb0dc475f3ec9e5981f8449752f42ba776143efd92f"
+          },
+          "rate": 7.5,
+          "steps": 20000,
+          "seed": 43
+        },
+        "linear": {
+          "bytes": 255876,
+          "fit_seconds": 0.21261709999816958,
+          "sha256": {
+            "curves.npz": "ead03c211966db70735d2a9ad85d6d22c42c44b068d8c699fb1a5bd422d211ba",
+            "material.ntc": "043264985e3d16d523a2ecb0dc475f3ec9e5981f8449752f42ba776143efd92f"
+          }
+        },
+        "fixed": {
+          "bytes": 256884,
+          "fit_seconds": 0.2294078000013542,
+          "sha256": {
+            "curves.npz": "22bfbb91609a3e4eed900aea9a78f6199e9bc46f126205f342f396908753ffe2",
+            "material.ntc": "043264985e3d16d523a2ecb0dc475f3ec9e5981f8449752f42ba776143efd92f"
+          }
+        },
+        "absolute": {
+          "bytes": 256884,
+          "fit_seconds": 0.29916899999807356,
+          "sha256": {
+            "curves.npz": "2d9150fd1de445cf7685a90d1ca564355f7f308d743779ea12390f38de9b4544",
+            "material.ntc": "043264985e3d16d523a2ecb0dc475f3ec9e5981f8449752f42ba776143efd92f"
+          }
+        },
+        "motion": {
+          "bytes": 256884,
+          "fit_seconds": 0.37253919999784557,
+          "sha256": {
+            "curves.npz": "96b90b1d6245ca4a2e95233133b36fcc077103ea9127b4e34c0f4a5e43c5f64e",
+            "material.ntc": "043264985e3d16d523a2ecb0dc475f3ec9e5981f8449752f42ba776143efd92f"
+          }
+        }
+      },
+      "scores": {
+        "full": {
+          "psnr": 33.49909988139974,
+          "color_mae": 2.5686925252278647,
+          "aux_mae": 6.128145217895508,
+          "change_rmse": 2.3788295356797406
+        },
+        "linear": {
+          "psnr": 33.51160312163871,
+          "color_mae": 2.5622946421305337,
+          "aux_mae": 6.115764141082764,
+          "change_rmse": 2.373034590414273
+        },
+        "fixed": {
+          "psnr": 33.53546398186409,
+          "color_mae": 2.5588536262512207,
+          "aux_mae": 6.1114193598429365,
+          "change_rmse": 2.3667302405186854
+        },
+        "absolute": {
+          "psnr": 33.685213473437926,
+          "color_mae": 2.5600798924764,
+          "aux_mae": 6.0374649365743,
+          "change_rmse": 2.34766334135643
+        },
+        "motion": {
+          "psnr": 33.69069800007323,
+          "color_mae": 2.5559043884277344,
+          "aux_mae": 6.025012493133545,
+          "change_rmse": 2.337997870469672
+        }
+      }
+    }
+  }
+}
