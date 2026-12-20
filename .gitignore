@@ -9,6 +9,7 @@ __pycache__/
 *.pem
 
 # Generated experiment artifacts
+archive/superseded/
 outputs/runs/
 checkpoints/*/
 checkpoints/*.pt

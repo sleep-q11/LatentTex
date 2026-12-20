@@ -1,0 +1,31 @@
+[project]
+name = "latenttex"
+version = "0.1.0"
+description = "Experiments in neural texture representation and compression"
+requires-python = "==3.11.*"
+dependencies = [
+    "torch==2.11.0+cu128",
+    "torchvision==0.26.0+cu128",
+    "numpy==2.4.6",
+    "pillow==13.0.0",
+    "pyyaml==6.0.3",
+    "moderngl==5.13.0",
+    "glfw==2.11.1",
+    "imgui-bundle==1.93.101",
+    "pyopengl==4.0.0",
+    "ispc-texcomp==1.0.1",
+    "texture2ddecoder==1.0.6",
+    "flip-evaluator==1.7",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }

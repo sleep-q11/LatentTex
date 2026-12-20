@@ -1,0 +1,1272 @@
+[
+  {
+    "source": "configs",
+    "destination": "archive/legacy/configs",
+    "files": 14,
+    "bytes": 4789,
+    "index": "8099a710934cefe6f567dbd76b16197c08242332244617b53f86adc72fb8e69b"
+  },
+  {
+    "source": "models",
+    "destination": "archive/legacy/models",
+    "files": 8,
+    "bytes": 21190,
+    "index": "569500989579d9a285d2aa0883d780789366e47c283c98f9c43451de62e25932"
+  },
+  {
+    "source": "checkpoints",
+    "destination": "archive/legacy/checkpoints",
+    "files": 1,
+    "bytes": 1855798,
+    "index": "a85475e5ebf2b970001e732cf1fc5dba9d66ebe6c3aa6df095515679159590bc"
+  },
+  {
+    "source": "data/samples",
+    "destination": "archive/legacy/data/samples",
+    "files": 1,
+    "bytes": 4098,
+    "index": "25f85b4a8cfb0c9d6a656e6f6083ecf7fbf599c6297dc09480857db775c0cf3b"
+  },
+  {
+    "source": "viewer",
+    "destination": "archive/legacy/viewer",
+    "files": 83,
+    "bytes": 709363,
+    "index": "b37540345acfbff0fe397f616aeeddd17414c570d60efff65d41be3e6fbecb50"
+  },
+  {
+    "source": "outputs/encoded",
+    "destination": "archive/legacy/outputs/encoded",
+    "files": 2,
+    "bytes": 14251,
+    "index": "afe3f53360b2636b68c0bc8a00a90c9dc940461c641fa7a0042dcd454382c448"
+  },
+  {
+    "source": "outputs/metrics",
+    "destination": "archive/legacy/outputs/metrics",
+    "files": 2,
+    "bytes": 16179,
+    "index": "7ed70daef06a31ec194ab4161f3231f10364866ab224e81dcc53d5c9f8c0c23e"
+  },
+  {
+    "source": "outputs/visualizations",
+    "destination": "archive/legacy/outputs/visualizations",
+    "files": 1,
+    "bytes": 67757,
+    "index": "46fe7562225be4ee5098f05b2e2d07f7c45135d6e770803bd56b7ad18540b1c8"
+  },
+  {
+    "source": "outputs/reconstructed",
+    "destination": "archive/legacy/outputs/reconstructed",
+    "files": 3,
+    "bytes": 233759,
+    "index": "c1c3338255cf017f9e9f4c0182b8ef882f3fd216d0333a83192b8959e2dc8aac"
+  },
+  {
+    "source": "DECODER.md",
+    "destination": "archive/legacy/DECODER.md",
+    "files": 1,
+    "bytes": 10150,
+    "index": "cb4352c50e95a6abeb568f62634b57b63d20bddf581797a067f833ce0a55ffd1"
+  },
+  {
+    "source": "LatentTex-12.cmd",
+    "destination": "archive/legacy/LatentTex-12.cmd",
+    "files": 1,
+    "bytes": 153,
+    "index": "5d8f8ee43dd7a2a2b1d466c662faef0fe6262a6370368470ead2cb7cb6b1d16c",
+    "bytes_before_path_update": 147
+  },
+  {
+    "source": "LatentTex-24.cmd",
+    "destination": "archive/legacy/LatentTex-24.cmd",
+    "files": 1,
+    "bytes": 98,
+    "index": "8b583e14217a69570fcd1d121cfb04daed9d7e7d834e168e9d172986fd41b3b7",
+    "bytes_before_path_update": 92
+  },
+  {
+    "source": "LatentTex-2K.cmd",
+    "destination": "archive/legacy/LatentTex-2K.cmd",
+    "files": 1,
+    "bytes": 101,
+    "index": "ec2f7661e4ed98de8ebc921d5ac110b98dbff1bcce30f64f7b1cc80317d7e5ee",
+    "bytes_before_path_update": 95
+  },
+  {
+    "source": "LatentTex-4K.cmd",
+    "destination": "archive/legacy/LatentTex-4K.cmd",
+    "files": 1,
+    "bytes": 105,
+    "index": "c55c3f145714540ee64759c9583a0b9b25c755972140140c8d2a0bb6b0ef3a96",
+    "bytes_before_path_update": 99
+  },
+  {
+    "source": "LatentTex-BC1.cmd",
+    "destination": "archive/legacy/LatentTex-BC1.cmd",
+    "files": 1,
+    "bytes": 95,
+    "index": "1882394ecb53ee87dfb4fbbc6d99466808271e22d26904863199cfb644c6722c",
+    "bytes_before_path_update": 89
+  },
+  {
+    "source": "LatentTex-Bistro.cmd",
+    "destination": "archive/legacy/LatentTex-Bistro.cmd",
+    "files": 1,
+    "bytes": 96,
+    "index": "21749e4319fdd45486cf6146e5a8026da5dba35c497fa8dae7b8494f8f0c80fe",
+    "bytes_before_path_update": 90
+  },
+  {
+    "source": "LatentTex-Film.cmd",
+    "destination": "archive/legacy/LatentTex-Film.cmd",
+    "files": 1,
+    "bytes": 103,
+    "index": "4e40255416e1f459dac73a28f766dba10195b3964f5b21b5af09b4559358bd5d",
+    "bytes_before_path_update": 97
+  },
+  {
+    "source": "LatentTex-Studio.cmd",
+    "destination": "archive/legacy/LatentTex-Studio.cmd",
+    "files": 1,
+    "bytes": 97,
+    "index": "b3c7fe9c57277e3990194f0318847216443b11814f89590d6bce0c0ec4aa6c01",
+    "bytes_before_path_update": 91
+  },
+  {
+    "source": "LatentTex-第一阶段完成报告.md",
+    "destination": "archive/legacy/LatentTex-第一阶段完成报告.md",
+    "files": 1,
+    "bytes": 11006,
+    "index": "01865c08d1043aaa24c00a79e9e3e3c03c8d60310009d22284b14f68dcac55ac"
+  },
+  {
+    "source": "LatentTex-第二阶段启动报告.md",
+    "destination": "archive/legacy/LatentTex-第二阶段启动报告.md",
+    "files": 1,
+    "bytes": 8234,
+    "index": "d1974f2eeb983bae1c2bec4a21d041c3933f10f1474cb9516d8aebb07fa900db"
+  },
+  {
+    "source": "LatentTex.cmd",
+    "destination": "archive/legacy/LatentTex.cmd",
+    "files": 1,
+    "bytes": 89,
+    "index": "17495fd587712749b9616efd7f547a242a45e7038adcdee96b6b0cef08f092fd",
+    "bytes_before_path_update": 83
+  },
+  {
+    "source": "PBR_2C.md",
+    "destination": "archive/legacy/PBR_2C.md",
+    "files": 1,
+    "bytes": 6079,
+    "index": "5d36256fae1094f6cc24d9d678155ab445e83e002a5c2d18fce0ae0c46ab20a9"
+  },
+  {
+    "source": "PBR_STUDY.md",
+    "destination": "archive/legacy/PBR_STUDY.md",
+    "files": 1,
+    "bytes": 3449,
+    "index": "df65b512591e3844170fc69748903921caa9c9b99ee0b3d12bdda571cb3388cb"
+  },
+  {
+    "source": "PHASE1.md",
+    "destination": "archive/legacy/PHASE1.md",
+    "files": 1,
+    "bytes": 3763,
+    "index": "8a4d0e3558acc34d7427ee28367c6b3e232009b5253584a85f6d358624576e62"
+  },
+  {
+    "source": "PHASE2.md",
+    "destination": "archive/legacy/PHASE2.md",
+    "files": 1,
+    "bytes": 7293,
+    "index": "2b9e0a61cce32e198bcf30f548b30ec1ba07af552fcac931e9e2046ec6f1dd1f"
+  },
+  {
+    "source": "PROJECT_HANDOFF.md",
+    "destination": "archive/legacy/PROJECT_HANDOFF.md",
+    "files": 1,
+    "bytes": 7460,
+    "index": "87329d624c8f15ca3ea202471458610b651b3ba174671c2aa1234c34117ab823"
+  },
+  {
+    "source": "PROJECT_HANDOFF_2L.md",
+    "destination": "archive/legacy/PROJECT_HANDOFF_2L.md",
+    "files": 1,
+    "bytes": 5405,
+    "index": "2606a770f133e7d38ae9ec064f772602ca1aed8d1f0083dbc750f27c4f26554e"
+  },
+  {
+    "source": "README.md",
+    "destination": "archive/legacy/README.md",
+    "files": 1,
+    "bytes": 9110,
+    "index": "72cb67f23b8a61ce415804edc123f95a20f2fae59ce095c7885c7a4fdb67709f"
+  },
+  {
+    "source": "RGB_STUDY.md",
+    "destination": "archive/legacy/RGB_STUDY.md",
+    "files": 1,
+    "bytes": 6533,
+    "index": "cc6829ab2defe0abdacded728752c89ef929a2bc79c8ea4fc07c97eeaf8bf57b"
+  },
+  {
+    "source": "scripts/ablate_material.py",
+    "destination": "archive/legacy/scripts/ablate_material.py",
+    "files": 1,
+    "bytes": 5088,
+    "index": "ab051e2962fdccd2a3d76f3e5c58a91e183d68923b07cd62dfeda5bfe404e6c1"
+  },
+  {
+    "source": "scripts/bench_prefit.py",
+    "destination": "archive/legacy/scripts/bench_prefit.py",
+    "files": 1,
+    "bytes": 2551,
+    "index": "ddecaf400dd93120fef5c2725defc5ba9f97dedb394dcb7451c5514cd9e94092"
+  },
+  {
+    "source": "scripts/bistro_data.py",
+    "destination": "archive/legacy/scripts/bistro_data.py",
+    "files": 1,
+    "bytes": 2682,
+    "index": "ff9621dd4695fe7f8bf60857e68b490239bdbfdf80347f31888638ccae5d3900"
+  },
+  {
+    "source": "scripts/bistro_fit.py",
+    "destination": "archive/legacy/scripts/bistro_fit.py",
+    "files": 1,
+    "bytes": 4399,
+    "index": "b14927b7419af56638221948ebc9f6f70a518ed49c1c5ffd738482f4051922b0"
+  },
+  {
+    "source": "scripts/bistro_mesh.py",
+    "destination": "archive/legacy/scripts/bistro_mesh.py",
+    "files": 1,
+    "bytes": 3313,
+    "index": "879b2744399c6c29e4704a4b615cc0d0ae7973369f97d0bd6cd46a6e2b50e109"
+  },
+  {
+    "source": "scripts/budget.html",
+    "destination": "archive/legacy/scripts/budget.html",
+    "files": 1,
+    "bytes": 8516,
+    "index": "10f5bc334935c1797f041db009c1586cb54673a8bd9de3e22eeac3838742787e"
+  },
+  {
+    "source": "scripts/cohort.html",
+    "destination": "archive/legacy/scripts/cohort.html",
+    "files": 1,
+    "bytes": 6455,
+    "index": "056d5c9155520ca4227b655f9ca33467536a954caa0c763786875e4092444c51"
+  },
+  {
+    "source": "scripts/cohort_data.py",
+    "destination": "archive/legacy/scripts/cohort_data.py",
+    "files": 1,
+    "bytes": 4235,
+    "index": "89ae0a17e6dcc094d7f5b5c4b51380f339ac776a2afe03306b398bfc627f20f8"
+  },
+  {
+    "source": "scripts/compare_shifts.py",
+    "destination": "archive/legacy/scripts/compare_shifts.py",
+    "files": 1,
+    "bytes": 3446,
+    "index": "79056413f985697568980ee1b192a6c58830cb109377cdfdabac5f8a8ae0a8fa"
+  },
+  {
+    "source": "scripts/compress.py",
+    "destination": "archive/legacy/scripts/compress.py",
+    "files": 1,
+    "bytes": 1217,
+    "index": "bb4d0124b2b784133cc91ba4703ccc412b55553db34a4c8fbbfda87c8cf66051"
+  },
+  {
+    "source": "scripts/decode_material.py",
+    "destination": "archive/legacy/scripts/decode_material.py",
+    "files": 1,
+    "bytes": 651,
+    "index": "ffadb4df1d06cf8adb2794218a6b6e4e89b5d2f0754eaf5eac9dcdcd20566c8d"
+  },
+  {
+    "source": "scripts/decompress.py",
+    "destination": "archive/legacy/scripts/decompress.py",
+    "files": 1,
+    "bytes": 1311,
+    "index": "81a9317c08395c7715d28058ada40f6af99e498ecf0d7d15a665073399c5fc4f"
+  },
+  {
+    "source": "scripts/encode_ntc.py",
+    "destination": "archive/legacy/scripts/encode_ntc.py",
+    "files": 1,
+    "bytes": 1580,
+    "index": "f8ed976a57fb81c1971cc0a70294d6c250cb097c77a847bdafe72a47033d2b77"
+  },
+  {
+    "source": "scripts/encode_pbr.py",
+    "destination": "archive/legacy/scripts/encode_pbr.py",
+    "files": 1,
+    "bytes": 2413,
+    "index": "038de84ca5f0873318e055d5584127595dad0d07db8a38e10f1ceea24a50d590"
+  },
+  {
+    "source": "scripts/evaluate.py",
+    "destination": "archive/legacy/scripts/evaluate.py",
+    "files": 1,
+    "bytes": 6079,
+    "index": "5d36256fae1094f6cc24d9d678155ab445e83e002a5c2d18fce0ae0c46ab20a9"
+  },
+  {
+    "source": "scripts/evaluate_sweep.py",
+    "destination": "archive/legacy/scripts/evaluate_sweep.py",
+    "files": 1,
+    "bytes": 6216,
+    "index": "8a9e87ac5a3f772fcf1364ca44601a1a5e407e2f0b3c7a93f01c98663711d780"
+  },
+  {
+    "source": "scripts/film.html",
+    "destination": "archive/legacy/scripts/film.html",
+    "files": 1,
+    "bytes": 10400,
+    "index": "e95b8b9c54d4e232228ef7d4a78a43f9fdb6a05b247108d009c6a0b09ae9b496"
+  },
+  {
+    "source": "scripts/film_report.py",
+    "destination": "archive/legacy/scripts/film_report.py",
+    "files": 1,
+    "bytes": 1785,
+    "index": "121baa7b3316e468a5e5fca2b421e560243e8bb7066396143e4aee4177d20e9b"
+  },
+  {
+    "source": "scripts/fit_bcf.py",
+    "destination": "archive/legacy/scripts/fit_bcf.py",
+    "files": 1,
+    "bytes": 3794,
+    "index": "20a735cc352219d492c85099e9b05dee7fc6ef8d085719be49666a71600e0186"
+  },
+  {
+    "source": "scripts/fit_cohort.py",
+    "destination": "archive/legacy/scripts/fit_cohort.py",
+    "files": 1,
+    "bytes": 1172,
+    "index": "4f21d26a4558b29a917fda731ffdcb30d84c8c6411ab901fca951126fc5bae4f"
+  },
+  {
+    "source": "scripts/fit_native.py",
+    "destination": "archive/legacy/scripts/fit_native.py",
+    "files": 1,
+    "bytes": 4577,
+    "index": "6089dd2641e30e969abaf10e6992852e1b268dea5595643c6bbcc500dba070a5"
+  },
+  {
+    "source": "scripts/fit_qat.py",
+    "destination": "archive/legacy/scripts/fit_qat.py",
+    "files": 1,
+    "bytes": 4695,
+    "index": "edec480c73bc817f012d9b8226ca2f8d60cf08e6a1ab044285e4f12991877e94"
+  },
+  {
+    "source": "scripts/holdout.py",
+    "destination": "archive/legacy/scripts/holdout.py",
+    "files": 1,
+    "bytes": 3085,
+    "index": "2c9bfad0c501233e3aecc1e124a25c78ee48e17629f2645f876945a8261c1e6d"
+  },
+  {
+    "source": "scripts/hybrid.py",
+    "destination": "archive/legacy/scripts/hybrid.py",
+    "files": 1,
+    "bytes": 2408,
+    "index": "c584509562a834443f8dc01e28497468caf964a9f6b326298d665edb1bd4458c"
+  },
+  {
+    "source": "scripts/inspect_latent.py",
+    "destination": "archive/legacy/scripts/inspect_latent.py",
+    "files": 1,
+    "bytes": 1560,
+    "index": "63914f24a6634a0a05fe378a7de1f80b2b03ff23c5d641260fb96840db401c92"
+  },
+  {
+    "source": "scripts/layout.html",
+    "destination": "archive/legacy/scripts/layout.html",
+    "files": 1,
+    "bytes": 6048,
+    "index": "1bfb9a57a91c50bba9e0901c81f3ffa07673d7a6c38230f5ea11b42b76019d4c"
+  },
+  {
+    "source": "scripts/make_samples.py",
+    "destination": "archive/legacy/scripts/make_samples.py",
+    "files": 1,
+    "bytes": 1353,
+    "index": "e1476f1cbc26f7cfaae2f691be0c9672aae7c0a0d875fa858474db804de77ab8"
+  },
+  {
+    "source": "scripts/native.html",
+    "destination": "archive/legacy/scripts/native.html",
+    "files": 1,
+    "bytes": 6999,
+    "index": "c471adb9a9e96f20243fae2a872618783741c4fe69c8ce89b38f0e1059c5d8c9"
+  },
+  {
+    "source": "scripts/native4k.py",
+    "destination": "archive/legacy/scripts/native4k.py",
+    "files": 1,
+    "bytes": 4752,
+    "index": "4c3a87859dc0d6c8aa5ff9f7bcf976d568c897da110df8fbcf16f9af3d24b25a"
+  },
+  {
+    "source": "scripts/ntc.html",
+    "destination": "archive/legacy/scripts/ntc.html",
+    "files": 1,
+    "bytes": 12333,
+    "index": "981475d080fbc0a71e1839b4b6e08ecb81420cf8f16cc2e26b044fb780c6b47a"
+  },
+  {
+    "source": "scripts/ntc_bc.py",
+    "destination": "archive/legacy/scripts/ntc_bc.py",
+    "files": 1,
+    "bytes": 1391,
+    "index": "85ae34d29b183a1cbba5ba71118923b2f3669537f8ad659088da7586ecb1a7e7"
+  },
+  {
+    "source": "scripts/ntc_fit.py",
+    "destination": "archive/legacy/scripts/ntc_fit.py",
+    "files": 1,
+    "bytes": 8173,
+    "index": "ef64ef377e5e53b7ef7687364b111d8de1be29b935f680bb9e8bb94ff334462f",
+    "bytes_before_path_update": 8100
+  },
+  {
+    "source": "scripts/ntc_long.py",
+    "destination": "archive/legacy/scripts/ntc_long.py",
+    "files": 1,
+    "bytes": 2700,
+    "index": "1edc028816d872679fd0e90ac256363806264edabdd181036c8bd3afb88b1cea"
+  },
+  {
+    "source": "scripts/ntc_sources.py",
+    "destination": "archive/legacy/scripts/ntc_sources.py",
+    "files": 1,
+    "bytes": 2828,
+    "index": "ac7c3d4f7672ea98d8f3ec4152b08e6df8301cd4643c2b004250dc44643fe955"
+  },
+  {
+    "source": "scripts/ntc_timing.py",
+    "destination": "archive/legacy/scripts/ntc_timing.py",
+    "files": 1,
+    "bytes": 1659,
+    "index": "8bd395515f84e13eade9e5f3da95581abc278e0b5d0973eb692a13e0b2d445fb"
+  },
+  {
+    "source": "scripts/paired_check.py",
+    "destination": "archive/legacy/scripts/paired_check.py",
+    "files": 1,
+    "bytes": 2562,
+    "index": "9ce8e319a4e62cb540febee4429be5cfcb65cd7c2ce755199517fe1e37bb33c6"
+  },
+  {
+    "source": "scripts/prepare_pbr.py",
+    "destination": "archive/legacy/scripts/prepare_pbr.py",
+    "files": 1,
+    "bytes": 2181,
+    "index": "055f4e2ed2a52574016232ec33a0240c51a3f9886a8259df3d395be263eb53b8"
+  },
+  {
+    "source": "scripts/prepare_rgb.py",
+    "destination": "archive/legacy/scripts/prepare_rgb.py",
+    "files": 1,
+    "bytes": 3948,
+    "index": "0285fc4b794f5b9534df725fce37dbbcc8b9456808620b3d9dcb4ea4a0d8ae7b"
+  },
+  {
+    "source": "scripts/report_ablation.py",
+    "destination": "archive/legacy/scripts/report_ablation.py",
+    "files": 1,
+    "bytes": 6389,
+    "index": "a8972301f38a1652a9e423a8a725b0504d174fde6e16cb9179437f41cbe1e4f6"
+  },
+  {
+    "source": "scripts/report_allocation.py",
+    "destination": "archive/legacy/scripts/report_allocation.py",
+    "files": 1,
+    "bytes": 5593,
+    "index": "def52b1e0ba62dad60cf3429039242ea8fffa35500d94e911549ad0c83a93524"
+  },
+  {
+    "source": "scripts/report_budget.py",
+    "destination": "archive/legacy/scripts/report_budget.py",
+    "files": 1,
+    "bytes": 5554,
+    "index": "7b69ad0ddfa9c8460ee9d36ce55c32eabcb27fbbf586d53621cbbcbdc8e9b5c9"
+  },
+  {
+    "source": "scripts/report_cohort.py",
+    "destination": "archive/legacy/scripts/report_cohort.py",
+    "files": 1,
+    "bytes": 3416,
+    "index": "1a8a6edd39373408d73313819d935e94d116b54075b9ba56cbcf3bf4f2f2aa37"
+  },
+  {
+    "source": "scripts/report_holdout.py",
+    "destination": "archive/legacy/scripts/report_holdout.py",
+    "files": 1,
+    "bytes": 4086,
+    "index": "e57cfa620cbd472315a37c2b7c8f44305024bd321bf90f764edffcbc6b575984"
+  },
+  {
+    "source": "scripts/report_layout.py",
+    "destination": "archive/legacy/scripts/report_layout.py",
+    "files": 1,
+    "bytes": 8143,
+    "index": "780bd7346706a00461d5d3f2f00494d70984865b2a33524f4f43ff1e5021d17e"
+  },
+  {
+    "source": "scripts/report_material.py",
+    "destination": "archive/legacy/scripts/report_material.py",
+    "files": 1,
+    "bytes": 6074,
+    "index": "ca09c335e77f3d33f2ae11d9d99385abbc6111871ddd901690e0d661af85ab75"
+  },
+  {
+    "source": "scripts/report_native.py",
+    "destination": "archive/legacy/scripts/report_native.py",
+    "files": 1,
+    "bytes": 1692,
+    "index": "899ad6adfd61b501ac83c560505f949f53e27725007976cc6de1c52d5acd7626"
+  },
+  {
+    "source": "scripts/report_ntc.py",
+    "destination": "archive/legacy/scripts/report_ntc.py",
+    "files": 1,
+    "bytes": 5233,
+    "index": "cbedf0d2d15e9e87b6e60654ec2e1c71ae855e5fcf8fd68a9dff58d953de9a72"
+  },
+  {
+    "source": "scripts/report_street.py",
+    "destination": "archive/legacy/scripts/report_street.py",
+    "files": 1,
+    "bytes": 3559,
+    "index": "aa94ea43253be5284710fc4514e784f0bb621ae0fdc824d50d1044ba0ecb86e3"
+  },
+  {
+    "source": "scripts/report_views.py",
+    "destination": "archive/legacy/scripts/report_views.py",
+    "files": 1,
+    "bytes": 5358,
+    "index": "5a6a3f5d95bad92e47d0729e6cdf7499a93001c790e37866287b2322ac525e52"
+  },
+  {
+    "source": "scripts/score_qat.py",
+    "destination": "archive/legacy/scripts/score_qat.py",
+    "files": 1,
+    "bytes": 2836,
+    "index": "b9c9ea77605061bedbca86ecd5f2586abbeacde774ac7b07ede15e6791bacb45"
+  },
+  {
+    "source": "scripts/street.html",
+    "destination": "archive/legacy/scripts/street.html",
+    "files": 1,
+    "bytes": 6789,
+    "index": "1f90e21eaee81e04bba65b4eb4b876bd2457203e51ed2b99c752342720b9ef4a"
+  },
+  {
+    "source": "scripts/studio_job.py",
+    "destination": "archive/legacy/scripts/studio_job.py",
+    "files": 1,
+    "bytes": 3273,
+    "index": "63cc667d889ab3613fca44c5f8968ae07a805d1a15ad8c4a6038dccda5bbe2ab"
+  },
+  {
+    "source": "scripts/sweep_report.py",
+    "destination": "archive/legacy/scripts/sweep_report.py",
+    "files": 1,
+    "bytes": 8139,
+    "index": "299d046b467d2a56242d52d6ba4111fb5dfb31283d16874b5c074708fc78f2e0"
+  },
+  {
+    "source": "scripts/train.py",
+    "destination": "archive/legacy/scripts/train.py",
+    "files": 1,
+    "bytes": 4807,
+    "index": "a2621c103eed6d86dcfac2f9e0b38d5d2c4e2bad7f48c2054217355e0c0b15e7"
+  },
+  {
+    "source": "scripts/train_material.py",
+    "destination": "archive/legacy/scripts/train_material.py",
+    "files": 1,
+    "bytes": 4017,
+    "index": "5a177e12064a827f6fe8b099be2ea5c5215ba9b7b7d93f486478b739be899670"
+  },
+  {
+    "source": "scripts/train_sweep.py",
+    "destination": "archive/legacy/scripts/train_sweep.py",
+    "files": 1,
+    "bytes": 1944,
+    "index": "0110af9b72606f289f8bf34ebd29cf32e4962af2c29795b43d7a4efabd5a4223"
+  },
+  {
+    "source": "scripts/views.html",
+    "destination": "archive/legacy/scripts/views.html",
+    "files": 1,
+    "bytes": 7134,
+    "index": "eb0090393119d56d2e5f028ce62760911ad68b1032338f981ffd4844d3c4870d"
+  },
+  {
+    "source": "scripts/views_data.py",
+    "destination": "archive/legacy/scripts/views_data.py",
+    "files": 1,
+    "bytes": 2688,
+    "index": "9fc78801aca87fee204d95e381a455014b5c847eaa9999d54e8d39df87e3b637"
+  },
+  {
+    "source": "scripts/views_report.py",
+    "destination": "archive/legacy/scripts/views_report.py",
+    "files": 1,
+    "bytes": 1925,
+    "index": "9d021409baf9f47e781eaddb08ddb78877347d1b5baca885088a47e72da15fe2"
+  },
+  {
+    "source": "scripts/wall.html",
+    "destination": "archive/legacy/scripts/wall.html",
+    "files": 1,
+    "bytes": 7913,
+    "index": "a25c52001645e8cb133cf29cb3e6f4f68f2c40df959f56b10f7b29f87d0137a9"
+  },
+  {
+    "source": "scripts/wall_report.py",
+    "destination": "archive/legacy/scripts/wall_report.py",
+    "files": 1,
+    "bytes": 2962,
+    "index": "cb444162db9a7f82d47d94d767740905ffe28ee735c720dcd5b7228246a4f905"
+  },
+  {
+    "source": "src/allocation.py",
+    "destination": "archive/legacy/src/allocation.py",
+    "files": 1,
+    "bytes": 1628,
+    "index": "bc5dd6b0ac918ffdea795e176910aa07ba7c14284b157e32a94e171313e5984c"
+  },
+  {
+    "source": "src/bcf.py",
+    "destination": "archive/legacy/src/bcf.py",
+    "files": 1,
+    "bytes": 2417,
+    "index": "53c1daf8f19d463e793fb5f69b43d9bb766637b593de5e7ce8907491fa45ede4"
+  },
+  {
+    "source": "src/bcn.py",
+    "destination": "archive/legacy/src/bcn.py",
+    "files": 1,
+    "bytes": 2029,
+    "index": "6f2075e372785a26abcc15b21a8d374dd1fd8d38f7bc75dee55695528d45f94c"
+  },
+  {
+    "source": "src/bistro.py",
+    "destination": "archive/legacy/src/bistro.py",
+    "files": 1,
+    "bytes": 2544,
+    "index": "1eda393fee14b2c2b800cb639b08836b07dde0320ff3652095c869941da84faf"
+  },
+  {
+    "source": "src/budget.py",
+    "destination": "archive/legacy/src/budget.py",
+    "files": 1,
+    "bytes": 1989,
+    "index": "1d68071f2aed925e546faed4ff2ddaf05ced0fda753c18d0fc3f4cf610a09403"
+  },
+  {
+    "source": "src/codec.py",
+    "destination": "archive/legacy/src/codec.py",
+    "files": 1,
+    "bytes": 2467,
+    "index": "39568a5c8fa5955c767e61e33f0f21388fa4d024bd04bf64d33bbb8c5f8a2827"
+  },
+  {
+    "source": "src/dataset.py",
+    "destination": "archive/legacy/src/dataset.py",
+    "files": 1,
+    "bytes": 1718,
+    "index": "353a9f382aa9bb257be04b0a1aa5872f0f6df393b2aa5bb16716b49c9299f0d2"
+  },
+  {
+    "source": "src/material.py",
+    "destination": "archive/legacy/src/material.py",
+    "files": 1,
+    "bytes": 4274,
+    "index": "2b9fd677ba5e1441de3fd04ab7200634ec1e31a65509e391f3e2f223976cfe5b"
+  },
+  {
+    "source": "src/metrics.py",
+    "destination": "archive/legacy/src/metrics.py",
+    "files": 1,
+    "bytes": 1477,
+    "index": "d5d672d95b18212c11f28e75acc42e6d1824ebe4d37fa6e0aa0cbca6d6020917"
+  },
+  {
+    "source": "src/ntc_select.py",
+    "destination": "archive/legacy/src/ntc_select.py",
+    "files": 1,
+    "bytes": 1896,
+    "index": "a1caf2579c97af26db2d423f58e7ddaef10ef2ee3990582aa62e4db94822368e"
+  },
+  {
+    "source": "src/packed.py",
+    "destination": "archive/legacy/src/packed.py",
+    "files": 1,
+    "bytes": 2027,
+    "index": "2535beedb84e00bc459a9ba0f230dd4922c4b313817f36ddd66b098dc93c8a1c"
+  },
+  {
+    "source": "src/prefit.py",
+    "destination": "archive/legacy/src/prefit.py",
+    "files": 1,
+    "bytes": 2669,
+    "index": "4afb8e4528a1dacf843a6bf208a540d73f641c77a2a9335e688a99d65d5534d8"
+  },
+  {
+    "source": "src/utils.py",
+    "destination": "archive/legacy/src/utils.py",
+    "files": 1,
+    "bytes": 3507,
+    "index": "53899e3df5f286879aa80718d4e52563330a3e1e67f62e31fc2d733cefa587ea"
+  },
+  {
+    "source": "src/view_policy.py",
+    "destination": "archive/legacy/src/view_policy.py",
+    "files": 1,
+    "bytes": 1465,
+    "index": "1460b88891e70294582441a6c400b79620c401e3778164e62f63deb9990e3ed1"
+  },
+  {
+    "source": "STUDIO.md",
+    "destination": "archive/legacy/STUDIO.md",
+    "files": 1,
+    "bytes": 2311,
+    "index": "6a082a29be09e79103803db7f00c0dda469e915a59a2f5b6095ee59eddca83bd"
+  },
+  {
+    "source": "tests/test_ablation.py",
+    "destination": "archive/legacy/tests/test_ablation.py",
+    "files": 1,
+    "bytes": 3031,
+    "index": "b1f44c770d0266e9827af04977b49e450fadd5fa7a5658ff706ede5eade5f8d0"
+  },
+  {
+    "source": "tests/test_allocation.py",
+    "destination": "archive/legacy/tests/test_allocation.py",
+    "files": 1,
+    "bytes": 1594,
+    "index": "5cd5c9408caa977fc0a4a9c975fc186a145fdbd224d3314f20a68aa91051fe65"
+  },
+  {
+    "source": "tests/test_bcf.py",
+    "destination": "archive/legacy/tests/test_bcf.py",
+    "files": 1,
+    "bytes": 1449,
+    "index": "f188d8819f4416de5c564239f2102d58c55513f3f6c49fe2f57b9715a1544f1c"
+  },
+  {
+    "source": "tests/test_bistro.py",
+    "destination": "archive/legacy/tests/test_bistro.py",
+    "files": 1,
+    "bytes": 2386,
+    "index": "ed0564f39df33bba0f7676c4f5548b6b9884aace615aa4667ae6431d3a6136e6"
+  },
+  {
+    "source": "tests/test_budget.py",
+    "destination": "archive/legacy/tests/test_budget.py",
+    "files": 1,
+    "bytes": 2335,
+    "index": "ffc1955338be3d9667a72219d51425cdbd2d2933f3673cc6679816b2119afb49"
+  },
+  {
+    "source": "tests/test_codec.py",
+    "destination": "archive/legacy/tests/test_codec.py",
+    "files": 1,
+    "bytes": 3733,
+    "index": "9ba1162c8376a59246654addf1c22ca50bb1c09e67537c33dc177b590d8c7964"
+  },
+  {
+    "source": "tests/test_cohort.py",
+    "destination": "archive/legacy/tests/test_cohort.py",
+    "files": 1,
+    "bytes": 1206,
+    "index": "d8c246bc0edd80b1385ce7572b34e39ee1d351d0bc7e690c915532331df4fbd3"
+  },
+  {
+    "source": "tests/test_core.py",
+    "destination": "archive/legacy/tests/test_core.py",
+    "files": 1,
+    "bytes": 1471,
+    "index": "52d797e568ce9e7bf88d4e42ed691736a81fb25fce9c3971f0f7e5414fd55c49"
+  },
+  {
+    "source": "tests/test_decoder.py",
+    "destination": "archive/legacy/tests/test_decoder.py",
+    "files": 1,
+    "bytes": 1149,
+    "index": "95f255118beb1e35d8e64e6e4c513a4e0af8bac6541189e7acf5e691c3c9c32e"
+  },
+  {
+    "source": "tests/test_film.py",
+    "destination": "archive/legacy/tests/test_film.py",
+    "files": 1,
+    "bytes": 2493,
+    "index": "21535125c37edeff0cf4761f51965f2c3604a119d0a91606dbceff1e6deb4c79"
+  },
+  {
+    "source": "tests/test_holdout.py",
+    "destination": "archive/legacy/tests/test_holdout.py",
+    "files": 1,
+    "bytes": 1628,
+    "index": "bc5dd6b0ac918ffdea795e176910aa07ba7c14284b157e32a94e171313e5984c"
+  },
+  {
+    "source": "tests/test_layout.py",
+    "destination": "archive/legacy/tests/test_layout.py",
+    "files": 1,
+    "bytes": 2351,
+    "index": "f3a19461b3a93adbaad992d13f9b79c11892c8beef5a5e90436b9f7a64a42c9c"
+  },
+  {
+    "source": "tests/test_material.py",
+    "destination": "archive/legacy/tests/test_material.py",
+    "files": 1,
+    "bytes": 1922,
+    "index": "26216a54275bba5ee5843d218435c360f5beee6807056e0af16a10c7c22e0229"
+  },
+  {
+    "source": "tests/test_native.py",
+    "destination": "archive/legacy/tests/test_native.py",
+    "files": 1,
+    "bytes": 2883,
+    "index": "77aabaf10f999f63c9cdf2009abfa9161639eef98388afa80ab14257a01ae2a7"
+  },
+  {
+    "source": "tests/test_ntc.py",
+    "destination": "archive/legacy/tests/test_ntc.py",
+    "files": 1,
+    "bytes": 3800,
+    "index": "5bfbea0e66eddf52d6ff9a333287e6cffc7746483c68ac42e50cc5a6045b0e89"
+  },
+  {
+    "source": "tests/test_packed.py",
+    "destination": "archive/legacy/tests/test_packed.py",
+    "files": 1,
+    "bytes": 2091,
+    "index": "3759039323178fcfc11732527fa016f52c5a992569632ca85c8b61f426952662"
+  },
+  {
+    "source": "tests/test_prefit.py",
+    "destination": "archive/legacy/tests/test_prefit.py",
+    "files": 1,
+    "bytes": 1506,
+    "index": "766935f9c99e59a360ab55409a47fc52b15d00fa3bf2649da08bcf39f07ffcd2"
+  },
+  {
+    "source": "tests/test_qat.py",
+    "destination": "archive/legacy/tests/test_qat.py",
+    "files": 1,
+    "bytes": 2105,
+    "index": "4ce344eed2549674e8c30d4d258343190437e9245ea2a75c79156f7add1764d6"
+  },
+  {
+    "source": "tests/test_studio.py",
+    "destination": "archive/legacy/tests/test_studio.py",
+    "files": 1,
+    "bytes": 2502,
+    "index": "be9153144f7f6007e4db64be4aefeaa4915ceeebac459ce32c541fb964866f8c"
+  },
+  {
+    "source": "tests/test_views.py",
+    "destination": "archive/legacy/tests/test_views.py",
+    "files": 1,
+    "bytes": 3268,
+    "index": "6f4475b51bf15ae49a0e025b19ee5dce5305f43684c6fb7eb0e5429eeeb07eab"
+  },
+  {
+    "source": "tests/test_wall.py",
+    "destination": "archive/legacy/tests/test_wall.py",
+    "files": 1,
+    "bytes": 1972,
+    "index": "a88080d45cacd2adb5fbda4523adebc60081b110f1247e68e2a4f128bdd0fd40"
+  },
+  {
+    "source": "VIEWER.md",
+    "destination": "archive/legacy/VIEWER.md",
+    "files": 1,
+    "bytes": 9351,
+    "index": "ae61ad2d24f4ec5d4567c40abfc279cffb72ec1647ccee888f5902dd292d3e10"
+  },
+  {
+    "source": "scripts/studio_renderer.py",
+    "destination": "archive/legacy/scripts/studio_renderer.py",
+    "files": 1,
+    "bytes": 1637,
+    "index": "77d4d4d0f13a3aefc31eed65fb30f3fcc219ea6beba7c60c846a1a6234526b1e"
+  },
+  {
+    "source": "research/2e",
+    "destination": "archive/legacy/research/2e",
+    "files": 13,
+    "bytes": 95716,
+    "index": "90f5553073068a929a640f11c14f7a19920507657707090ad800ac1bac8b18d1"
+  },
+  {
+    "source": "research/2f",
+    "destination": "archive/legacy/research/2f",
+    "files": 19,
+    "bytes": 288180,
+    "index": "e7c157b20c0cd4dcab41e656ac820bb307db8c9e081f579736779996d725da7e"
+  },
+  {
+    "source": "research/2g",
+    "destination": "archive/legacy/research/2g",
+    "files": 20,
+    "bytes": 173905,
+    "index": "6bdb5075bc6d6fad8570fec09d808c981a9fba1c4567d1948b553187fabcb2c8"
+  },
+  {
+    "source": "research/2h",
+    "destination": "archive/legacy/research/2h",
+    "files": 57,
+    "bytes": 810899,
+    "index": "884648c6e1e8d2212215852f1b88fd338ba77cb89a3de23ec9cf681f34c238dc"
+  },
+  {
+    "source": "research/2i",
+    "destination": "archive/legacy/research/2i",
+    "files": 24,
+    "bytes": 676699,
+    "index": "b004412105870641fa5b68846d184ed1a8caf1fbe9bcc9bb6046bdfae6b5ed05"
+  },
+  {
+    "source": "research/2j",
+    "destination": "archive/legacy/research/2j",
+    "files": 35,
+    "bytes": 131798,
+    "index": "b408eb090e4ea4dad77a78a84cd7d8a30a5bac9ea40d1859d3a3a1711486810c"
+  },
+  {
+    "source": "research/2k",
+    "destination": "archive/legacy/research/2k",
+    "files": 29,
+    "bytes": 1742451,
+    "index": "783042cc1a09579e1834bfc9cc3bf7074d6e3ff7ca7b1baca8297a5822631404"
+  },
+  {
+    "source": "research/2l",
+    "destination": "archive/legacy/research/2l",
+    "files": 80,
+    "bytes": 2248257,
+    "index": "dc6191ffc1c5793f2a7b981acd24b8705cb2e79b91d67ccb06d9253b44285853"
+  },
+  {
+    "source": "research/2l_film",
+    "destination": "archive/legacy/research/2l_film",
+    "files": 9,
+    "bytes": 72794,
+    "index": "88e3aa917ee52cca770642b71f8367537b8c091b2f97696364b3a231ab69fbea"
+  },
+  {
+    "source": "research/2m",
+    "destination": "archive/legacy/research/2m",
+    "files": 8,
+    "bytes": 89955,
+    "index": "e7457a0ba719fa178141a2b1a0825268d8a57d70464f6ea0ddd77a52d450d90b"
+  },
+  {
+    "source": "research/2n",
+    "destination": "archive/legacy/research/2n",
+    "files": 29,
+    "bytes": 273524,
+    "index": "cb1bfb928838239a60b66bb4ef2ac7d5510f448c2057724df022c43eddbede26"
+  },
+  {
+    "source": "data/processed/bistro",
+    "destination": "archive/legacy/data/processed/bistro",
+    "files": 175,
+    "bytes": 1280571090,
+    "index": "4683006a955a8cd45c9841d6d7389237d27f353fae5b1f077792545acd45830f"
+  },
+  {
+    "source": "data/processed/demo",
+    "destination": "archive/legacy/data/processed/demo",
+    "files": 12,
+    "bytes": 346214,
+    "index": "e0d138082a22cdd79bc45effb66004b3c265321ed3f0575d152960b62813f5d7"
+  },
+  {
+    "source": "data/processed/ntc_fresh",
+    "destination": "archive/legacy/data/processed/ntc_fresh",
+    "files": 45,
+    "bytes": 46905417,
+    "index": "c6575ffc8633360bc2a9c408556f49ea24e2b316a5d82129905697e80c76f394"
+  },
+  {
+    "source": "data/processed/pbr",
+    "destination": "archive/legacy/data/processed/pbr",
+    "files": 256,
+    "bytes": 92040984,
+    "index": "8bd9923f44733c20406e7d0bd178506561f5d491a145c6500c7d8d35d8d813c6"
+  },
+  {
+    "source": "data/processed/real_rgb",
+    "destination": "archive/legacy/data/processed/real_rgb",
+    "files": 37,
+    "bytes": 11242872,
+    "index": "7c6091a48f71020cc0cc73010f265cd90e0ee27d55542beb8248602355b1db9e"
+  },
+  {
+    "source": "outputs/runs/allocation36",
+    "destination": "archive/legacy/outputs/runs/allocation36",
+    "files": 561,
+    "bytes": 153466643,
+    "index": "551adf03d7f3f5738a597d7bbe32c158eb1475c9935e11ec103a8c3e9a9eaee5"
+  },
+  {
+    "source": "outputs/runs/bcf_220",
+    "destination": "archive/legacy/outputs/runs/bcf_220",
+    "files": 41,
+    "bytes": 778364,
+    "index": "4b3c2a7f245e2ad719cf8b53929790080e60184991417bc05d2dc2ec15bfe3b2"
+  },
+  {
+    "source": "outputs/runs/bcf_results",
+    "destination": "archive/legacy/outputs/runs/bcf_results",
+    "files": 7,
+    "bytes": 1615835,
+    "index": "0c1453c848d253c6e421eb9b4212f888c0dedd1c98d46c55f4cf8726f805a03f"
+  },
+  {
+    "source": "outputs/runs/bistro",
+    "destination": "archive/legacy/outputs/runs/bistro",
+    "files": 16623,
+    "bytes": 2890570677,
+    "index": "e54e119b304b81628763d22223fdb2a3057a7a163f99b0688a2d8be5c7b221cc"
+  },
+  {
+    "source": "outputs/runs/budget36",
+    "destination": "archive/legacy/outputs/runs/budget36",
+    "files": 12761,
+    "bytes": 877573187,
+    "index": "dcb2d5f4f8b505c30a7d84c347c8a11455934e2b596dd2c42bad60d8a736d071"
+  },
+  {
+    "source": "outputs/runs/cohort24",
+    "destination": "archive/legacy/outputs/runs/cohort24",
+    "files": 2745,
+    "bytes": 90260897,
+    "index": "3bad7361aaa27173538f511f42024fd36aa9862ef89690085787a01e923c12fc"
+  },
+  {
+    "source": "outputs/runs/custom1920",
+    "destination": "archive/legacy/outputs/runs/custom1920",
+    "files": 131,
+    "bytes": 1621593,
+    "index": "c2923a210cda525a6223db0db5a365456cbf18fc913e2534b5558cbd607e8c8f"
+  },
+  {
+    "source": "outputs/runs/decoder_a",
+    "destination": "archive/legacy/outputs/runs/decoder_a",
+    "files": 3,
+    "bytes": 19292,
+    "index": "ca7e1056b0cead886c90d3d3f2a34e540c3114e34ab4711136b9c6b6a900a0a7"
+  },
+  {
+    "source": "outputs/runs/decoder_b",
+    "destination": "archive/legacy/outputs/runs/decoder_b",
+    "files": 3,
+    "bytes": 25156,
+    "index": "a6a2a7b2cd3d6a52d6a15669a5b629d2d070c977215233769898dea23886f953"
+  },
+  {
+    "source": "outputs/runs/decoder_c",
+    "destination": "archive/legacy/outputs/runs/decoder_c",
+    "files": 3,
+    "bytes": 25210,
+    "index": "7e22d4b00986e306e4bb068f38a0346de27687f1a79b05918b443f6d7a7b1360"
+  },
+  {
+    "source": "outputs/runs/decoder_quality",
+    "destination": "archive/legacy/outputs/runs/decoder_quality",
+    "files": 2,
+    "bytes": 691657,
+    "index": "907d6689a565fb317e6bb27d46473de415e08b4009ffe6e81a7e9664b6936c12"
+  },
+  {
+    "source": "outputs/runs/fp32-multi",
+    "destination": "archive/legacy/outputs/runs/fp32-multi",
+    "files": 36,
+    "bytes": 5448202,
+    "index": "adebe727f2e2b54eac7913b3d076604c76469bc0d4f177a2f46c51109a215a85"
+  },
+  {
+    "source": "outputs/runs/fp32-single",
+    "destination": "archive/legacy/outputs/runs/fp32-single",
+    "files": 17,
+    "bytes": 3623227,
+    "index": "b1d0f4e40bc5b2260930bc27480d73fbf4625a24710c33d0902df9a9f19482c7"
+  },
+  {
+    "source": "outputs/runs/holdout12",
+    "destination": "archive/legacy/outputs/runs/holdout12",
+    "files": 1017,
+    "bytes": 27824628,
+    "index": "e9b8b4921e7c30f81f3bd88bad2cc6c90479b47568f650916273e79360be2194"
+  },
+  {
+    "source": "outputs/runs/layout36",
+    "destination": "archive/legacy/outputs/runs/layout36",
+    "files": 392,
+    "bytes": 13626038,
+    "index": "06dab33c8dd54bcc002be7c23f75869eec9f8546bcf27c3e792dd3f1056c5849"
+  },
+  {
+    "source": "outputs/runs/multi",
+    "destination": "archive/legacy/outputs/runs/multi",
+    "files": 36,
+    "bytes": 5455319,
+    "index": "d9cade4c89180e35cfd4148a65f35cdc31e17ad721cb7b21d9c92c13704b3f5e"
+  },
+  {
+    "source": "outputs/runs/ntc_2n",
+    "destination": "archive/legacy/outputs/runs/ntc_2n",
+    "files": 14,
+    "bytes": 12693451,
+    "index": "59745d5746a194254c09b25c78ad179de41b7d8c6ab9fec07e357757b2abeb25"
+  },
+  {
+    "source": "outputs/runs/ntc_2n_v1",
+    "destination": "archive/legacy/outputs/runs/ntc_2n_v1",
+    "files": 2142,
+    "bytes": 2753287892,
+    "index": "4a7e442ff08654ac39725da6b8f06bfbaa89551db6010bcfc1b75f5cb96e48cc"
+  },
+  {
+    "source": "outputs/runs/ntc_pilot",
+    "destination": "archive/legacy/outputs/runs/ntc_pilot",
+    "files": 20,
+    "bytes": 18283478,
+    "index": "f17ff6849a40932badbd7724289d1d4daf15a0cf5fc9fb952031e6af7797b677"
+  },
+  {
+    "source": "outputs/runs/one_brick",
+    "destination": "archive/legacy/outputs/runs/one_brick",
+    "files": 10,
+    "bytes": 1396029,
+    "index": "2695a66f068295b0a7800c9a89cb15892b0aced2eef42c44e649122908f0808b"
+  },
+  {
+    "source": "outputs/runs/pbr_2c",
+    "destination": "archive/legacy/outputs/runs/pbr_2c",
+    "files": 3868,
+    "bytes": 38763376,
+    "index": "4436ef39ccd235e0213c769835262b9da492d8e4117daf9a7c1d66b985a505d7"
+  },
+  {
+    "source": "outputs/runs/pbr_2c_repeat",
+    "destination": "archive/legacy/outputs/runs/pbr_2c_repeat",
+    "files": 773,
+    "bytes": 14431932,
+    "index": "1559816fd98a374bca664daa928681ccf427cd70f6bab06df2787b0ad0136328"
+  },
+  {
+    "source": "outputs/runs/pbr_grid_v1",
+    "destination": "archive/legacy/outputs/runs/pbr_grid_v1",
+    "files": 531,
+    "bytes": 22660397,
+    "index": "7ac32955e1ca3fb5b796b9e58b917fb960cc043c34c9df323b5fb3c9ad82e140"
+  },
+  {
+    "source": "outputs/runs/prefit_serial",
+    "destination": "archive/legacy/outputs/runs/prefit_serial",
+    "files": 333,
+    "bytes": 14843680,
+    "index": "f4a21cdef588d81226f5c580fea46c126a3102244c0fa8f55ac6221a9cc895ba"
+  },
+  {
+    "source": "outputs/runs/prefit_smoke",
+    "destination": "archive/legacy/outputs/runs/prefit_smoke",
+    "files": 14,
+    "bytes": 100822,
+    "index": "31d95faffd302747198d284788de4cb0f499d08022cf7f5c69c533545d869789"
+  },
+  {
+    "source": "outputs/runs/qat_1k",
+    "destination": "archive/legacy/outputs/runs/qat_1k",
+    "files": 116,
+    "bytes": 31091461,
+    "index": "02af8fc43a6ef577cb50543a0b9b706e19642be9c66748cd1f5726fb99ce80ef"
+  },
+  {
+    "source": "outputs/runs/qat_v1",
+    "destination": "archive/legacy/outputs/runs/qat_v1",
+    "files": 256,
+    "bytes": 2411179,
+    "index": "2555984b2ef04918c856643198cd5f6cc4c61e03227bae5cd296451105732708"
+  },
+  {
+    "source": "outputs/runs/qat_v2",
+    "destination": "archive/legacy/outputs/runs/qat_v2",
+    "files": 286,
+    "bytes": 5284400,
+    "index": "c10d7020dfefa7883d6532133bc3a808cec2ba32c828ff01506e0ea8829a2f11"
+  },
+  {
+    "source": "outputs/runs/rgb_sweep",
+    "destination": "archive/legacy/outputs/runs/rgb_sweep",
+    "files": 1522,
+    "bytes": 115410926,
+    "index": "9b0a12e314a594e3e1fe603ad19065ff5c3e2233886094066ea6dcdcb071ce8b"
+  },
+  {
+    "source": "outputs/runs/single",
+    "destination": "archive/legacy/outputs/runs/single",
+    "files": 17,
+    "bytes": 3622712,
+    "index": "b31087a870e42787e0456358b46c8597ea279be16cf696bd58f0530eba3fc8a4"
+  },
+  {
+    "source": "outputs/runs/studio",
+    "destination": "archive/legacy/outputs/runs/studio",
+    "files": 648,
+    "bytes": 54459538,
+    "index": "55a97df1ee397dc846d032ddda359658bf1d8e478b4f30967f1bda1fc58bc29c"
+  },
+  {
+    "source": "outputs/runs/views12",
+    "destination": "archive/legacy/outputs/runs/views12",
+    "files": 1009,
+    "bytes": 12979233,
+    "index": "7bebb0d4ab502f97fd0dbc2aec218fad2cd4555e2b1aa55d09c8c74f582eda8c"
+  },
+  {
+    "source": "outputs/runs/views12_clean",
+    "destination": "archive/legacy/outputs/runs/views12_clean",
+    "files": 2441,
+    "bytes": 308410179,
+    "index": "f8c694aa767c748c9866823736842d35164d3f7945c35e9254b8d5b254400f04"
+  },
+  {
+    "source": "outputs/runs/rust_pca_v1",
+    "destination": "archive/superseded/rust_pca_v1",
+    "files": 69,
+    "bytes": 89335290,
+    "index": "71a25fecbb5b7d2b8bf8d79ea78d5c0d634550a1ff4e2b4c379a05919be4c3f9"
+  },
+  {
+    "source": "outputs/runs/ucl_probe",
+    "destination": "archive/superseded/ucl_probe",
+    "files": 9,
+    "bytes": 4957574,
+    "index": "c2adace08fe568e5a0afe7f5d31ca50796f6e937a77096621829ef4601320ade"
+  },
+  {
+    "source": "outputs/runs/rust_pca_v2/invalid_interpolation_do_not_use",
+    "destination": "archive/superseded/rust_pca_v2/invalid_interpolation_do_not_use",
+    "files": 462,
+    "bytes": 257335345,
+    "index": "143a5e1921baae24747a0310a78ff0ac1666eb9826bd8a7c2678814e953f3a25"
+  }
+]

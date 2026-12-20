@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.env
+.env.*
+*.key
+*.pem
+
+# Generated experiment artifacts
+outputs/runs/
+checkpoints/*/
+checkpoints/*.pt
+outputs/encoded/*
+outputs/baselines/*
+outputs/reconstructed/*
+outputs/visualizations/*
+outputs/metrics/*
+data/processed/*
+
+# Keep directory placeholders
+!.gitkeep

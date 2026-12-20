@@ -13,6 +13,8 @@ from PIL import Image
 from scripts.ntc_sources import FRESH,HIGH,KEYS,PATH,PIN
 
 SDK = Path('outputs/runs/ntc_sdk/official')
+if not SDK.is_dir():
+    SDK = Path(__file__).resolve().parents[3] / SDK
 CLI = SDK/'bin/windows-x64/ntc-cli.exe'
 OUT = Path('outputs/runs/ntc_2n_v1')
 DEV = ['red_brick','wood_planks','rusty_metal_03','denim_fabric','concrete_floor_01','sand_01']

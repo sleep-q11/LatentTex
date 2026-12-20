@@ -1,0 +1,2 @@
+# Historical experiments stay in Git, outside default ripgrep searches.
+/archive/

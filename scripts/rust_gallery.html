@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LatentTex · 金属生锈动态压缩</title>
+<style>
+*{box-sizing:border-box}body{background:#14191e;color:#f5f0e9;max-width:1140px;padding:24px;margin:auto;font:15px/1.6 system-ui}
+h1{font-size:clamp(22px,3.2vw,34px);margin:10px 0}b,output,small{color:#ffb486}small{letter-spacing:2px}
+p{color:#b3bdc8;margin:6px 0 14px}section,header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}
+select,button{background:#282f37;border:1px solid #4c5357;border-radius:6px;color:white;padding:9px 12px;font:inherit}
+input{flex:1;min-width:140px;accent-color:#ffb486}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#202731;border-radius:6px}
+figcaption{margin:6px 0;color:#ced4db}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #333c43}th:first-child,td:first-child{text-align:left}
+h2{font-size:18px;margin-top:26px}a{color:#ffc7a1}button{cursor:pointer}
+@media(max-width:650px){body{padding:12px;font-size:12px}main{gap:6px}section{gap:5px}}
+</style>
+<small>LATENTTEX　 /　METAL RUSTING</small>
+<h1>金属生锈 · 动态材质重建</h1>
+<p>9 个采样帧参与压缩，8 个中间帧用来检验插值。拖动时间轴或使用方向键切换帧。点击图像查看原尺寸。</p>
+<header><select id="method" aria-label="方案"></select><select id="view" aria-label="视角"><option value="1">金属球</option><option value="0">正面光</option><option value="2">侧面光</option></select><b id="bytes"></b></header>
+<section><button id="prev">上一帧</button><input id="time" type="range" min="0" aria-label="时间"><button id="next">下一帧</button><output id="frame"></output></section>
+<main><figure><a id="left"><img alt="烘焙参考"></a><figcaption>参考 · Blender 烘焙贴图</figcaption></figure>
+<figure><a id="right"><img alt="压缩重建"></a><figcaption id="score"></figcaption></figure></main>
+<h2>三视角平均渲染 PSNR（dB）</h2>
+<table><thead><tr><th>方案</th><th>文件字节</th><th>采样帧</th><th>中间帧</th></tr></thead><tbody>@@ROWS@@</tbody></table>
+<p>画面为 512² 预渲染结果。高 PSNR、SSIM 和低 FLIP 表示更接近参考。时间轴按样本序号排列，插值按真实帧号。大小包含 PCA 重建表。<a href="scores.csv">逐帧测量</a></p>
+<p>素材来自 Chen Liu 与 Tobias Ritschel 的 <a href="https://doi.org/10.5522/04/27284667">UCL 动态材质场景</a>，经烘焙、压缩和渲染，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</p>
+<script>
+const data=@@DATA@@;
+const get=id=>document.getElementById(id), time=get('time'), method=get('method'), view=get('view');
+for(const [id,name] of Object.entries(data.names))method.add(new Option(name,id));
+time.max=data.frames.length-1;time.value=data.frames.indexOf(57);
+function refresh(){
+ const f=data.frames[Number(time.value)], folder=String(f).padStart(3,'0')+'/', key=method.value;
+ get('bytes').textContent=data.sizes[key].toLocaleString()+' B';
+ get('frame').textContent='第 '+f+' 帧 · '+(data.fitted.includes(f)?'采样':'插值');
+ for(const [side,stem] of [['left','ref'],['right',key]]){
+  const path=folder+stem+'_'+view.value+'.png', link=get(side);
+  link.href=path;link.firstElementChild.src=path;
+ }
+ get('score').textContent=data.scores[folder+key+'_'+view.value];
+}
+for(const elem of [time,method,view])elem.oninput=refresh;
+get('prev').onclick=()=>{time.stepDown();refresh()};
+get('next').onclick=()=>{time.stepUp();refresh()};
+refresh();
+</script></html>
