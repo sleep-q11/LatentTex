@@ -15,11 +15,12 @@ h2{font-size:18px;margin-top:26px}a{color:#ffc7a1}button{cursor:pointer}
 </style>
 <small>LATENTTEX　 /　METAL RUSTING</small>
 <h1>金属生锈 · 动态材质重建</h1>
-<p>9 个采样帧参与压缩，8 个中间帧用来检验插值。拖动时间轴或使用方向键切换帧。点击图像查看原尺寸。</p>
+<p id="summary"></p>
 <header><select id="method" aria-label="方案"></select><select id="view" aria-label="视角"><option value="1">金属球</option><option value="0">正面光</option><option value="2">侧面光</option></select><b id="bytes"></b></header>
 <section><button id="prev">上一帧</button><input id="time" type="range" min="0" aria-label="时间"><button id="next">下一帧</button><output id="frame"></output></section>
 <main><figure><a id="left"><img alt="烘焙参考"></a><figcaption>参考 · Blender 烘焙贴图</figcaption></figure>
 <figure><a id="right"><img alt="压缩重建"></a><figcaption id="score"></figcaption></figure></main>
+<div id="timing"></div>
 <h2>三视角平均渲染 PSNR（dB）</h2>
 <table><thead><tr><th>方案</th><th>文件字节</th><th>采样帧</th><th>中间帧</th></tr></thead><tbody>@@ROWS@@</tbody></table>
 <p>画面为 512² 预渲染结果。高 PSNR、SSIM 和低 FLIP 表示更接近参考。时间轴按样本序号排列，插值按真实帧号。大小包含 PCA 重建表。<a href="scores.csv">逐帧测量</a></p>
@@ -28,7 +29,16 @@ h2{font-size:18px;margin-top:26px}a{color:#ffc7a1}button{cursor:pointer}
 const data=@@DATA@@;
 const get=id=>document.getElementById(id), time=get('time'), method=get('method'), view=get('view');
 for(const [id,name] of Object.entries(data.names))method.add(new Option(name,id));
-time.max=data.frames.length-1;time.value=data.frames.indexOf(57);
+get('summary').textContent=data.fitted.length+' 个采样帧参与压缩，'+(data.frames.length-data.fitted.length)+' 个中间帧用来检验插值。拖动时间轴或使用方向键切换帧。点击图像查看原尺寸。';
+time.max=data.frames.length-1;time.value=data.frames.indexOf(data.coverage?53:57);
+if(data.coverage){
+ const path=(k,color,w)=>'<polyline points="'+data.coverage.map(a=>(48+9*a[0])+','+(208-a[k]*260)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>';
+ const labels=[0,25,50,75,99].map(x=>'<text x="'+(48+x*9)+'" y="231">'+x+'</text>').join('');
+ const ticks=[0,25,50,75].map(y=>'<path d="M48 '+(208-2.6*y)+'h891" stroke="#44505b"/><text x="22" y="'+(213-2.6*y)+'">'+y+'%</text>').join('');
+ get('timing').innerHTML='<h2>同一交付包能否保留锈蚀的先后顺序？</h2><p>固定为加权长训练包。纵轴为粗糙度超过 167.5 / 255 的像素占比，横轴为帧号。连线只连接端点与 16 个新实测时刻。</p>'+
+ '<svg viewBox="0 0 965 246" width="100%" role="img" aria-label="各帧粗糙度过阈值占比" fill="#dce5ed" text-anchor="middle">'+ticks+labels+path(3,'#74b1e1',3)+path(1,'#fff',6)+path(2,'#ff985b',3)+'<path id="cursor" stroke="#eee" stroke-dasharray="5 4"/></svg>'+
+ '<p>白线为烘焙参考，<b>橙线为九点插值</b>，<span style="color:#74b1e1">蓝线仅用首尾</span>。<span id="reading"></span></p><a href="../demo.html">打开交互材质实验台</a>';
+}
 function refresh(){
  const f=data.frames[Number(time.value)], folder=String(f).padStart(3,'0')+'/', key=method.value;
  get('bytes').textContent=data.sizes[key].toLocaleString()+' B';
@@ -38,6 +48,11 @@ function refresh(){
   link.href=path;link.firstElementChild.src=path;
  }
  get('score').textContent=data.scores[folder+key+'_'+view.value];
+ if(data.coverage){
+  get('cursor').setAttribute('d','M'+(48+f*9)+' 10V208');
+  const row=data.coverage.find(a=>a[0]===f);
+  get('reading').textContent=row?'第 '+f+' 帧依次为 '+row.slice(1).map(v=>(v*100).toFixed(2)+'%').join('、')+'。':'本帧为内部采样点，未纳入此图。';
+ }
 }
 for(const elem of [time,method,view])elem.oninput=refresh;
 get('prev').onclick=()=>{time.stepDown();refresh()};

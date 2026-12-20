@@ -87,7 +87,11 @@ def load_decoded(scratch, channels):
     return np.dstack([np.array(Image.open(p).convert('RGBA'))[:, :, :channels] for p in files])
 
 
-def encode(path, x, rate, meta=None):
+def encode(path, x, rate, meta=None, *, weights=None, steps=4000, seed=43):
+    if weights is not None:
+        weights = np.asarray(weights, dtype=float)
+        if weights.shape != (x.shape[2],) or not np.isfinite(weights).all() or (weights <= 0).any():
+            raise ValueError('Need one positive loss scale per channel')
     path.mkdir(parents=True)
     textures = []
     group = 4 if meta is not None else 3
@@ -96,19 +100,21 @@ def encode(path, x, rate, meta=None):
         Image.fromarray(x[:, :, i:i+group]).save(path/(name+'.png'), compress_level=1)
         textures.append(dict(name=name, fileName=name+'.png', isSRGB=meta is None and i==0,
                              channelSwizzle='RGBA'[:group]))
+        if weights is not None:
+            textures[-1]['lossFunctionScale'] = weights[i:i+group].tolist()
     save(path/'input.json', dict(textures=textures))
     package = path/'package'
     package.mkdir()
     if meta is not None:
         np.savez(package/'curves.npz', **meta)
-    log, seconds = invoke([path/'input.json', '-c', '-g', '-b', rate, '-S', 4000, '--randomSeed', 43,
-                           '--stepsPerIteration', 4000, '--gdeflate', 'none', '-o', package/'material.ntc'],
+    log, seconds = invoke([path/'input.json', '-c', '-g', '-b', rate, '-S', steps, '--randomSeed', seed,
+                           '--stepsPerIteration', min(4000, steps), '--gdeflate', 'none', '-o', package/'material.ntc'],
                           path/'encode.log')
     decoded = decode(package, path/'decoded')
     if decoded.shape != x.shape:
         raise ValueError((x.shape, decoded.shape))
     stats = dict(bytes=sum(p.stat().st_size for p in package.iterdir()), seconds=seconds,
-                 sha256={p.name:digest(p) for p in package.iterdir()}, rate=rate)
+                 sha256={p.name:digest(p) for p in package.iterdir()}, rate=rate, steps=steps, seed=seed)
     save(path/'stats.json', stats)
     print(path.name, stats['bytes'], round(seconds, 2), flush=True)
 

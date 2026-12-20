@@ -2,13 +2,19 @@
 
 我们研究如何把美术工具烘焙的多组 PBR 贴图交付为小型资产，让使用者按时间取出材质、调节变化进度并重新打光。当前案例为金属生锈。PCA 提取同一像素跨时间和通道的变化规律，NVIDIA RTXNTC 压缩空间系数图。
 
-**[打开本机 17 帧对照](outputs/runs/rust_pca_v2/verified/index.html)** · [实验报告与复跑方法](research/rust_pca/README.md) · [交接记录](PROJECT_HANDOFF.md)
+**[打开交互材质实验台](outputs/runs/rust_weights/demo.html)** · [25 帧对照与时间曲线](outputs/runs/rust_weights/verified/index.html) · [第 2 轮报告与复跑](research/rust_weights/README.md) · [交接记录](PROJECT_HANDOFF.md)
+
+把进度拉到第 53 帧，切换「九个时间点」与「只用首尾插值」。在同一个压缩包上，粗糙度越过中间值的像素占比分别为 14.57% 和 57.71%，烘焙参考为 14.60%。再拖动光源，观察同一进度下的高光。浏览器使用提前解码的 8 MiB 系数图，运行 WebGL 2 着色器。
+
+本轮九帧共用一个 [954,452 B 的材质包](outputs/runs/rust_weights/impact32/package)，比九份独立 NTC 节省 80.61%。在 16 个新增插值时间点上的渲染 PSNR 为 39.88 dB，九份独立 NTC 为 37.24 dB。等权长训练的时间误差略低，详细取舍见第 2 轮报告。
+
+## 第 1 轮基线
+
+[17 帧对照](outputs/runs/rust_pca_v2/verified/index.html) · [实验报告与复跑方法](research/rust_pca/README.md)
 
 第 39 帧没有参与拟合。下图从左至右分别是烘焙参考、PCA + NTC 质量档和首尾插值。
 
 ![第 39 帧生锈位置对照](outputs/runs/rust_pca_v2/verified/compare_039_1.png)
-
-## 当前基线
 
 | 交付方式 | 文件大小 | 8 个中间帧渲染 PSNR |
 |---|---:|---:|
@@ -25,10 +31,10 @@
 
 ```powershell
 & .\.venv\Scripts\python.exe -m unittest discover -s tests -q
-& .\.venv\Scripts\python.exe -m scripts.rust_pca --package outputs/runs/rust_pca_v2/k8_7.5/package --frame 39 --out outputs/runs/example_039
+& .\.venv\Scripts\python.exe -m scripts.rust_pca --package outputs/runs/rust_weights/impact32/package --frame 41.5 --out outputs/runs/example_041_5
 ```
 
-输出目录必须是新路径。只解码需要 [质量档本机文件](outputs/runs/rust_pca_v2/k8_7.5/package) 中的 `material.ntc` 和 `curves.npz`，以及官方解码环境。训练用 CUDA，解码用 Vulkan CoopVec，评分用 OpenGL 4.5 和 CUDA。
+输出目录必须是新路径。只解码需要 [第 2 轮本机文件](outputs/runs/rust_weights/impact32/package) 中的 `material.ntc` 和 `curves.npz`，以及官方解码环境。训练用 CUDA，解码用 Vulkan CoopVec，评分用 OpenGL 4.5 和 CUDA。
 
 - [RTXNTC v0.10.1-beta](https://github.com/NVIDIA-RTX/RTXNTC/releases/tag/v0.10.1-beta) 的 Windows x64 发行包解压至 `outputs/runs/ntc_sdk/official/`，其下应有 `bin/windows-x64/ntc-cli.exe` 与配套 DLL。编码前会检查 [CLI 哈希](scripts/rust_pca.py)。
 - 重新烘焙需要 Blender 和 [UCL 原始场景包](https://ndownloader.figshare.com/files/49944105)，解压至 `data/processed/ucl_ode/`。来源为 Chen Liu 和 Tobias Ritschel 的 [Dynamic Flash Video Data](https://doi.org/10.5522/04/27284667)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
