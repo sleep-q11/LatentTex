@@ -1,6 +1,14 @@
 # LatentTex · 动态 PBR 材质压缩
 
-我们研究如何把美术工具烘焙的多组 PBR 贴图交付为小型资产，让使用者按时间取出材质、调节变化进度并重新打光。当前案例为金属生锈。PCA 提取同一像素跨时间和通道的变化规律，NVIDIA RTXNTC 压缩空间系数图。
+我们研究如何把烘焙或采集的多组反射参数交付为小型资产，让使用者调节变化进度并重新打光。PCA 提取同一像素跨时间和通道的变化规律，NVIDIA RTXNTC 压缩空间系数图。
+
+## 雨停之后 · 动态天气
+
+**[打开四种地表的天气实验台](outputs/runs/weather_v1/index.html)** · [实验报告与复跑](research/weather/README.md) · [逐时刻评分](research/weather/scores.csv)
+
+点「局部阵雨」对照遮雨区和淋雨区，再试试「共用时钟」与「只用首尾」。三个 CAVE 实测干燥序列和一个 UCL 程序化湿沙样本共 74 个时刻，34 个留出。四套包共 667,040 B，相比每种材质各存五份独立 NTC 节省 67.12%。网页使用已解码系数，局部补水为外观控制。CAVE 样本仅限学术和研究用途。
+
+## 金属生锈
 
 **[打开交互材质实验台](outputs/runs/rust_weights/demo.html)** · [25 帧对照与时间曲线](outputs/runs/rust_weights/verified/index.html) · [第 2 轮报告与复跑](research/rust_weights/README.md) · [交接记录](PROJECT_HANDOFF.md)
 

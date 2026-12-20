@@ -138,16 +138,32 @@ def fit(out):
         encode(out/f'f{f:03d}', x, RATES[0])
 
 
+def write_surface(x, profile, out):
+    if profile == 'TS-v1':
+        # Preserve the CAVE parameterization instead of fabricating a GGX normal map.
+        codes = np.rint(x.clip(0, 255)).astype('f4') / 255
+        rgb = codes[:, :, :3]
+        kd = np.where(rgb<=.04045, rgb/12.92, ((rgb+.055)/1.055)**2.4)
+        np.savez(out/'reflectance.npz', Kd=kd, Ks=4*codes[:, :, 3]**2,
+                 Sigma=np.expm1(codes[:, :, 4]*np.float32(np.log(1025))))
+        return
+    if profile not in ('rust', 'ggx-v1'):
+        raise ValueError(profile)
+    base, xy, arm = maps(x)
+    if profile == 'ggx-v1':
+        arm[:, :, 2] = 0  # dielectric sand
+    z = np.sqrt(np.maximum(0, 1 - ((xy/127.5 - 1)**2).sum(2)))
+    normal = np.dstack((xy, np.rint(127.5*(1+z)).astype('u1')))
+    for name, a in zip(('Diffuse', 'nor_gl', 'arm'), (base, normal, arm)):
+        Image.fromarray(a).save(out/(name+'.png'))
+
+
 def restore(package, frame, out):
     out.mkdir(parents=True)
     q = decode(package, out/'decoded')
     with np.load(package/'curves.npz') as meta:
         x = synthesize(q*meta['step'] + meta['lo'], meta, frame)
-    base, xy, arm = maps(x)
-    z = np.sqrt(np.maximum(0, 1 - ((xy/127.5 - 1)**2).sum(2)))
-    normal = np.dstack((xy, np.rint(127.5*(1+z)).astype('u1')))
-    for name, a in zip(('Diffuse', 'nor_gl', 'arm'), (base, normal, arm)):
-        Image.fromarray(a).save(out/(name+'.png'))
+        write_surface(x, str(meta.get('profile','rust')), out)
 
 
 if __name__ == '__main__':

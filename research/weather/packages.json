@@ -1,0 +1,334 @@
+{
+  "sand/adaptive": {
+    "bytes": 256234,
+    "seconds": 6.77660300000025,
+    "sha256": {
+      "curves.npz": "e0e67ab13695d5f7d0a71025c818d76561f63617d7452723f710950effb1c675",
+      "material.ntc": "c382f08b6258b6640233521ec6067d8c91a33b2e871e52760aab64043b68be4b"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "sand/five": {
+    "bytes": 256234,
+    "seconds": 6.7792577000000165,
+    "sha256": {
+      "curves.npz": "2c8f5af3c6224a75e087bf7d21efc460c7443ee70da944b590e444553515bdbb",
+      "material.ntc": "9b7c710187d7c91d6cce540df9989b26029d98118ff8870a334f17752bbf4f2b"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "sand/full": {
+    "bytes": 257114,
+    "seconds": 6.857178400000066,
+    "sha256": {
+      "curves.npz": "7c21f83aac017eb967aaf7e08bf62e1fe06e33715b60ce4abac130c06c740e6e",
+      "material.ntc": "c567257ac3f2972f536439ca0f2ddba2f27222908f03719b6a3406c20950e678"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "sand/t0": {
+    "bytes": 153548,
+    "seconds": 1.4605044999998427,
+    "sha256": {
+      "material.ntc": "506260473ac3048e99f8d0c5a7dc474cf65289991d5c5582aeab4b283fb0981a"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "sand/t25": {
+    "bytes": 153548,
+    "seconds": 1.462749299999814,
+    "sha256": {
+      "material.ntc": "4e9614cee49ea073c36dfe8ff3fdcdc142290703191a363d6e218e848aa56329"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "sand/t50": {
+    "bytes": 153548,
+    "seconds": 1.4600928000004387,
+    "sha256": {
+      "material.ntc": "ff69bcce41b8d2a885a1fbb2d239674c15e51abcc62cc67880b9c3e3c4299703"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "sand/t74": {
+    "bytes": 153548,
+    "seconds": 1.4686897999999928,
+    "sha256": {
+      "material.ntc": "e97d7d673a767ea7727892f6f21f1454da34e2a17d36e52e074eba99210c33b0"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "sand/t99": {
+    "bytes": 153548,
+    "seconds": 1.4409530000002633,
+    "sha256": {
+      "material.ntc": "df8942bcff3c329657dac6260ce9bd936c5a541ba2215e6c7c6eb3e5450aa6ac"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "rock/adaptive": {
+    "bytes": 140298,
+    "seconds": 6.794604000000163,
+    "sha256": {
+      "curves.npz": "3a1ebfe3effdae0cfc55b93c6be715634dcd3d97a3daf55a3ffaf3c8024b72ed",
+      "material.ntc": "47880c0852703b3f817c6ce32003d8f5f9412ca2f1dce10dab7175301628677c"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "rock/five": {
+    "bytes": 140298,
+    "seconds": 6.695406800000001,
+    "sha256": {
+      "curves.npz": "f20bdb97d35bbb5fccc5b6412351aea0c7ae8017641144204ed2f815413fa179",
+      "material.ntc": "43de2c47b65eb6e75a15dbc5d4b67babbd5d3c1370d509e0dc0716ed89b06774"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "rock/full": {
+    "bytes": 140518,
+    "seconds": 6.775332299999718,
+    "sha256": {
+      "curves.npz": "27e4df7a8d57cef84108fd4ca987ee2c093178ca023763df2555b436b768804d",
+      "material.ntc": "8a9df83ba473b5aa67f51a6ba5a13f9f11bac0d5df231a60ad0fac6e7fa052b6"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "rock/t0": {
+    "bytes": 86736,
+    "seconds": 1.5419146999997793,
+    "sha256": {
+      "material.ntc": "f5cbfd5541ba13960d0da45c28f6018dab8fe9170bd2f3352e889b5fc31c78f4"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "rock/t1032": {
+    "bytes": 86736,
+    "seconds": 1.5353477000003295,
+    "sha256": {
+      "material.ntc": "c014c0f6516ad8de811a8428fba0585632958b5f58eb4349cf61cc6d89b00490"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "rock/t1272": {
+    "bytes": 86736,
+    "seconds": 1.5475252000001092,
+    "sha256": {
+      "material.ntc": "e99ab5cb4dd9a20e067dad1c56b6563aa6fc386893b6aa2463f4edead2400ccd"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "rock/t236": {
+    "bytes": 86736,
+    "seconds": 1.5451646000001347,
+    "sha256": {
+      "material.ntc": "b6d2422d58cad14a0a111865491521ec22e7ac163de987fbb980e4370bf56cac"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "rock/t713": {
+    "bytes": 86736,
+    "seconds": 1.5315178000000742,
+    "sha256": {
+      "material.ntc": "d45dd85fd3eb2a18201587329fb41a070cc020f4adca5664f82a28db0274dc16"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "wood/adaptive": {
+    "bytes": 182090,
+    "seconds": 6.8580409000001055,
+    "sha256": {
+      "curves.npz": "9fd694005432f30678a3ced129c00845c0ec82bcc59f2d9a3a62e4c5637f8020",
+      "material.ntc": "ed55d75ba0aa294a291475e615e02dec36bd8e57b1a2a9fd50ccf425549268cb"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "wood/five": {
+    "bytes": 182090,
+    "seconds": 6.809631999999965,
+    "sha256": {
+      "curves.npz": "f8ea7678862c8b11467eea2bbcfda37d246bffbceaa64302e0ff9051b748d202",
+      "material.ntc": "2eeea9080c11c12711a9f089644fb6ee4b0102953a8e8c51f7f10b4d564f9106"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "wood/full": {
+    "bytes": 182750,
+    "seconds": 6.886795399999755,
+    "sha256": {
+      "curves.npz": "e3794dbbe03d6c8f47c9ff7df67b39553b89e9f931bc169586e105666bbf3fdc",
+      "material.ntc": "3e4048189badfccbc8041d83e8994bb7cd2524e93b362e0bba7cfd21c573cfd9"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "wood/t0": {
+    "bytes": 109872,
+    "seconds": 1.4466072000000167,
+    "sha256": {
+      "material.ntc": "2ea23d63d0fbe30974a7a2142747cc2bf7398876f90ec6c4b61933d1b5734360"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "wood/t1362": {
+    "bytes": 109872,
+    "seconds": 1.459610899999916,
+    "sha256": {
+      "material.ntc": "328cb20f4761d05cd7651e903c3a02e8d6e89e7170f71cb4f8e84becc5ea5b7e"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "wood/t1819": {
+    "bytes": 109872,
+    "seconds": 1.4504096000000573,
+    "sha256": {
+      "material.ntc": "c2a1978743abf3fdfcbd8f5c293229fdca48b9f8dd59a081acb903eaff38417c"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "wood/t2401": {
+    "bytes": 109872,
+    "seconds": 1.4540270000002238,
+    "sha256": {
+      "material.ntc": "1a1455e62755395f9cb787b3c99e02fd60248b4c8be91f3291d73973d011e1b6"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "wood/t709": {
+    "bytes": 109872,
+    "seconds": 1.4328891000000112,
+    "sha256": {
+      "material.ntc": "cc97a519ef5debb6a2b25056a301b8a3c594e49ff7bce05e42cacd2de97368f4"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "brick/adaptive": {
+    "bytes": 84018,
+    "seconds": 6.845190100000309,
+    "sha256": {
+      "curves.npz": "30f304931c11ff945a7bff98bfc944c92057b229cc7ab472c915ff43b5c13e8a",
+      "material.ntc": "a307bfdf450ac6c068b7581cbad94f36a51d8e96f7ffd6bd50efe5a1e1cb5eb7"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "brick/five": {
+    "bytes": 84018,
+    "seconds": 6.883973399999832,
+    "sha256": {
+      "curves.npz": "a87fba05bb46888681616401914a24d53cf33844e8864cb985230e588baea2d0",
+      "material.ntc": "ac795d4c31256afa5997ad4217667fb0483d77f97339d668126d7305001944f7"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "brick/full": {
+    "bytes": 86658,
+    "seconds": 6.896132800000032,
+    "sha256": {
+      "curves.npz": "74a0c50d0160b98b696732e7bc0d3d44c689bb0707b7a658688f208c2d692a3f",
+      "material.ntc": "dfe9524e83b277fc6fec01dc32b191d0bae3ff75fce5325d7be6cf48a0c5cb51"
+    },
+    "rate": 7.5,
+    "steps": 20000,
+    "seed": 43
+  },
+  "brick/t0": {
+    "bytes": 55604,
+    "seconds": 1.5764964999998483,
+    "sha256": {
+      "material.ntc": "11a51fc31333d2c7050d81892544cf1cfc1d64ebe3f4534299a8f3e3894a2941"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "brick/t11104": {
+    "bytes": 55604,
+    "seconds": 1.546425100000306,
+    "sha256": {
+      "material.ntc": "903ba1914ad75a876b30a87780ae4e763087da8b05636973440c67f14f2816a1"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "brick/t17723": {
+    "bytes": 55604,
+    "seconds": 1.549423299999944,
+    "sha256": {
+      "material.ntc": "471e4027cc4a4d43e3d4442a16d7d7e0e917a87969c1cb49399b8d6a1321b282"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "brick/t34207": {
+    "bytes": 55604,
+    "seconds": 1.5456474000002345,
+    "sha256": {
+      "material.ntc": "70ff9162520b22a0eac8481f71dc28de68e352584bef92d1d92fbef019845750"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  },
+  "brick/t41170": {
+    "bytes": 55604,
+    "seconds": 1.5471272999998291,
+    "sha256": {
+      "material.ntc": "bd03fceed0409ed1ff2659f70354f32c3b9c776295dbfc77b9e34b64c85a4f0f"
+    },
+    "rate": 3.75,
+    "steps": 4000,
+    "seed": 43
+  }
+}

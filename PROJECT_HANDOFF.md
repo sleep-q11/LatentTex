@@ -1,11 +1,13 @@
 # LatentTex · 动态材质研究交接
 
-当前目标是从烘焙序列恢复可调进度、可重新打光的 PBR 参数。先读 [阶段报告](research/rust_weights/README.md) 与 [实验约定](research/rust_weights/PROTOCOL.md)，打开[交互材质实验台](outputs/runs/rust_weights/demo.html)。常规研究从本页列出的材料出发，旧项目仅在明确需要复现或比较时查阅。
+当前主线为动态天气下可调节、可重新打光的材质。先读 [天气实验报告](research/weather/README.md) 与 [实验约定](research/weather/PROTOCOL.md)，打开[天气实验台](outputs/runs/weather_v1/index.html)。生锈的[阶段报告](research/rust_weights/README.md)与[演示](outputs/runs/rust_weights/demo.html)用于回溯。旧项目仅在明确需要复现或比较时查阅。
 
 ## 工作入口
 
 | 环节 | 文件与数据 |
 |---|---|
+| 天气数据 | [UCL 湿沙](scripts/bake_weather_sand.py) · [CAVE 三种地表](scripts/read_weather_staf.py) · `outputs/runs/weather_sources/` |
+| 天气实验 | [拟合](scripts/weather_fit.py) · [评分](scripts/weather_eval.py) · [演示](scripts/weather_demo.py) · `outputs/runs/weather_v1/` |
 | 烘焙 | [Blender 脚本](scripts/bake_ucl_rust.py) · [读回检查](scripts/check_ucl_rust.py) · 本机 `data/processed/ucl_ode/` |
 | 输入 | `outputs/runs/ucl_rust_1k/` 的 9 帧用于拟合。另 8 帧在 `outputs/runs/ucl_rust_midpoints/` |
 | 压缩、解码 | [PCA 与时间插值](scripts/rust_pca.py) · [官方 SDK 适配](src/ntc.py) |
@@ -16,6 +18,8 @@
 基线运行目录为 `outputs/runs/rust_pca_v2/`，只采用其中 `verified/` 的评分。质量档目录 `k8_7.5` 中的 7.5 是请求值，SDK 实际选择 6.667 bpp。不要覆盖已有数据和原始场景，复跑指定新目录。
 
 ## 下一轮需要分清的问题
+
+天气第一轮已对照近等距五点、自适应五点与全部采样池。详见 [留出时刻与结果](research/weather/summary.json)。实测木材、砖面、岩石保留中间状态均有帮助，沙地收益有限。岩石相对五份独立 NTC 的渲染 PSNR 略有损失。现有 34 个留出时刻已用于报告，不能继续作为新方法的盲测。实测 Sigma 按 CAVE 格式解释。降雨及笔刷只控制进度，未做物理标定。CAVE 数据限学术与研究使用，不提交原始及派生资产。
 
 1. 第二轮已分离 8 位量化和 NTC 的影响。优先研究动态过程本身，例如能否根据变化速度自动决定在哪些进度烘焙、保留多少时间点。对比固定、非均匀及仅首尾采样，按相同文件预算检验时间变化。
 2. `outputs/runs/rust_weights/` 的 `impact32` 为本轮演示包，`uniform36` 的粗糙度越阈时间略准。第 1 轮 8 个中点和第 2 轮 `outputs/runs/ucl_rust_quarters/` 16 个时间点均已使用。后续选型另留未用帧。原始锈迹遮罩仅作参考。当前材质的 AO、金属度恒定。
