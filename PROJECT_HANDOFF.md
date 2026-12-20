@@ -1,11 +1,12 @@
 # LatentTex · 动态材质研究交接
 
-当前主线为动态天气下可调节、可重新打光的材质。先读 [天气实验报告](research/weather/README.md) 与 [实验约定](research/weather/PROTOCOL.md)，打开[天气实验台](outputs/runs/weather_v1/index.html)。生锈的[阶段报告](research/rust_weights/README.md)与[演示](outputs/runs/rust_weights/demo.html)用于回溯。旧项目仅在明确需要复现或比较时查阅。
+当前主线为动态天气下可调节、可重新打光的材质。先读 [Godot 管线验证](research/godot/README.md)、[天气实验报告](research/weather/README.md) 与 [实验约定](research/weather/PROTOCOL.md)。本机可打开 [Godot 六组对照](engine/godot/Run-weather.cmd) 和[天气实验台](outputs/runs/weather_v1/index.html)。生锈的[阶段报告](research/rust_weights/README.md)与[演示](outputs/runs/rust_weights/demo.html)用于回溯。旧项目仅在明确需要复现或比较时查阅。
 
 ## 工作入口
 
 | 环节 | 文件与数据 |
 |---|---|
+| Godot | [打包](scripts/godot_pack.py) · [场景](engine/godot/main.gd) · [统计](scripts/godot_report.py) · `outputs/runs/godot_weather_v1/` 的 run6、images6 和 report6 |
 | 天气数据 | [UCL 湿沙](scripts/bake_weather_sand.py) · [CAVE 三种地表](scripts/read_weather_staf.py) · `outputs/runs/weather_sources/` |
 | 天气实验 | [拟合](scripts/weather_fit.py) · [评分](scripts/weather_eval.py) · [演示](scripts/weather_demo.py) · `outputs/runs/weather_v1/` |
 | 烘焙 | [Blender 脚本](scripts/bake_ucl_rust.py) · [读回检查](scripts/check_ucl_rust.py) · 本机 `data/processed/ucl_ode/` |
@@ -18,6 +19,8 @@
 基线运行目录为 `outputs/runs/rust_pca_v2/`，只采用其中 `verified/` 的评分。质量档目录 `k8_7.5` 中的 7.5 是请求值，SDK 实际选择 6.667 bpp。不要覆盖已有数据和原始场景，复跑指定新目录。
 
 ## 下一轮需要分清的问题
+
+Godot 4.6.2 已验证 Vulkan 载入时 NTC 转 BC7、缓存复用和四材质视口。混合方案是观测四组质量后确定的本机预设，后续自动选型请另设未用素材。NTC 转 BC7 与离线直接存系数的显存开销相同，不能据此推断在 GPU 逐采样运行神经网络的性能。正式基准使用新输出目录与空转码缓存。
 
 天气第一轮已对照近等距五点、自适应五点与全部采样池。详见 [留出时刻与结果](research/weather/summary.json)。实测木材、砖面、岩石保留中间状态均有帮助，沙地收益有限。岩石相对五份独立 NTC 的渲染 PSNR 略有损失。现有 34 个留出时刻已用于报告，不能继续作为新方法的盲测。实测 Sigma 按 CAVE 格式解释。降雨及笔刷只控制进度，未做物理标定。CAVE 数据限学术与研究使用，不提交原始及派生资产。
 

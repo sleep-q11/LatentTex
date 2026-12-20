@@ -2,6 +2,12 @@
 
 我们研究如何把烘焙或采集的多组反射参数交付为小型资产，让使用者调节变化进度并重新打光。PCA 提取同一像素跨时间和通道的变化规律，NVIDIA RTXNTC 压缩空间系数图。
 
+## Godot 4.6.2 · 生产管线验证
+
+**[本机启动六方案对照](engine/godot/Run-weather.cmd)** · [独立混合工程](outputs/runs/godot_weather_v1/standalone/project.godot) · [实机界面](outputs/runs/godot_weather_v1/ui_test/preview.png) · [数据、限制与复跑](research/godot/README.md)
+
+按 3 查看五点 BCn，按 4 和 5 比较直接存系数与 NTC 交付，按 6 查看按材质混合的配置。混合方案在四种地表上相对五点 BCn 节省 53.67% 资产字节与 52.43% 引擎纹理内存，平均下降 0.39 dB。NTC 路径在载入时由官方 CLI 转码到 BC7，优势集中在传输体积。离线生成的实际材质包仅留本机。
+
 ## 雨停之后 · 动态天气
 
 **[打开四种地表的天气实验台](outputs/runs/weather_v1/index.html)** · [实验报告与复跑](research/weather/README.md) · [逐时刻评分](research/weather/scores.csv)

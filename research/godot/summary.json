@@ -1,0 +1,202 @@
+{
+  "config": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver": "vulkan",
+    "engine": "4.6.2-stable (official)",
+    "frames": 240,
+    "method": "mobile",
+    "rounds": 6,
+    "size": [
+      1920,
+      1080
+    ],
+    "warm": 120
+  },
+  "materials": {
+    "sand": "curve",
+    "rock": "five",
+    "wood": "pca",
+    "brick": "pca"
+  },
+  "results": {
+    "ends": {
+      "disk_bytes": 2905436,
+      "zip_bytes": 2729185,
+      "texture_delta": 3751936,
+      "texture_payload": 2902624,
+      "first_load_ms": 13.704,
+      "additional_processes": [],
+      "warm_load_ms": 5.147,
+      "warm_ready_ms": 11.708,
+      "gpu_ms": {
+        "median": 0.100000001490116,
+        "p95": 0.101000003516674,
+        "mean": 0.10035833540476019
+      },
+      "warm_gpu_ms": {
+        "median": 0.100000001490116,
+        "p95": 0.101000003516674,
+        "mean": 0.100349168734004
+      },
+      "psnr": {
+        "sand": 38.61028403707673,
+        "rock": 31.6295777813581,
+        "wood": 32.81856430090673,
+        "brick": 29.785349717299024
+      },
+      "macro_psnr": 33.21094395916015
+    },
+    "curve": {
+      "disk_bytes": 2905757,
+      "zip_bytes": 2729909,
+      "texture_delta": 3768320,
+      "texture_payload": 2904672,
+      "first_load_ms": 14.151,
+      "additional_processes": [],
+      "warm_load_ms": 5.802,
+      "warm_ready_ms": 12.543,
+      "gpu_ms": {
+        "median": 0.100000001490116,
+        "p95": 0.100000001490116,
+        "mean": 0.09958125060010281
+      },
+      "warm_gpu_ms": {
+        "median": 0.100000001490116,
+        "p95": 0.100000001490116,
+        "mean": 0.09958083393052215
+      },
+      "psnr": {
+        "sand": 40.523854630916205,
+        "rock": 30.997263560211596,
+        "wood": 30.46599248370634,
+        "brick": 30.385659613492365
+      },
+      "macro_psnr": 33.09319257208163
+    },
+    "five": {
+      "disk_bytes": 7263084,
+      "zip_bytes": 6842631,
+      "texture_delta": 9396224,
+      "texture_payload": 7258608,
+      "first_load_ms": 20.478,
+      "additional_processes": [],
+      "warm_load_ms": 11.432,
+      "warm_ready_ms": 18.11,
+      "gpu_ms": {
+        "median": 0.105999998748302,
+        "p95": 0.10700000077486,
+        "mean": 0.10589791521326511
+      },
+      "warm_gpu_ms": {
+        "median": 0.105999998748302,
+        "p95": 0.10700000077486,
+        "mean": 0.1059074985546368
+      },
+      "psnr": {
+        "sand": 40.79063594473729,
+        "rock": 35.21202833493127,
+        "wood": 40.94268433335829,
+        "brick": 33.89233500845699
+      },
+      "macro_psnr": 37.70942090537096
+    },
+    "pca": {
+      "disk_bytes": 1712795,
+      "zip_bytes": 1663920,
+      "texture_delta": 2326528,
+      "texture_payload": 1816736,
+      "first_load_ms": 8.888,
+      "additional_processes": [],
+      "warm_load_ms": 9.004,
+      "warm_ready_ms": 15.974,
+      "gpu_ms": {
+        "median": 0.181999996304512,
+        "p95": 0.221000000834465,
+        "mean": 0.1911145819454558
+      },
+      "warm_gpu_ms": {
+        "median": 0.181999996304512,
+        "p95": 0.221000000834465,
+        "mean": 0.19110083192586907
+      },
+      "psnr": {
+        "sand": 33.3464068026403,
+        "rock": 32.22042156826957,
+        "wood": 39.954298061482035,
+        "brick": 33.591506241933786
+      },
+      "macro_psnr": 34.77815816858143
+    },
+    "ntc": {
+      "disk_bytes": 660519,
+      "zip_bytes": 642754,
+      "texture_delta": 2326528,
+      "texture_payload": 1816736,
+      "first_load_ms": 2692.844,
+      "additional_processes": [
+        {
+          "material": "sand",
+          "ms": 604.308
+        },
+        {
+          "material": "rock",
+          "ms": 632.438
+        },
+        {
+          "material": "wood",
+          "ms": 740.984
+        },
+        {
+          "material": "brick",
+          "ms": 678.008
+        }
+      ],
+      "warm_load_ms": 11.593,
+      "warm_ready_ms": 18.819,
+      "gpu_ms": {
+        "median": 0.190499998629093,
+        "p95": 0.2770500093698498,
+        "mean": 0.2016437489746346
+      },
+      "warm_gpu_ms": {
+        "median": 0.181999996304512,
+        "p95": 0.221000000834465,
+        "mean": 0.19115333203226337
+      },
+      "psnr": {
+        "sand": 28.750657426174897,
+        "rock": 31.99723236770505,
+        "wood": 39.73517051603764,
+        "brick": 33.18495232273647
+      },
+      "macro_psnr": 33.41700315816352
+    },
+    "mix": {
+      "disk_bytes": 3364878,
+      "zip_bytes": 3218003,
+      "texture_delta": 4469760,
+      "texture_payload": 3414232,
+      "first_load_ms": 9.996,
+      "additional_processes": [],
+      "warm_load_ms": 8.926,
+      "warm_ready_ms": 15.927,
+      "gpu_ms": {
+        "median": 0.143999993801117,
+        "p95": 0.163000002503395,
+        "mean": 0.14839861190153478
+      },
+      "warm_gpu_ms": {
+        "median": 0.143999993801117,
+        "p95": 0.163000002503395,
+        "mean": 0.14841583413382356
+      },
+      "psnr": {
+        "sand": 40.523854630916205,
+        "rock": 35.21202833493127,
+        "wood": 39.954298061482035,
+        "brick": 33.591506241933786
+      },
+      "macro_psnr": 37.320421817315825
+    }
+  }
+}

@@ -1,0 +1,60 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
+#define @FEATURE@
+uniform sampler2DArray primary_maps : repeat_disable, filter_linear_mipmap;
+uniform sampler2DArray secondary_maps : repeat_disable, filter_linear_mipmap;
+uniform sampler2D timeline : repeat_disable, filter_linear;
+uniform sampler2D moisture : repeat_disable, filter_linear;
+uniform int staf;
+uniform float progress;
+uniform float light_angle;
+uniform float variation;
+@LIGHTING@
+
+#ifdef BASIS
+vec4 coef(float x, int row) {
+    return textureLod(timeline,vec2(x,(float(row)+0.5)/14.0),0.);
+}
+#endif
+
+void fragment() {
+    float wet = texture(moisture,UV).r;
+    float t = clamp(progress + 4.*progress*(1.-progress)*variation*(wet-.5),0.,1.);
+    float tx = (255.*t + .5)/256.;
+    vec3 color;
+    vec3 props;
+#ifdef BASIS
+    vec4 a = texture(primary_maps,vec3(UV,0.)).rgba;
+    vec4 b = texture(secondary_maps,vec3(UV,0.)).rgba;
+    vec4 bias = coef(tx,12);
+    vec4 bias2 = coef(tx,13);
+    color = bias.xyz + vec3(dot(coef(tx,0),a)+dot(coef(tx,1),b),
+                          dot(coef(tx,2),a)+dot(coef(tx,3),b),
+                          dot(coef(tx,4),a)+dot(coef(tx,5),b));
+    props = vec3(bias.w,bias2.xy) + vec3(dot(coef(tx,6),a)+dot(coef(tx,7),b),
+                      dot(coef(tx,8),a)+dot(coef(tx,9),b),
+                      dot(coef(tx,10),a)+dot(coef(tx,11),b));
+#else
+    float layer = 0.;
+    float u = t;
+#ifdef FIVE
+    float f = clamp(textureLod(timeline,vec2(tx,.5),0.).r,0.,4.);
+    layer = min(3.,floor(f));
+    u = f-layer;
+#endif
+#ifdef CURVE
+    u = textureLod(timeline,vec2(tx,.5),0.).r;
+#endif
+    vec4 a = texture(primary_maps,vec3(UV,layer));
+    vec2 b = texture(secondary_maps,vec3(UV,layer)).rg;
+#ifndef REFERENCE
+    a = mix(a,texture(primary_maps,vec3(UV,layer+1.)),u);
+    b = mix(b,texture(secondary_maps,vec3(UV,layer+1.)).rg,u);
+#endif
+    color = a.rgb;
+    props = staf==1 ? vec3(a.a,b.r,0.) : vec3(b,a.a);
+#endif
+    vec3 L = vec3(sin(light_angle),0.,cos(light_angle));
+    vec3 display = weatherShade(clamp(color,vec3(0.),vec3(1.)),clamp(props,vec3(0.),vec3(1.)),staf,L);
+    ALBEDO = mix(pow((display+.055)/1.055,vec3(2.4)),display/12.92,lessThan(display,vec3(.04045)));
+}

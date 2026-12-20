@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+config/name="LatentTex Weather Lab"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.6", "Mobile")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/vsync/vsync_mode=0
+
+[rendering]
+renderer/rendering_method="mobile"
+rendering_device/driver.windows="vulkan"
+environment/defaults/default_clear_color=Color(0.025,0.044,0.055,1)
