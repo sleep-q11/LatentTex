@@ -1,11 +1,16 @@
 # LatentTex · 动态材质研究交接
 
+[综合报告](docs/report.md) · [文献清单](docs/references.md) · [技术清单](docs/technology.md) · [复现指南](docs/reproduce.md)
+
+当前课设演示入口为[雨后街角](engine/godot/Run-street.cmd)，当前版本见[新版街景实测](research/godot_green/README.md)，按键见[初版街景](research/godot_street/README.md)。独立场景使用 Forward+，与平面对照复用 gate_hi 四套包和 gated_surface 函数。按 L 固定光照、F 关闭附加水膜、A 对照首尾插值。沙地采用演示时长，其余材料使用原序列的相对时刻。天气和 TS 到 Godot 材质参数的映射均是近似处理。
+
 当前主线是动态 PBR 材质自身的时空变化与自适应压缩。先读[Godot 动态解码实测](research/godot_adaptive/README.md)与[逐像素响应实验](research/time_gates/README.md)，本机可运行[Godot 自适应场景](engine/godot/Run-adaptive.cmd)或查看[八材质对照页](outputs/runs/time_gates_v1/gallery/index.html)。[分块单峰实验](research/local_time/README.md)、[Godot 六方案验证](research/godot/README.md)、[天气实验报告](research/weather/README.md)与[生锈报告](research/rust_weights/README.md)用于回溯。旧项目仅在明确需要复现或比较时查阅。
 
 ## 工作入口
 
 | 环节 | 文件与数据 |
 |---|---|
+| 雨后街角 | [主场景](engine/godot/street/street.tscn) · [交互与时钟](engine/godot/street/street.gd) · [表面](engine/godot/street/surface.gdshader.txt) · [统计](scripts/street_report.py) · `outputs/runs/godot_street_v1/` 下的 fullhd、preview、frames 与 after-rain.webp |
 | Godot 自适应 | [打包](scripts/godot_adaptive_pack.py) · [场景](engine/godot/adaptive.tscn) · [交互](engine/godot/adaptive_ui.gd) · [统计](scripts/godot_adaptive_report.py) · `outputs/runs/godot_adaptive_v1/` 下的 bench、uhd、images、sequence、final_ui |
 | 时空压缩 | [分块及完整表基线](scripts/local_time.py) · [逐像素响应](scripts/time_gates.py) · [评分](scripts/eval_time_gates.py) · [对照页](scripts/time_gallery.py) · `outputs/runs/{local_time,time_gates}_{v1,low}/` |
 | Godot | [打包](scripts/godot_pack.py) · [场景](engine/godot/main.gd) · [统计](scripts/godot_report.py) · `outputs/runs/godot_weather_v1/` 的 run6、images6 和 report6 |
