@@ -2,6 +2,8 @@ extends Node
 
 const Loader = preload("res://loader.gd")
 const MODES = ["ends","curve","five","pca","ntc","mix"]
+const DECODERS = ["base_hi","gate_hi","base_lo","gate_lo"]
+@export var adaptive := false
 const TITLES = ["BCn · 干湿首尾","BCn · 首尾与拟合曲线","BCn · 五个状态","PCA · 直接存 BC7","PCA + NTC · 加载时转 BC7","混合方案 · 按材质选择"]
 const NAMES = ["沙地","岩石","木材","砖面"]
 var RS := RenderingServer
@@ -26,21 +28,22 @@ func arg_value(key: String, fallback: String) -> String:
 
 func _ready():
     var root := ProjectSettings.globalize_path("res://").path_join("../..").simplify_path()
-    base = arg_value("--assets",root.path_join("outputs/runs/godot_weather_v1"))
-    if FileAccess.file_exists("res://data/bundles/mix/assets.json"):
+    var project := "godot_adaptive_v1" if adaptive else "godot_weather_v1"
+    base = arg_value("--assets",root.path_join("outputs/runs/"+project))
+    if not adaptive and FileAccess.file_exists("res://data/bundles/mix/assets.json"):
         base = ProjectSettings.globalize_path("res://data")
     dest = arg_value("--out",base.path_join("results"))
     var sdk := root.path_join("outputs/runs/ntc_sdk/official/bin/windows-x64/ntc-cli.exe")
     var source := FileAccess.get_file_as_string("res://lighting.txt" if FileAccess.file_exists("res://lighting.txt") else root.path_join("src/weather.glsl"))
     loader = Loader.new(base,sdk,source,arg_value("--cache",base.path_join("cache")))
-    current = arg_value("--mode","mix")
-    if not current in MODES or not FileAccess.file_exists(base.path_join("bundles/"+current+"/assets.json")) or source.is_empty():
-        push_error("Material bundles or shader missing. Run scripts.godot_pack first.")
+    current = arg_value("--mode","gate_hi" if adaptive else "mix")
+    if not current in (DECODERS if adaptive else MODES) or not FileAccess.file_exists(base.path_join("bundles/"+current+"/assets.json")) or source.is_empty():
+        push_error("Missing assets or shader. Run " + ("scripts.godot_adaptive_pack" if adaptive else "scripts.godot_pack"))
         get_tree().quit(1)
         return
     print("Device ",RS.get_video_adapter_name()," ",RS.get_current_rendering_driver_name())
     make_world()
-    if "--bench" in args or "--capture" in args:
+    if "--bench" in args or "--capture" in args or (adaptive and "--sequence" in args):
         if DirAccess.dir_exists_absolute(dest):
             push_error("Use a new output folder")
             get_tree().quit(1)
@@ -48,6 +51,8 @@ func _ready():
         DirAccess.make_dir_recursive_absolute(dest)
         if "--bench" in args:
             await benchmark()
+        elif adaptive and "--sequence" in args:
+            await sequence()
         else:
             await capture()
         get_tree().quit()
@@ -75,21 +80,21 @@ func make_world():
             image.set_pixel(x,y,Color(r,0,0))
     moisture = ImageTexture.create_from_image(image)
 
-func layout(size: Vector2i, single: bool):
+func layout(size: Vector2i, single: bool, columns := 2):
     for tile in tiles:
         tile.free()
     tiles.clear()
     viewport.size = size
-    var span := float(size.x)/size.y
+    var span := float(size.x)/size.y * (1.0 if single else 2.0/columns)
     camera.size = 1.0 if single else 2.0
-    for i in (1 if single else 4):
+    for i in (1 if single else columns*2):
         var tile := MeshInstance3D.new()
         var quad := QuadMesh.new()
         quad.size = Vector2(span,1)
         tile.mesh = quad
         tile.material_override = blank
         if not single:
-            tile.position = Vector3((i%2-0.5)*span,0.5-floorf(i/2.0),0)
+            tile.position = Vector3((i%columns-(columns-1)*0.5)*span,0.5-floorf(float(i)/columns),0)
         viewport.add_child(tile)
         tiles.append(tile)
 
@@ -127,13 +132,16 @@ func write_json(file: String, obj):
     FileAccess.open(dest.path_join(file),FileAccess.WRITE).store_string(JSON.stringify(obj,"  ")+"\n")
 
 func benchmark():
-    layout(Vector2i(1920,1080),false)
-    var rounds := int(arg_value("--rounds","6"))
+    var resolution := Vector2i(3840,2160) if "--uhd" in args else Vector2i(1920,1080)
+    layout(resolution,false,4 if adaptive else 2)
+    var rounds := int(arg_value("--rounds","9" if adaptive else "6"))
     var frames := int(arg_value("--frames","240"))
     var warm := int(arg_value("--warm","120"))
     var results := []
     await settle(40)
-    var order := ["ntc","five","ends","pca","curve","mix"]
+    var order := DECODERS.duplicate() if adaptive else ["ntc","five","ends","pca","curve","mix"]
+    if adaptive and "--gate-first" in args:
+        order = ["gate_hi","base_hi","gate_lo","base_lo"]
     for r in rounds:
         for k in order:
             for tile in tiles:
@@ -177,13 +185,13 @@ func benchmark():
 func capture():
     variation = 0.0
     var held = JSON.parse_string(FileAccess.get_file_as_string(base.path_join("reference/test.json")))
-    for item in loader.manifest("mix"):
+    for item in loader.manifest("base_hi" if adaptive else "mix"):
         var n := int(item.size)
         layout(Vector2i(n,n),true)
         var folder := dest.path_join(item.id)
         DirAccess.make_dir_recursive_absolute(folder)
         await settle(5)
-        for k in MODES+["ref"]:
+        for k in (DECODERS if adaptive else MODES)+["ref"]:
             if k!="ref":
                 assign(tiles[0],loader.material(k,item))
             for t in held[item.id]:
@@ -201,10 +209,35 @@ func capture():
         print("CAPTURE ",item.id)
     write_json("capture.json",{"transcodes":loader.log_rows,"angles":ANGLES})
 
+func sequence():
+    layout(Vector2i(1024,512),false,4)
+    variation = 0.
+    var steps := int(arg_value("--steps","120"))
+    for k in ["base_hi","gate_hi"]:
+        load_set(k)
+        await settle(6)
+        for i in steps+1:
+            stage = float(i)/steps
+            apply_state()
+            await settle(2)
+            var image := viewport.get_texture().get_image()
+            image.convert(Image.FORMAT_RGB8)
+            var file := dest.path_join("%s_%03d.rgb" % [k,i])
+            FileAccess.open(file,FileAccess.WRITE).store_buffer(image.get_data())
+    write_json("sequence.json",{"steps":steps,"angle":light,"variation":variation,"order":loader.manifest("gate_hi")})
+
 func interactive():
     Engine.max_fps = 60
     get_window().content_scale_size = Vector2i(1280,800)
     get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+    if adaptive:
+        var panel = load("res://adaptive_ui.gd").new()
+        add_child(panel)
+        panel.setup(self)
+        if "--preview" in args:
+            await panel.preview(dest)
+            get_tree().quit()
+        return
     layout(Vector2i(760,760),false)
     var ui = load("res://interface.gd").new()
     add_child(ui)

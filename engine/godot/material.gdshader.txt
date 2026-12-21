@@ -11,6 +11,25 @@ uniform float light_angle;
 uniform float variation;
 @LIGHTING@
 
+#ifdef GATED
+// Mean, inverse deviation, eight pairs of vec4 projections, then two biases.
+uniform vec4 response[22];
+vec4 activate(vec4 z0, vec4 z1, int i, vec4 bias) {
+    return max(vec4(0.), bias + vec4(
+        dot(z0,response[i])+dot(z1,response[i+1]),
+        dot(z0,response[i+2])+dot(z1,response[i+3]),
+        dot(z0,response[i+4])+dot(z1,response[i+5]),
+        dot(z0,response[i+6])+dot(z1,response[i+7])));
+}
+vec4 weights_at(float x, int row) {
+    return textureLod(timeline,vec2(x,(float(row)+0.5)/26.0),0.);
+}
+float channel_at(float x, int row, vec4 z0, vec4 z1, vec4 h0, vec4 h1) {
+    return dot(weights_at(x,row),z0) + dot(weights_at(x,row+1),z1)
+        + dot(weights_at(x,row+2),h0) + dot(weights_at(x,row+3),h1);
+}
+#endif
+
 #ifdef BASIS
 vec4 coef(float x, int row) {
     return textureLod(timeline,vec2(x,(float(row)+0.5)/14.0),0.);
@@ -23,6 +42,19 @@ void fragment() {
     float tx = (255.*t + .5)/256.;
     vec3 color;
     vec3 props;
+#ifdef GATED
+    vec4 z0 = (texture(primary_maps,vec3(UV,0.))*255.-response[0])*response[2];
+    vec4 z1 = (texture(secondary_maps,vec3(UV,0.))*255.-response[1])*response[3];
+    vec4 h0 = activate(z0,z1,4,response[20]);
+    vec4 h1 = activate(z0,z1,12,response[21]);
+    vec4 bias = weights_at(tx,24);
+    color = (bias.xyz + vec3(channel_at(tx,0,z0,z1,h0,h1),
+                             channel_at(tx,4,z0,z1,h0,h1),
+                             channel_at(tx,8,z0,z1,h0,h1))) / 255.;
+    props = (vec3(bias.w,weights_at(tx,25).xy) + vec3(
+                channel_at(tx,12,z0,z1,h0,h1), channel_at(tx,16,z0,z1,h0,h1),
+                channel_at(tx,20,z0,z1,h0,h1))) / 255.;
+#else
 #ifdef BASIS
     vec4 a = texture(primary_maps,vec3(UV,0.)).rgba;
     vec4 b = texture(secondary_maps,vec3(UV,0.)).rgba;
@@ -53,6 +85,7 @@ void fragment() {
 #endif
     color = a.rgb;
     props = staf==1 ? vec3(a.a,b.r,0.) : vec3(b,a.a);
+#endif
 #endif
     vec3 L = vec3(sin(light_angle),0.,cos(light_angle));
     vec3 display = weatherShade(clamp(color,vec3(0.),vec3(1.)),clamp(props,vec3(0.),vec3(1.)),staf,L);

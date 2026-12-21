@@ -1,0 +1,595 @@
+{
+  "bundle_bytes": {
+    "base_hi": 1682397,
+    "gate_hi": 1682589,
+    "base_lo": 1037529,
+    "gate_lo": 1037721
+  },
+  "1080p": {
+    "config": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver": "vulkan",
+      "engine": "4.6.2-stable (official)",
+      "frames": 240,
+      "method": "mobile",
+      "rounds": 9,
+      "size": [
+        1920,
+        1080
+      ],
+      "warm": 120
+    },
+    "results": {
+      "base_hi": {
+        "gpu": {
+          "median": 0.211999997496605,
+          "p95": 0.26800000667572,
+          "mean": 0.22035312505128488
+        },
+        "texture_bytes": 5271552,
+        "payload": 4727840,
+        "load_ms": 25.766,
+        "ready_ms": 33.8725,
+        "first_ms": 2889.558,
+        "transcodes": [
+          {
+            "material": "wood",
+            "ms": 364.517
+          },
+          {
+            "material": "rock",
+            "ms": 366.619
+          },
+          {
+            "material": "sand",
+            "ms": 343.825
+          },
+          {
+            "material": "brick",
+            "ms": 355.001
+          },
+          {
+            "material": "paint",
+            "ms": 348.238
+          },
+          {
+            "material": "cement",
+            "ms": 340.162
+          },
+          {
+            "material": "agedwood",
+            "ms": 369.012
+          },
+          {
+            "material": "leather",
+            "ms": 340.736
+          }
+        ]
+      },
+      "gate_hi": {
+        "gpu": {
+          "median": 0.33499999344348896,
+          "p95": 0.439999997615814,
+          "mean": 0.3507130202061186
+        },
+        "texture_bytes": 5533696,
+        "payload": 4924448,
+        "load_ms": 34.8205,
+        "ready_ms": 43.4745,
+        "first_ms": 44.38,
+        "transcodes": []
+      },
+      "base_lo": {
+        "gpu": {
+          "median": 0.211999997496605,
+          "p95": 0.26800000667572,
+          "mean": 0.22002135448468238
+        },
+        "texture_bytes": 5271552,
+        "payload": 4727840,
+        "load_ms": 23.468,
+        "ready_ms": 31.277,
+        "first_ms": 2724.483,
+        "transcodes": [
+          {
+            "material": "wood",
+            "ms": 368.027
+          },
+          {
+            "material": "rock",
+            "ms": 246.193
+          },
+          {
+            "material": "sand",
+            "ms": 349.958
+          },
+          {
+            "material": "brick",
+            "ms": 347.541
+          },
+          {
+            "material": "paint",
+            "ms": 322.806
+          },
+          {
+            "material": "cement",
+            "ms": 352.525
+          },
+          {
+            "material": "agedwood",
+            "ms": 355.129
+          },
+          {
+            "material": "leather",
+            "ms": 333.61
+          }
+        ]
+      },
+      "gate_lo": {
+        "gpu": {
+          "median": 0.335999995470047,
+          "p95": 0.439999997615814,
+          "mean": 0.350795832540219
+        },
+        "texture_bytes": 5533696,
+        "payload": 4924448,
+        "load_ms": 35.6925,
+        "ready_ms": 44.6105,
+        "first_ms": 33.032,
+        "transcodes": []
+      }
+    }
+  },
+  "4k": {
+    "config": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver": "vulkan",
+      "engine": "4.6.2-stable (official)",
+      "frames": 240,
+      "method": "mobile",
+      "rounds": 9,
+      "size": [
+        3840,
+        2160
+      ],
+      "warm": 120
+    },
+    "results": {
+      "base_hi": {
+        "gpu": {
+          "median": 0.754999995231628,
+          "p95": 0.966000020503998,
+          "mean": 0.7804218748273949
+        },
+        "texture_bytes": 5271552,
+        "payload": 4727840,
+        "load_ms": 26.2395,
+        "ready_ms": 51.115,
+        "first_ms": 36.754,
+        "transcodes": []
+      },
+      "gate_hi": {
+        "gpu": {
+          "median": 1.18599998950958,
+          "p95": 1.40299999713898,
+          "mean": 1.2188854158545535
+        },
+        "texture_bytes": 5533696,
+        "payload": 4924448,
+        "load_ms": 35.113,
+        "ready_ms": 61.007999999999996,
+        "first_ms": 2953.861,
+        "transcodes": [
+          {
+            "material": "wood",
+            "ms": 383.105
+          },
+          {
+            "material": "rock",
+            "ms": 337.23
+          },
+          {
+            "material": "sand",
+            "ms": 335.48
+          },
+          {
+            "material": "brick",
+            "ms": 353.531
+          },
+          {
+            "material": "paint",
+            "ms": 367.154
+          },
+          {
+            "material": "cement",
+            "ms": 407.827
+          },
+          {
+            "material": "agedwood",
+            "ms": 365.009
+          },
+          {
+            "material": "leather",
+            "ms": 332.809
+          }
+        ]
+      },
+      "base_lo": {
+        "gpu": {
+          "median": 0.75,
+          "p95": 0.935000002384186,
+          "mean": 0.7708687500407299
+        },
+        "texture_bytes": 5271552,
+        "payload": 4727840,
+        "load_ms": 23.570999999999998,
+        "ready_ms": 46.9855,
+        "first_ms": 23.439,
+        "transcodes": []
+      },
+      "gate_lo": {
+        "gpu": {
+          "median": 1.18299996852875,
+          "p95": 1.4341000139713294,
+          "mean": 1.2231635401025416
+        },
+        "texture_bytes": 5533696,
+        "payload": 4924448,
+        "load_ms": 33.775,
+        "ready_ms": 59.7295,
+        "first_ms": 2570.899,
+        "transcodes": [
+          {
+            "material": "wood",
+            "ms": 347.076
+          },
+          {
+            "material": "rock",
+            "ms": 340.817
+          },
+          {
+            "material": "sand",
+            "ms": 245.957
+          },
+          {
+            "material": "brick",
+            "ms": 244.749
+          },
+          {
+            "material": "paint",
+            "ms": 335.435
+          },
+          {
+            "material": "cement",
+            "ms": 335.988
+          },
+          {
+            "material": "agedwood",
+            "ms": 320.169
+          },
+          {
+            "material": "leather",
+            "ms": 344.283
+          }
+        ]
+      }
+    }
+  },
+  "quality": {
+    "base_hi": {
+      "materials": {
+        "wood": {
+          "psnr": 39.721327380885526,
+          "change_rmse": 3.280429478147414
+        },
+        "rock": {
+          "psnr": 32.00033786140511,
+          "change_rmse": 6.449629550315695
+        },
+        "sand": {
+          "psnr": 28.76347952164145,
+          "change_rmse": 4.027318561435582
+        },
+        "brick": {
+          "psnr": 33.21882593270694,
+          "change_rmse": 3.9029310456426747
+        },
+        "paint": {
+          "psnr": 24.833369211880154,
+          "change_rmse": 26.85118765768333
+        },
+        "cement": {
+          "psnr": 25.096182266494687,
+          "change_rmse": 12.067081890842056
+        },
+        "agedwood": {
+          "psnr": 38.45303857616099,
+          "change_rmse": 1.4287916747029288
+        },
+        "leather": {
+          "psnr": 31.788768544792067,
+          "change_rmse": 2.6374399769493815
+        }
+      },
+      "psnr": 31.734416161995867,
+      "change_rmse": 7.580601229464882
+    },
+    "gate_hi": {
+      "materials": {
+        "wood": {
+          "psnr": 40.080073822499706,
+          "change_rmse": 3.189282430858755
+        },
+        "rock": {
+          "psnr": 32.16059548265249,
+          "change_rmse": 6.294394104909505
+        },
+        "sand": {
+          "psnr": 28.778616645035424,
+          "change_rmse": 4.024291910245836
+        },
+        "brick": {
+          "psnr": 33.23785303547778,
+          "change_rmse": 3.9015348958948963
+        },
+        "paint": {
+          "psnr": 24.77189304383772,
+          "change_rmse": 26.864654210033446
+        },
+        "cement": {
+          "psnr": 25.154590534756096,
+          "change_rmse": 12.010988030051523
+        },
+        "agedwood": {
+          "psnr": 38.48283598916579,
+          "change_rmse": 1.4219507806084546
+        },
+        "leather": {
+          "psnr": 31.9456484924915,
+          "change_rmse": 2.5994175627187355
+        }
+      },
+      "psnr": 31.826513380739563,
+      "change_rmse": 7.5383142406651436
+    },
+    "base_lo": {
+      "materials": {
+        "wood": {
+          "psnr": 39.637702497034994,
+          "change_rmse": 3.2778545339741623
+        },
+        "rock": {
+          "psnr": 31.904313408938723,
+          "change_rmse": 6.441996805744455
+        },
+        "sand": {
+          "psnr": 27.198452067162712,
+          "change_rmse": 4.547210664138288
+        },
+        "brick": {
+          "psnr": 32.94402035806272,
+          "change_rmse": 3.907874234967751
+        },
+        "paint": {
+          "psnr": 24.584839185622794,
+          "change_rmse": 26.15947498753453
+        },
+        "cement": {
+          "psnr": 24.786815635037282,
+          "change_rmse": 12.167005736466269
+        },
+        "agedwood": {
+          "psnr": 37.43815786825966,
+          "change_rmse": 1.6838416277414021
+        },
+        "leather": {
+          "psnr": 30.260288129839005,
+          "change_rmse": 2.8594472217581326
+        }
+      },
+      "psnr": 31.094323643744737,
+      "change_rmse": 7.630588226540624
+    },
+    "gate_lo": {
+      "materials": {
+        "wood": {
+          "psnr": 40.019283141498555,
+          "change_rmse": 3.182698733874861
+        },
+        "rock": {
+          "psnr": 32.11030920562663,
+          "change_rmse": 6.231158729007101
+        },
+        "sand": {
+          "psnr": 27.22111167978136,
+          "change_rmse": 4.519539231969274
+        },
+        "brick": {
+          "psnr": 32.9707913592615,
+          "change_rmse": 3.906306459158057
+        },
+        "paint": {
+          "psnr": 24.579242401051246,
+          "change_rmse": 26.214716256410615
+        },
+        "cement": {
+          "psnr": 24.855789736639444,
+          "change_rmse": 12.126467357325255
+        },
+        "agedwood": {
+          "psnr": 37.48191365249221,
+          "change_rmse": 1.6814044108181057
+        },
+        "leather": {
+          "psnr": 30.41553899397563,
+          "change_rmse": 2.8263348431826194
+        }
+      },
+      "psnr": 31.206747521290822,
+      "change_rmse": 7.586078252718236
+    }
+  },
+  "sequence": {
+    "config": {
+      "angle": 0.55,
+      "order": [
+        {
+          "duration": 2401.0,
+          "id": "wood",
+          "size": 420.0,
+          "ts": true
+        },
+        {
+          "duration": 1272.0,
+          "id": "rock",
+          "size": 360.0,
+          "ts": true
+        },
+        {
+          "duration": 99.0,
+          "id": "sand",
+          "size": 512.0,
+          "ts": false
+        },
+        {
+          "duration": 41170.0,
+          "id": "brick",
+          "size": 260.0,
+          "ts": true
+        },
+        {
+          "duration": 99.0,
+          "id": "paint",
+          "size": 512.0,
+          "ts": false
+        },
+        {
+          "duration": 99.0,
+          "id": "cement",
+          "size": 512.0,
+          "ts": false
+        },
+        {
+          "duration": 99.0,
+          "id": "agedwood",
+          "size": 512.0,
+          "ts": false
+        },
+        {
+          "duration": 99.0,
+          "id": "leather",
+          "size": 512.0,
+          "ts": false
+        }
+      ],
+      "steps": 120,
+      "variation": 0.0
+    },
+    "movement": {
+      "base_hi": {
+        "wood": {
+          "peak_step": 43,
+          "peak": 0.739740346082594,
+          "mean": 0.4708172750492418,
+          "unchanged": 0
+        },
+        "rock": {
+          "peak_step": 55,
+          "peak": 0.8970182404125417,
+          "mean": 0.4737803836762868,
+          "unchanged": 0
+        },
+        "sand": {
+          "peak_step": 17,
+          "peak": 0.8085874597178841,
+          "mean": 0.4548397051255193,
+          "unchanged": 0
+        },
+        "brick": {
+          "peak_step": 9,
+          "peak": 1.3248082052127237,
+          "mean": 0.538905013070078,
+          "unchanged": 0
+        },
+        "paint": {
+          "peak_step": 74,
+          "peak": 4.229088893732756,
+          "mean": 1.2514025547469259,
+          "unchanged": 0
+        },
+        "cement": {
+          "peak_step": 30,
+          "peak": 1.373595474063302,
+          "mean": 0.7969801932252722,
+          "unchanged": 0
+        },
+        "agedwood": {
+          "peak_step": 68,
+          "peak": 0.7212930554739869,
+          "mean": 0.5046596346267082,
+          "unchanged": 0
+        },
+        "leather": {
+          "peak_step": 17,
+          "peak": 0.6879991973162559,
+          "mean": 0.449460288856344,
+          "unchanged": 0
+        }
+      },
+      "gate_hi": {
+        "wood": {
+          "peak_step": 41,
+          "peak": 0.7170992706259655,
+          "mean": 0.4692410114115342,
+          "unchanged": 0
+        },
+        "rock": {
+          "peak_step": 46,
+          "peak": 0.8906992384994733,
+          "mean": 0.47803429702649614,
+          "unchanged": 0
+        },
+        "sand": {
+          "peak_step": 34,
+          "peak": 0.7956805283876239,
+          "mean": 0.4539863840880621,
+          "unchanged": 0
+        },
+        "brick": {
+          "peak_step": 9,
+          "peak": 1.3503294742867773,
+          "mean": 0.5329960384022866,
+          "unchanged": 0
+        },
+        "paint": {
+          "peak_step": 74,
+          "peak": 4.040083007966918,
+          "mean": 1.2819955487166514,
+          "unchanged": 0
+        },
+        "cement": {
+          "peak_step": 30,
+          "peak": 1.3547405885166648,
+          "mean": 0.8126957669167341,
+          "unchanged": 0
+        },
+        "agedwood": {
+          "peak_step": 69,
+          "peak": 0.7231557958096034,
+          "mean": 0.5024818592560899,
+          "unchanged": 0
+        },
+        "leather": {
+          "peak_step": 46,
+          "peak": 0.6560019372430745,
+          "mean": 0.4408090881417376,
+          "unchanged": 0
+        }
+      }
+    },
+    "preview": {
+      "frames": 121,
+      "duration_ms": 5760
+    }
+  }
+}

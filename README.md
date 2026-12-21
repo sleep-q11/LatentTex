@@ -4,6 +4,10 @@
 
 ## 动态材质的时空自适应压缩
 
+**[一键启动 Godot 自适应解码](engine/godot/Run-adaptive.cmd)** · [八材质动图](outputs/runs/godot_adaptive_v1/adaptive.webp) · [1080p 和 4K 实测](research/godot_adaptive/README.md)
+
+按空格播放，1 至 8 选择材质，拖动分屏线比较同一时刻的两种解码。独立的八材质测试视口中，RTX 4060 Laptop 上原档自适应解码的 GPU 中位耗时为 1080p 0.335 ms、4K 1.186 ms。两档均在载入时转成 BC7 并缓存。原有天气六组对照仍使用原入口。
+
 **[打开八种材质的局部变化对照页](outputs/runs/time_gates_v1/gallery/index.html)** · [实验报告与复跑](research/time_gates/README.md) · [分块单峰的反例](research/local_time/README.md) · [解码器](scripts/time_gates.py)
 
 从神经纹理的八维系数计算每个像素的权重，混合学习到的时间曲线。在 8 套材质、66 个留出时刻上，共用原档 NTC 文件时，平均渲染 PSNR 提高 0.108 dB，8 套的变化误差均下降。木材干燥可降档节省 38.08% 交付字节，同时提高 0.247 dB。全体一起降档会损失 0.938 dB。页面可查看选区变化和八组空间权重图，使用离线渲染结果。
