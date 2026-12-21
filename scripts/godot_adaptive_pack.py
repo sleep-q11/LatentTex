@@ -9,9 +9,8 @@ import numpy as np
 from scripts.eval_time_gates import table
 from scripts.godot_pack import cooked_channels, package, pca_table
 from scripts.local_time import load_package
-from scripts.rust_pca import SDK_HASH
-from scripts.weather_fit import read_source, split
-from src.ntc import CLI, digest, save
+from src.ntc import CLI, SDK_HASH, digest, save
+from src.surfaces import read_source, split
 
 
 MATERIALS = ('wood','rock','sand','brick','paint','cement','agedwood','leather')

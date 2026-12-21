@@ -10,9 +10,9 @@ import numpy as np
 from PIL import Image
 
 from scripts.rust_demo import coefficients
-from scripts.rust_pca import SDK_HASH
-from scripts.weather_fit import read_source
-from src.ntc import CLI, digest, invoke, save
+from src.ntc import CLI, SDK_HASH, digest, invoke, save
+from src.surfaces import read_source
+
 
 MATERIALS = ('sand','rock','wood','brick')
 MODES = ('ends','curve','five','pca','ntc','mix')

@@ -7,10 +7,10 @@ from pathlib import Path
 import numpy as np
 
 from scripts.local_time import load_package, predictor as full_predictor
-from scripts.time_gates import VARIANTS, predictor
 from scripts.weather_eval import ANGLES, SHADER, Renderer, compare
-from scripts.weather_fit import read_source, split
+from src.adaptive import VARIANTS, predictor
 from src.ntc import digest, save
+from src.surfaces import read_source, split
 
 
 def table(folder, ntc_hash, frames, model):

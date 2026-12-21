@@ -1,50 +1,12 @@
 """Compress wet-to-dry material trajectories with the pinned RTXNTC CLI."""
 import argparse
-from itertools import combinations
-import json
 from pathlib import Path
 
 import numpy as np
 
-from scripts.rust_pca import SDK_HASH, encode, interpolate, pca, quantize
-from src.ntc import CLI, digest, save
-
-
-def read_source(folder):
-    info = json.loads((folder/'info.json').read_text())
-    if info['model']=='TS':
-        src = folder/'linear.npy'
-        # Fixed ranges across captures. Keep the published lobe exponent,
-        # never reinterpret a fitted Sigma as GGX perceptual roughness.
-        linear = np.load(src)
-        kd, ks, sigma = linear[:,:,:,:3], linear[:,:,:,3], linear[:,:,:,4]
-        info['out_of_range'] = {key:float(((a<0)|(a>cap)).mean()) for key,a,cap in
-                                [('Kd',kd,1), ('Ks',ks,4), ('Sigma',sigma,1024)]}
-        x = np.zeros((*kd.shape[:3],6),'f4')
-        c = np.clip(kd,0,1)
-        x[:,:,:,:3] = np.where(c<=.0031308,12.92*c,1.055*c**(1/2.4)-.055)
-        x[:,:,:,3] = np.sqrt(ks.clip(0,4)/4)
-        x[:,:,:,4] = np.log1p(sigma.clip(0,1024))/np.log(1025)
-        data = np.rint(x*255).astype('u1')
-    elif info['model']=='ggx':
-        src = folder/'maps.npy'
-        data = np.load(src)
-    else:
-        raise ValueError(info['model'])
-    info['array_hash'] = digest(src)
-    if data.dtype!=np.uint8 or data.shape!=(len(info['times']),info['size'],info['size'],6):
-        raise ValueError(data.shape)
-    return info, data
-
-
-def split(times):
-    if len(times)<9 or min(np.diff(times))<=0:
-        raise ValueError('Need nine or more ordered times')
-    pool = sorted(set(times[::2]) | {times[-1]})
-    test = sorted(set(times)-set(pool))
-    targets = np.linspace(times[0],times[-1],5)[1:-1]
-    near = min(combinations(pool[1:-1],3), key=lambda v:sum((t-u)**2 for t,u in zip(v,targets)))
-    return pool, test, [times[0],*near,times[-1]]
+from src.ntc import CLI, SDK_HASH, digest, encode, save
+from src.surfaces import read_source, split
+from src.trajectory import interpolate, pca, quantize
 
 
 def adaptive(training, count=5):

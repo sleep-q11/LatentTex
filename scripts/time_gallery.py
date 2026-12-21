@@ -10,10 +10,11 @@ from PIL import Image
 
 from scripts.eval_time_gates import table
 from scripts.local_time import load_package, predictor as baseline
-from scripts.time_gates import features, normalize, predictor
 from scripts.weather_eval import Renderer, SHADER
-from scripts.weather_fit import read_source
+from src.adaptive import features, normalize, predictor
 from src.ntc import digest
+from src.surfaces import read_source
+
 
 LABELS = dict(wood='木材干燥', rock='岩石干燥', sand='沙地干燥', brick='砖面干燥',
               paint='涂漆金属锈蚀', cement='水泥找平', agedwood='木材老化', leather='皮革老化')

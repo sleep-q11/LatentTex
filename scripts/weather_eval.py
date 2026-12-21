@@ -8,10 +8,11 @@ from statistics import mean
 import moderngl as gl
 import numpy as np
 
-from scripts.rust_pca import interpolate, load_decoded, synthesize
-from scripts.weather_fit import read_source
 from src.ggx import VERTEX
-from src.ntc import digest, save
+from src.ntc import digest, load_decoded, save
+from src.surfaces import read_source
+from src.trajectory import interpolate, synthesize
+
 
 ANGLES = (.08, .55, 1.15)
 SHADER = Path('src/weather.glsl')

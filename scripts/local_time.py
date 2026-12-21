@@ -6,9 +6,10 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from scripts.rust_pca import SDK_HASH, decode, encode, load_decoded, pca, quantize, synthesize, write_surface
-from scripts.weather_fit import read_source, split
-from src.ntc import CLI, digest, save
+from src.ntc import CLI, SDK_HASH, decode, digest, encode, load_decoded, save
+from src.surfaces import read_source, split, write_surface
+from src.trajectory import pca, quantize, synthesize
+
 
 BLOCK = 16
 

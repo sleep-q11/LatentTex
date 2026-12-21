@@ -9,10 +9,10 @@ import numpy as np
 from PIL import Image
 
 from scripts.local_time import BLOCK, designs, load_package, predictor, trajectory, unpack
-from scripts.rust_pca import SDK_HASH, interpolate
 from scripts.weather_eval import ANGLES, SHADER, Renderer, compare
-from scripts.weather_fit import read_source, split
-from src.ntc import CLI, digest, save
+from src.ntc import CLI, SDK_HASH, digest, save
+from src.surfaces import read_source, split
+from src.trajectory import interpolate
 
 
 def diagnostic(error):

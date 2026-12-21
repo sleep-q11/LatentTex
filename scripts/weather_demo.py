@@ -8,10 +8,9 @@ import json
 import numpy as np
 
 from scripts.rust_demo import coefficients
-from scripts.rust_pca import decode, load_decoded
 from scripts.weather_eval import SHADER, read_model
 from src.ggx import VERTEX
-from src.ntc import digest
+from src.ntc import decode, digest, load_decoded
 
 
 LABELS = {'sand':'沙地','rock':'岩石','wood':'木材','brick':'砖面'}
