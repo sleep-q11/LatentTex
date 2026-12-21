@@ -1,0 +1,138 @@
+// Included after gated_surface() in the shared decoder. All lighting is from Godot.
+// 0 timber, 1 street setts, 2 sand, 3 brick, 4 pavement, 5 solid granite.
+uniform int surface_kind;
+uniform float rain;
+uniform float clock;
+uniform bool endpoints;
+uniform bool film;
+uniform sampler2D detail_tex : repeat_enable, filter_linear_mipmap;
+varying vec3 world;
+varying vec3 axis;
+varying float instance_seed;
+
+void vertex() {
+    world = (MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    axis = normalize(MODEL_NORMAL_MATRIX*NORMAL);
+    instance_seed = fract(float(INSTANCE_ID)*.618034);
+}
+
+float hash21(vec2 p){
+    vec3 q = fract(p.xyx*vec3(.1031,.11369,.13787));
+    q += dot(q,q.yzx+19.19);
+    return fract((q.x+q.y)*q.z);
+}
+float detail(vec2 p){
+    return texture(detail_tex,p).r;
+}
+float rings(vec2 x){
+    vec2 p = x*2.35;
+    float h = hash21(floor(p));
+    vec2 c = fract(p)-.5 + .14*vec2(sin(91.*h),cos(83.*h));
+    float a = fract(clock*(1.35+.95*h)+h*513.);
+    float r = length(c) - .36*a;
+    return sin(178.*r)*exp(-abs(r)*42.)*(1.-a);
+}
+// Surface gradient perturbation works for both world-projected faces and curved meshes.
+vec3 relief(vec3 n, vec3 position, float height) {
+    vec3 u=dFdx(position), v=dFdy(position);
+    vec3 a=cross(v,n), b=cross(n,u);
+    float det=dot(u,a);
+    return normalize(max(abs(det),1e-10)*n-sign(det)*(dFdx(height)*a+dFdy(height)*b));
+}
+
+void fragment(){
+    bool brick = surface_kind==3;
+    bool road = surface_kind==1;
+    bool paving = surface_kind==4;
+    bool floor_tile = road || paving;
+    vec2 xy = world.xz;
+    if (abs(axis.y)<.65){
+        xy = vec2(abs(axis.x)>.65?world.z:world.x,world.y);
+    }
+    vec2 uv = xy*.87;
+    float shade = 1.;
+    float seam = 0.;
+    float height = 0.;
+    float puddle = 0.;
+    float mottled = detail(xy*.39);
+    float grain = detail(xy*2.75);
+    if (surface_kind==0){
+        uv = vec2(world.z*.66,(abs(axis.y)>.65?world.x:world.y)*2.4+instance_seed);
+        shade = .78+.34*instance_seed;
+    }else if (brick || floor_tile) {
+        vec2 unit_size = brick?vec2(.285,.102):(road?vec2(.345,.202):vec2(.76,.57));
+        vec2 q = xy + (vec2(grain,mottled)-.5)*(road?.014:.006);
+        q /= unit_size;
+        q.x += mod(floor(q.y),2.)*.5;
+        vec2 block = floor(q);
+        float h = hash21(block);
+        vec2 ab = (.5-abs(fract(q)-.5))*unit_size;
+        float dist = min(ab.x,ab.y) - max(0.,.012-ab.x-ab.y)*.5;
+        float aa = min(.015, length(fwidth(xy))*.27);
+        float gap = brick?.0035:(road?.005:.002);
+        seam = 1.-smoothstep(gap-aa,gap+.001+aa,dist);
+        float ridge=smoothstep(0.,gap+(brick?.007:.016),dist);
+        height = ridge*(brick?.003:(road?.006:.003)) + (mottled-.5)*.004;
+        shade = (brick?.59:(road?.63:.89)) + h*(brick?.86:(road?.66:.29));
+        uv = xy*(brick?1.25:1.08)+vec2(h,h*.43)*.16;
+    }else if (surface_kind==2){
+        uv = xy*1.47;
+    }else{
+        uv = xy*1.32;
+        shade = .72+.48*instance_seed;
+    }
+    float t = clamp(progress+4.*progress*(1.-progress)*variation*(mottled-.5),0.,1.);
+    float wet = 1.-t;
+    vec3 base,props;
+    if(endpoints){
+        vec3 last,aux;
+        gated_surface(uv,.5/256.,base,props);
+        gated_surface(uv,255.5/256.,last,aux);
+        base=mix(base,last,t);
+        props=mix(props,aux,t);
+    }else{
+        gated_surface(uv,(255.*t+.5)/256.,base,props);
+    }
+    base = clamp(base,vec3(0.),vec3(1.));
+    props = clamp(props,vec3(0.),vec3(1.));
+    vec3 kd = mix(pow((base+.055)/1.055,vec3(2.4)),base/12.92,lessThan(base,vec3(.04045)));
+    float ks = 4.*props.r*props.r;
+    float sigma = exp(props.g*log(1025.))-1.;
+    float rough = staf==1 ? clamp(pow(2./(2.+sigma),.25),.14,.94) : props.b;
+    float spec = staf==1 ? clamp(.28+.48*sqrt(ks),.22,.85) : .48;
+    if (surface_kind==0) {
+        float veins = detail(uv*vec2(.46,7.8));
+        kd *= vec3(.99,.59,.32)*(.64+.69*veins);
+        height += veins*.00085;
+    }
+    if (brick){
+        kd *= vec3(1.46,.60,.43);
+        kd = mix(kd,vec3(.275,.245,.213)*(.65+.54*grain),seam*.88);
+    }
+    if (floor_tile){
+        kd *= paving?vec3(.94,.97,1.):vec3(.42,.49,.57);
+        kd *= 1.-seam*.69;
+    }
+    // Optional thin film and rain embellishments are separate from the learned response.
+    if (film){
+        rough = mix(rough,rough*.48+.045,wet);
+        if(floor_tile && axis.y>.8){
+            float mask = detail(xy*.18)*.65 + mottled*.3 + grain*.05;
+            puddle = smoothstep(.68-.285*wet,.75-.285*wet,mask)*smoothstep(.0,.32,wet);
+            height *= 1.-puddle*.997;
+            height += rain * (.0009*rings(xy)+.00056*rings(xy.yx*.68+3.7));
+            kd *= 1.-.26*puddle;
+            rough=mix(rough,.064,puddle);
+            spec=mix(spec,.76,puddle);
+        }
+    }
+    height += (grain-.5)*.0009*(1.-puddle);
+    ALBEDO = kd*shade;
+    ROUGHNESS = clamp(rough,.06,1.);
+    SPECULAR = spec;
+    NORMAL = relief(NORMAL,VERTEX,height);
+    if (surface_kind==2){
+        NORMAL_MAP = vec3(props.xy,1.);
+        NORMAL_MAP_DEPTH=.82;
+    }
+}

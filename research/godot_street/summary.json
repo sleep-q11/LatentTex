@@ -1,0 +1,85 @@
+{
+  "config": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver": "vulkan",
+    "engine": "4.6.2-stable (official)",
+    "payload": 1915040,
+    "renderer": "forward_plus",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "results": {
+    "rain": {
+      "gpu_ms": {
+        "median": 3.44099998474121,
+        "p95": 3.5501999497413594,
+        "mean": 3.44074444020236
+      },
+      "seconds": [
+        0.683153,
+        0.695954,
+        0.704939
+      ],
+      "measured_fps": 259.1113631848817
+    },
+    "wet": {
+      "gpu_ms": {
+        "median": 3.457499980926515,
+        "p95": 3.5625000357627825,
+        "mean": 3.4669629613558453
+      },
+      "seconds": [
+        0.691359,
+        0.696544,
+        0.697951
+      ],
+      "measured_fps": 258.8867677219978
+    },
+    "sweep": {
+      "gpu_ms": {
+        "median": 3.71300005912781,
+        "p95": 3.882099974155424,
+        "mean": 3.7170481474311265
+      },
+      "seconds": [
+        0.755926,
+        0.74337,
+        0.737631
+      ],
+      "measured_fps": 241.40260276709967
+    },
+    "dry": {
+      "gpu_ms": {
+        "median": 3.44899988174438,
+        "p95": 3.5530499696731574,
+        "mean": 3.4557314731456614
+      },
+      "seconds": [
+        0.693396,
+        0.692254,
+        0.697253
+      ],
+      "measured_fps": 259.25355141358
+    }
+  },
+  "surface_checks": {
+    "wood": {
+      "wet_dry_mae": 11.043485641479492,
+      "adaptive_endpoints_mae": 1.6602405309677124
+    },
+    "rock": {
+      "wet_dry_mae": 8.71496868133545,
+      "adaptive_endpoints_mae": 1.248348593711853
+    },
+    "sand": {
+      "wet_dry_mae": 23.101369857788086,
+      "adaptive_endpoints_mae": 2.7924063205718994
+    },
+    "brick": {
+      "wet_dry_mae": 5.117151260375977,
+      "adaptive_endpoints_mae": 0.8170716166496277
+    }
+  }
+}

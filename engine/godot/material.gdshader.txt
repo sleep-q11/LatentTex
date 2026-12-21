@@ -1,15 +1,20 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
 #define @FEATURE@
+#ifdef STREET
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+uniform sampler2DArray primary_maps : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2DArray secondary_maps : repeat_enable, filter_linear_mipmap_anisotropic;
+#else
+render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
 uniform sampler2DArray primary_maps : repeat_disable, filter_linear_mipmap;
 uniform sampler2DArray secondary_maps : repeat_disable, filter_linear_mipmap;
+#endif
 uniform sampler2D timeline : repeat_disable, filter_linear;
 uniform sampler2D moisture : repeat_disable, filter_linear;
 uniform int staf;
 uniform float progress;
 uniform float light_angle;
 uniform float variation;
-@LIGHTING@
 
 #ifdef GATED
 // Mean, inverse deviation, eight pairs of vec4 projections, then two biases.
@@ -28,8 +33,24 @@ float channel_at(float x, int row, vec4 z0, vec4 z1, vec4 h0, vec4 h1) {
     return dot(weights_at(x,row),z0) + dot(weights_at(x,row+1),z1)
         + dot(weights_at(x,row+2),h0) + dot(weights_at(x,row+3),h1);
 }
+void gated_surface(vec2 uv, float tx, out vec3 color, out vec3 props) {
+    vec4 z0 = (texture(primary_maps,vec3(uv,0.))*255.-response[0])*response[2];
+    vec4 z1 = (texture(secondary_maps,vec3(uv,0.))*255.-response[1])*response[3];
+    vec4 h0 = activate(z0,z1,4,response[20]);
+    vec4 h1 = activate(z0,z1,12,response[21]);
+    vec4 bias = weights_at(tx,24);
+    color = (bias.xyz + vec3(channel_at(tx,0,z0,z1,h0,h1),
+                             channel_at(tx,4,z0,z1,h0,h1),
+                             channel_at(tx,8,z0,z1,h0,h1))) / 255.;
+    props = (vec3(bias.w,weights_at(tx,25).xy) + vec3(
+                channel_at(tx,12,z0,z1,h0,h1), channel_at(tx,16,z0,z1,h0,h1),
+                channel_at(tx,20,z0,z1,h0,h1))) / 255.;
+}
 #endif
 
+@LIGHTING@
+
+#ifndef STREET
 #ifdef BASIS
 vec4 coef(float x, int row) {
     return textureLod(timeline,vec2(x,(float(row)+0.5)/14.0),0.);
@@ -43,17 +64,7 @@ void fragment() {
     vec3 color;
     vec3 props;
 #ifdef GATED
-    vec4 z0 = (texture(primary_maps,vec3(UV,0.))*255.-response[0])*response[2];
-    vec4 z1 = (texture(secondary_maps,vec3(UV,0.))*255.-response[1])*response[3];
-    vec4 h0 = activate(z0,z1,4,response[20]);
-    vec4 h1 = activate(z0,z1,12,response[21]);
-    vec4 bias = weights_at(tx,24);
-    color = (bias.xyz + vec3(channel_at(tx,0,z0,z1,h0,h1),
-                             channel_at(tx,4,z0,z1,h0,h1),
-                             channel_at(tx,8,z0,z1,h0,h1))) / 255.;
-    props = (vec3(bias.w,weights_at(tx,25).xy) + vec3(
-                channel_at(tx,12,z0,z1,h0,h1), channel_at(tx,16,z0,z1,h0,h1),
-                channel_at(tx,20,z0,z1,h0,h1))) / 255.;
+    gated_surface(UV,tx,color,props);
 #else
 #ifdef BASIS
     vec4 a = texture(primary_maps,vec3(UV,0.)).rgba;
@@ -91,3 +102,4 @@ void fragment() {
     vec3 display = weatherShade(clamp(color,vec3(0.),vec3(1.)),clamp(props,vec3(0.),vec3(1.)),staf,L);
     ALBEDO = mix(pow((display+.055)/1.055,vec3(2.4)),display/12.92,lessThan(display,vec3(.04045)));
 }
+#endif
